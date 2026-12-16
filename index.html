@@ -6,6 +6,7 @@
 <title>Cumilla · কুমিল্লা</title>
 <meta name="claude:search" content="An animated bilingual (English and Bengali) one-day Cumilla and Mainamati trip guide built as a scroll-driven train journey: station-sign stops with swipeable photo galleries and a fullscreen lightbox, a boarding pass, a live countdown, Cumilla weather with fog warning, and a packing checklist. The hero sky follows the time of day with a moving sun, moon and stars. A prayer-times panel maps Zuhr, Asr and Maghrib onto the trip. Light and dark themes. Includes a trip budget section with planned cost, expenses, who paid and refunds.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<script>(function(){try{var t=localStorage.getItem("cumilla-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
 <style>
 :root{--bg:#07150c;--surf:#0e2415;--ink:#eaf6e2;--mute:#9dbba6;--line:#1c3a26;--g:#55c27a;--g2:#2f9a58;--gold:#f5c443;--gold2:#2c2710;--br:#e08a4e;--sky1:#0b2a3d;--sky2:#0b2315;--hill:#1d5a2d;--hill2:#14461f;--sh:0 24px 48px -24px #000,0 0 0 1px rgba(85,194,122,.14);color-scheme:dark}
 :root[data-theme="light"]{--bg:#f2f8ea;--surf:#fffdf4;--ink:#0d2f1a;--mute:#4d6a56;--line:#d6e4c9;--g:#0f5a2e;--g2:#1b8a47;--gold:#f5c443;--gold2:#fbe7a6;--br:#b4532a;--sky1:#9fd6f2;--sky2:#e9f6e0;--hill:#3f9a4e;--hill2:#2c7a3b;--sh:0 22px 44px -26px rgba(15,90,46,.45),0 0 0 1px rgba(27,138,71,.14);color-scheme:light}
@@ -284,7 +285,7 @@ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en)
 <section><h2 class="s rv" id="oT"></h2><div class="strip rv" id="strip"></div></section>
 <section><h2 class="s rv" id="pT"></h2><p class="sub rv" id="pS"></p><ul class="pack" id="pack"></ul></section>
 <section id="bgSec"><h2 class="s" id="bgT"></h2><p class="sub" id="bgS"></p><div class="bgx" id="bgP"></div><div class="bgx" id="bgL" style="margin-top:18px"></div></section>
-<script type="application/json" id="bgData">{"people":4,"items":[{"en":"Train fare, round trip","bn":"ট্রেন ভাড়া (যাওয়া-আসা)","amt":500},{"en":"Online ticket charge","bn":"অনলাইন টিকিট চার্জ","amt":40},{"en":"CNG, auto and rickshaw","bn":"সিএনজি, অটো ও রিকশা","amt":180},{"en":"Entry tickets","bn":"প্রবেশ টিকিট","amt":120},{"en":"Water and miscellaneous","bn":"পানি ও ছোটখাটো","amt":60}],"members":[],"entries":[]}</script>
+<script type="application/json" id="bgData">{"items":[{"en":"Train fare, round trip","bn":"ট্রেন ভাড়া (যাওয়া-আসা)","amt":500},{"en":"Online ticket charge","bn":"অনলাইন টিকিট চার্জ","amt":40},{"en":"CNG, auto and rickshaw","bn":"সিএনজি, অটো ও রিকশা","amt":180},{"en":"Entry tickets","bn":"প্রবেশ টিকিট","amt":120},{"en":"Water and miscellaneous","bn":"পানি ও ছোটখাটো","amt":60}],"members":[],"entries":[]}</script>
 <style>
 .bgx{--gi:#f5c443;--hair:rgba(245,196,67,.34);--hair2:rgba(245,196,67,.16);position:relative;border-radius:26px;overflow:hidden;background:radial-gradient(520px 200px at 0 0,rgba(245,196,67,.10),transparent 70%),var(--surf);border:1px solid var(--hair);box-shadow:inset 0 1px 0 rgba(234,246,226,.08),var(--sh)}
 :root[data-theme="light"] .bgx{--gi:#0f5a2e;--hair:rgba(15,90,46,.4);--hair2:rgba(15,90,46,.2)}
@@ -341,10 +342,10 @@ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en)
 <script>
 (function(){var P=document.getElementById("bgP"),L=document.getElementById("bgL");if(!P)return;
 var D;try{D=JSON.parse(document.getElementById("bgData").textContent)}catch(e){return}
-var SHEET_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQhXce8X7M05LKLjQy2aplN55TMOJgzRPBF-YAERYoqNElDKbDzO9DJg5nmXIybO5ijQNLM8FJCJ5aO/pub?gid=1578164857&single=true&output=csv";
+var SHEET_URL=""; /* planned budget is fixed in bgData; sheet override disabled */
 var COL=["#0f5a2e","#f5c443","#1b8a47","#9fd6f2","#b4532a","#55c27a"],last="";
-var T={en:{h:"Trip budget",s:"Planned cost, what has been spent, who paid and who gets a refund.",pp:"Fare per person",gt:"Group total",ppl:"People",plan:"Where the fare goes (excl. food)",sp:"Spent so far",ph:"Share each",left:"Cash in hand",ex:"Where the money went",pd:"Who paid, who gets back",dep:"Deposited",own:"Paid directly",sh:"Share",rf:"Gets back ",due:"Owes ",ok:"Settled",all:"All entries",fund:"From the fund",depl:"Deposit",note:"Budget excludes food. Prices are approximate and may change on the day."},
-bn:{h:"ভ্রমণের বাজেট",s:"পরিকল্পিত খরচ, কোথায় কত খরচ হয়েছে, কে কত দিয়েছেন এবং কে ফেরত পাবেন।",pp:"জনপ্রতি ভাড়া",gt:"দলের মোট",ppl:"লোকসংখ্যা",plan:"টাকা কোথায় যাবে (খাবার বাদে)",sp:"এখন পর্যন্ত খরচ",ph:"জনপ্রতি ভাগ",left:"হাতে আছে",ex:"কোথায় কত খরচ",pd:"কে কত দিয়েছেন, কে ফেরত পাবেন",dep:"জমা",own:"নিজে খরচ",sh:"ভাগ",rf:"ফেরত পাবেন ",due:"দিতে হবে ",ok:"মেটানো",all:"সব লেনদেন",fund:"ফান্ড থেকে",depl:"জমা",note:"বাজেটে খাবারের খরচ ধরা নেই। দাম আনুমানিক; ভ্রমণের দিন বদলাতে পারে।"}};
+var T={en:{h:"Trip budget",s:"Per-person planned cost, excluding food.",pp:"Fare per person",plan:"Where the fare goes (excl. food)",sp:"Spent so far",ph:"Share each",left:"Cash in hand",ex:"Where the money went",pd:"Who paid, who gets back",dep:"Deposited",own:"Paid directly",sh:"Share",rf:"Gets back ",due:"Owes ",ok:"Settled",all:"All entries",fund:"From the fund",depl:"Deposit",note:"Budget excludes food. Prices are approximate and may change on the day."},
+bn:{h:"ভ্রমণের বাজেট",s:"জনপ্রতি পরিকল্পিত খরচ, খাবার বাদে।",pp:"জনপ্রতি ভাড়া",plan:"টাকা কোথায় যাবে (খাবার বাদে)",sp:"এখন পর্যন্ত খরচ",ph:"জনপ্রতি ভাগ",left:"হাতে আছে",ex:"কোথায় কত খরচ",pd:"কে কত দিয়েছেন, কে ফেরত পাবেন",dep:"জমা",own:"নিজে খরচ",sh:"ভাগ",rf:"ফেরত পাবেন ",due:"দিতে হবে ",ok:"মেটানো",all:"সব লেনদেন",fund:"ফান্ড থেকে",depl:"জমা",note:"বাজেটে খাবারের খরচ ধরা নেই। দাম আনুমানিক; ভ্রমণের দিন বদলাতে পারে।"}};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function dg(s){return String(s).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})}
 function fm(v,b){var s=Math.round(v).toLocaleString("en-US");return b?dg(s)+" টাকা":"৳"+s}
@@ -369,7 +370,7 @@ function lead(a,b){return a.map(function(x,i){return'<li><i class="bgx-k" style=
 function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=function(i){return document.getElementById(i)},key=JSON.stringify([D,b]);
 $("bgT").textContent=t.h;$("bgS").textContent=t.s;if(key===last)return;last=key;var c=calc();
 var pp=sum(D.items,function(x){return x.amt}),n=c.m,pl=D.items.map(function(x){return[b?x.bn:x.en,x.amt]});
-P.innerHTML='<div class="bgx-tk"><div class="bgx-l"><small>'+t.pp+'</small><b class="bgx-fare">'+fm(pp,b)+'</b>'+rib(pl.map(function(x){return x[1]}))+'</div><div class="bgx-stub"><div><small>'+t.gt+'</small><b>'+fm(pp*n,b)+'</b></div><div><small>'+t.ppl+'</small><b>'+(b?dg(n):n)+'</b></div></div></div>'+
+P.innerHTML='<div class="bgx-tk"><div class="bgx-l"><small>'+t.pp+'</small><b class="bgx-fare">'+fm(pp,b)+'</b>'+rib(pl.map(function(x){return x[1]}))+'</div></div>'+
 '<h3 class="bgx-h">'+t.plan+'</h3><ul class="bgx-li">'+lead(pl,b)+'</ul><small class="bgx-n">'+t.note+'</small>';
 if(!c.E.length){L.hidden=true;return}L.hidden=false;
 var h='<div class="bgx-sum"><div><small>'+t.sp+'</small><b>'+fm(c.tot,b)+'</b></div><div><small>'+t.ph+'</small><b>'+fm(c.sh,b)+'</b></div><div><small>'+t.left+'</small><b'+(c.cash<0?' class="neg"':'')+'>'+fm(c.cash,b)+'</b></div></div>';
@@ -393,7 +394,7 @@ var IM={"s": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAY
 var D={en:{logo:"Cumilla Day Trip",tag:"Day trip",h1:"Cumilla",lead:"Mainamati heritage, one day by train.",
 chips:[["Date","Thu, 24 Dec 2026"],["Per person","৳900 (excl. food)",1]],
 bpT:"Boarding pass",from:"Kamalapur",to:"Cumilla",dep:"Departs 7:45 AM",arr:"Arrives 10:51 AM",tr:"Mohanagar Provati Express · Shovon Chair",fare:"Fare ৳225",tOut:"Outbound times",tBack:"Return times · Mahanagar Godhuli",
-rT:"The journey",rS:"Nine places, War Cemetery first, Dharmasagar last. Lalmai ridge throughout.",
+rT:"The journey",rS:"Eight sightseeing places plus Cumilla Station, War Cemetery first, Dharmasagar last. Lalmai ridge throughout.",
 oT:"Route at a glance",pT:"What to bring",pS:"Tick each item as you pack. Mornings are cold and foggy, afternoons are warm.",fT:"Safe travels.",fS:"24 December 2026 · Prices are approximate.",
 stops:[
 {n:"Mainamati War Cemetery",h:"CNG · ≈6 km from station",d:"Second World War graves. Thursday open only 8:00 AM–12:00 PM, so this stop comes first.",m:["11:20–11:50 AM","30 min"],f:"Free",i:"w"},
@@ -411,7 +412,7 @@ pack:["Tickets","Power bank","Water bottle","Light winter wear","Tissues","NID o
 bn:{logo:"কুমিল্লা ভ্রমণ",tag:"একদিনের ভ্রমণ",h1:"কুমিল্লা",lead:"ময়নামতির ঐতিহ্য, ট্রেনে একদিনে।",
 chips:[["তারিখ","বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬"],["জনপ্রতি","৯০০ টাকা (খাবার বাদে)",1]],
 bpT:"বোর্ডিং পাস",from:"কমলাপুর",to:"কুমিল্লা",dep:"ছাড়বে সকাল ৭:৪৫",arr:"পৌঁছাবে সকাল ১০:৫১",tr:"মহানগর প্রভাতী এক্সপ্রেস · শোভন চেয়ার",fare:"ভাড়া ২২৫ টাকা",tOut:"যাওয়ার সময়সূচি",tBack:"ফেরার সময়সূচি · মহানগর গোধূলি",
-rT:"যাত্রাপথ",rS:"৯টা জায়গা, ওয়ার সিমেট্রি প্রথমে, ধর্মসাগর শেষে। পুরো পথ লালমাই পাহাড়ে।",
+rT:"যাত্রাপথ",rS:"৮টা দেখার জায়গা আর কুমিল্লা স্টেশন, ওয়ার সিমেট্রি প্রথমে, ধর্মসাগর শেষে। পুরো পথ লালমাই পাহাড়ে।",
 oT:"রুট এক নজরে",pT:"সঙ্গে নেবেন",pS:"গোছানো হলে টিক দিন। সকালে ঠান্ডা ও কুয়াশা, দুপুরে রোদ।",fT:"ভ্রমণ শুভ হোক।",fS:"২৪ ডিসেম্বর ২০২৬ · দাম আনুমানিক",
 stops:[
 {n:"ময়নামতি ওয়ার সিমেট্রি",h:"সিএনজি · স্টেশন থেকে প্রায় ৬ কিমি",d:"দ্বিতীয় বিশ্বযুদ্ধের সমাধিক্ষেত্র। বৃহস্পতিবার শুধু সকাল ৮টা–দুপুর ১২টা খোলা, তাই এই স্টপ প্রথমে।",m:["সকাল ১১:২০–১১:৫০","৩০ মিনিট"],f:"প্রবেশ ফ্রি",i:"w"},
@@ -521,7 +522,7 @@ function prog(){var r=$("jr").getBoundingClientRect(),p=(innerHeight*.55-r.top)/
 addEventListener("scroll",prog,{passive:true});addEventListener("resize",prog);
 $("pack").addEventListener("change",function(e){chk[e.target.dataset.i]=e.target.checked});
 $("bEN").onclick=function(){lang="en";render()};$("bBN").onclick=function(){lang="bn";render()};
-$("bTh").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",d?"light":"dark");render()};
+$("bTh").onclick=function(){var r=document.documentElement,n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("cumilla-theme",n)}catch(e){}render()};
 render();prog();renderLive();loadWeather();setInterval(renderLive,1000);setInterval(loadWeather,15*60*1000);
 </script>
 <script>
@@ -537,7 +538,7 @@ var sd=7;function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647}
 for(var n=0;n<70;n++){var s=document.createElement("i"),z=rnd()<.15?2.4:rnd()<.5?1.6:1;s.style.cssText="left:"+(rnd()*100).toFixed(1)+"%;top:"+(rnd()*100).toFixed(1)+"%;width:"+z+"px;height:"+z+"px;animation-delay:-"+(rnd()*3.4).toFixed(2)+"s;animation-duration:"+(2.6+rnd()*2.4).toFixed(1)+"s";stars.appendChild(s)}
 function put(el,l,b,sc){el.style.left=l+"%";el.style.bottom=b+"%";el.style.transform="translate(-50%,50%) scale("+sc+")"}
 function paint(h){cur=h;var i=0;while(i<KR.length-2&&h>=KR[i+1][0])i++;
-var a=KR[i],b=KR[i+1],f=cl((h-a[0])/(b[0]-a[0])),s1=mx(a[1],b[1],f),s2=mx(a[2],b[2],f),d=a[3]+(b[3]-a[3])*f,st=hero.style;
+var a=KR[i],b=KR[i+1],f=cl((h-a[0])/(b[0]-a[0])),s1=mx(a[1],b[1],f),s2=mx(a[2],b[2],f),d=a[3]+(b[3]-a[3])*f,st=hero.style;var th=document.documentElement.getAttribute("data-theme");if(th==="light"){d=Math.min(d,.1);s1=mx(s1,rgb("#9fd6f2"),.85);s2=mx(s2,rgb("#e9f6e0"),.85)}else if(th==="dark"){d=Math.max(d,.8);s1=mx(s1,rgb("#07150c"),.8);s2=mx(s2,rgb("#0b2a3d"),.8)}
 st.setProperty("--sky1",css(s1));st.setProperty("--sky2",css(s2));
 st.setProperty("--hill",css(mx(mx(rgb("#3f9a4e"),rgb("#14461f"),d),s2,.14)));st.setProperty("--hill2",css(mx(mx(rgb("#2c7a3b"),rgb("#0e2f18"),d),s2,.1)));
 var w=cl(4*d*(1-d));st.setProperty("--cl",css(mx(mx([255,255,255],[255,170,130],w*.75),[48,58,100],d)));st.setProperty("--co",(.82-.5*d).toFixed(2));
@@ -555,7 +556,7 @@ var P=[["live","Live","এখন"],[6.5,"Dawn","ভোর"],[12.5,"Noon","দু
 function bnOn(){var b=document.getElementById("bBN");return b&&b.getAttribute("aria-pressed")==="true"}
 function draw(){var bn=bnOn();ctl.innerHTML=P.map(function(x,i){return'<button type="button" data-i="'+i+'" aria-pressed="'+(act===x[0])+'">'+(bn?x[2]:x[1])+"</button>"}).join("")}
 ctl.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var x=P[+b.dataset.i];act=x[0];live=act==="live";go(live?nowH():x[0]);draw()});
-document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(draw,0)});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(draw,0);if(e.target.closest&&e.target.closest("#bTh"))setTimeout(function(){paint(cur)},0)});
 setInterval(function(){if(live)paint(nowH())},30000);
 paint(nowH());draw();
 })();
