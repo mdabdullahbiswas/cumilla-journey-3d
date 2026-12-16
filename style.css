@@ -1099,3 +1099,53 @@ html[lang=bn] .al-stub-f dt{letter-spacing:.01em;font-size:11.5px}
 @media(max-width:720px){.al-head-r{min-width:86px}.al-bp{text-align:right}}
 @media(max-width:720px){html[lang=bn] .al-bp{font-size:12px;white-space:normal;line-height:1.25}}
 @media(max-width:480px){.al-bp{display:none}.al-head-r{justify-content:center}}
+
+/* Boarding pass premium polish */
+.al-head{padding:16px 24px;gap:14px}
+.al-brand{display:flex;flex-direction:column;justify-content:center;gap:2px}
+.al-brand b{line-height:1.05}
+.al-brand small{opacity:.92}
+.al-head-r{justify-content:center;gap:6px}
+.al-bp{line-height:1}
+.al-class{line-height:1.5}
+.al-main{padding:24px 28px 20px}
+.al-route{gap:12px}
+.al-city>small:first-child{display:block;margin-bottom:2px}
+.al-code{line-height:.98}
+.al-city>b{margin-top:4px;line-height:1.25}
+.al-time{margin-top:2px;line-height:1.1}
+.al-sub{margin-top:3px;font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#8a9a8d;text-transform:uppercase}
+html[lang=bn] .al-sub{font-size:12px;letter-spacing:.02em;text-transform:none}
+.al-city .locmini{margin-top:10px}
+.al-mid{padding-top:42px}
+.al-fields{margin-top:22px}
+.al-fields>div{padding:12px 14px 11px;display:flex;flex-direction:column;justify-content:flex-start}
+.al-fields>div:nth-child(4n+1){padding-left:2px}
+.al-fields>div:nth-child(4n){padding-right:2px}
+.al-fields dt{line-height:1.3}
+.al-fields dd{margin-top:3px;line-height:1.2}
+.al-fields .hl dd{background:none;color:#065f2e;box-shadow:inset 0 -3px 0 rgba(245,196,67,.85);width:fit-content;padding-bottom:2px}
+:root:not([data-theme="light"]) .al-fields .hl dd{color:#f5c443;box-shadow:inset 0 -3px 0 rgba(245,196,67,.5)}
+.al-fields small{margin-top:4px}
+.al-note{margin-top:14px}
+.al-note::before{background:#b8860b;box-shadow:0 0 0 3px rgba(245,196,67,.25)}
+.al-stub{gap:12px;padding:20px 20px 18px;justify-content:flex-start}
+.al-stub-top{gap:3px}
+.al-stub-f{gap:10px 16px}
+.al-stub-f>div:nth-child(odd){text-align:left}
+.al-stub-f>div:nth-child(even){text-align:right}
+.al-stub-f dt{line-height:1.3}
+.al-stub-f dd{line-height:1.25;margin-top:2px}
+.al-bar{margin-top:2px}
+@media(max-width:720px){
+ .al-main{padding:20px 18px 16px}
+ .al-fields>div{padding:11px 12px 10px}
+ .al-fields>div:nth-child(odd){padding-left:2px}
+ .al-fields>div:nth-child(even){padding-right:2px}
+ .al-mid{padding-top:36px}
+}
+.al-brand small{color:#ffe9a8!important;opacity:1}
+.al-body{grid-template-columns:1fr 224px}
+.al-stub-f dd.big{white-space:nowrap;font-size:20px}
+.al-stub-f dd{white-space:nowrap}
+@media(max-width:720px){.al-body{grid-template-columns:1fr}.al-brand b{font-size:17px}}
