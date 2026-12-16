@@ -13,7 +13,7 @@ Live: https://cumilla-journey-3d.vercel.app/ · https://mdabdullahbiswas.github.
 
 ## ছবি ও গতি (Photos & speed)
 
-প্রতিটা জায়গায় ৪টা করে আসল ছবি (Wikimedia Commons, CC BY-SA / CC0), `assets/` ফোল্ডারে অপটিমাইজ করা WebP (সর্বোচ্চ ১০০০px, প্রতিটা প্রায় ২০–২১০ KB), lazy loading। CSS আলাদা `style.css` ফাইলে, index.html ছোট — প্রথম লোডে শুধু হিরো ছবি আসে, বাকি ছবি স্ক্রলে লোড হয়।
+বেশিরভাগ জায়গায় ৪টা করে আসল ছবি (কুমিল্লা বিশ্ববিদ্যালয়ে ১টা) (Wikimedia Commons, CC BY-SA / CC0), `assets/` ফোল্ডারে অপটিমাইজ করা WebP (সর্বোচ্চ ১০০০px, প্রতিটা প্রায় ২০–২১০ KB), lazy loading। CSS আলাদা `style.css` ফাইলে, index.html ছোট — প্রথম লোডে শুধু হিরো ছবি আসে, বাকি ছবি স্ক্রলে লোড হয়।
 
 ফেরার ট্রেন: মহানগর গোধূলি (৭০৩) কুমিল্লা বিকেল ৫:২৯ → ঢাকা রাত ৮:৪৫ (বাংলাদেশ রেলওয়ের সময়সূচি অনুযায়ী একাধিক সূত্রে যাচাই করা)।
 
@@ -26,6 +26,7 @@ Live: https://cumilla-journey-3d.vercel.app/ · https://mdabdullahbiswas.github.
 - `rani-palace-2.webp` — [Palace Of Queen Mainamati in 2022.21.jpg](https://commons.wikimedia.org/wiki/File:Palace_Of_Queen_Mainamati_in_2022.21.jpg) · CAPTAIN RAJU · CC BY-SA 4.0
 - `rani-palace-3.webp` — [Palace Of Queen Mainamati in 2022.19.jpg](https://commons.wikimedia.org/wiki/File:Palace_Of_Queen_Mainamati_in_2022.19.jpg) · CAPTAIN RAJU · CC BY-SA 4.0
 - `rani-palace-4.webp` — [Palace Of Queen Mainamati in 2022.11.jpg](https://commons.wikimedia.org/wiki/File:Palace_Of_Queen_Mainamati_in_2022.11.jpg) · CAPTAIN RAJU · CC BY-SA 4.0
+- `cumilla-university-1.webp` — [Comilla University campus.jpg](https://commons.wikimedia.org/wiki/File:Comilla_University_campus.jpg) · কামরুল ইসলাম শাহীন · Wikimedia Commons
 - `shalban-1.webp` — [Shalbon-vihara-05-by-Sakib-Ahmed-Nasim.jpg](https://commons.wikimedia.org/wiki/File:Shalbon-vihara-05-by-Sakib-Ahmed-Nasim.jpg) · Sakib Ahmed Nasim · CC BY-SA 3.0
 - `shalban-2.webp` — [View of Shalban Vihara, Mainamati, Comilla 02.jpg](https://commons.wikimedia.org/wiki/File:View_of_Shalban_Vihara,_Mainamati,_Comilla_02.jpg) · Afifa Afrin · CC BY-SA 3.0
 - `shalban-3.webp` — [Shalban Vihara (Mainamati,Cumilla) in 2022.09.jpg](https://commons.wikimedia.org/wiki/File:Shalban_Vihara_(Mainamati,Cumilla)_in_2022.09.jpg) · CAPTAIN RAJU · CC BY-SA 4.0
