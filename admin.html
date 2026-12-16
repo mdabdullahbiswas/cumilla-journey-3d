@@ -100,6 +100,40 @@ input[type=range]{accent-color:var(--g2);padding:0;border:0;background:transpare
 @media(max-width:640px){.expAmt{width:110px}.expSum b{font-size:22px}}
 [hidden]{display:none!important}
 @media(max-width:640px){h1{font-size:21px;white-space:nowrap}.sub{display:none}.logo{width:38px;height:38px}.pill button{padding:7px 10px}.iconBtn{width:36px;height:36px;flex:none}.grid,.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.rowItem{grid-template-columns:1fr 1fr}.rowItem input:last-child{grid-column:1/-1}.card{padding:16px}.hero{padding:18px}}
+
+/* premium redesign */
+body{background:radial-gradient(1000px 520px at 90% -120px,rgba(159,214,242,.65),transparent 62%),radial-gradient(820px 520px at -15% 12%,rgba(245,196,67,.28),transparent 58%),radial-gradient(700px 500px at 110% 55%,rgba(27,138,71,.16),transparent 60%),var(--bg)}
+header{background:linear-gradient(100deg,rgba(7,43,23,.96),rgba(15,90,46,.94) 58%,rgba(27,138,71,.92));border-bottom:2px solid rgba(245,196,67,.75);box-shadow:0 18px 38px -24px rgba(7,43,23,.85);color:#fff}
+header h1{color:#fff8dd;letter-spacing:.01em}header .sub{color:rgba(255,248,221,.78)}
+.logo{background:linear-gradient(145deg,#ffe9a8,var(--gold) 55%,#d9a51f);color:#07351b;border:1px solid rgba(255,255,255,.65);box-shadow:0 12px 24px -12px rgba(0,0,0,.65),inset 0 1px 0 #fff}
+header .pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);backdrop-filter:blur(10px)}
+header .pill button{color:rgba(255,255,255,.82)}header .pill button.on{background:linear-gradient(100deg,#ffe9a8,var(--gold));color:#07351b;box-shadow:0 8px 18px -10px rgba(0,0,0,.7)}
+header .iconBtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff8dd}
+.hero{border-radius:30px;padding:26px;background:linear-gradient(125deg,#052412,#0a3d22 42%,#12713c 78%,#1b8a47);border:1px solid rgba(245,196,67,.55);box-shadow:0 30px 60px -30px rgba(7,43,23,.9),inset 0 1px 0 rgba(255,255,255,.22)}
+.hero:before{content:"✦";position:absolute;right:22px;top:14px;color:rgba(245,196,67,.85);font-size:22px;animation:admSpin 9s linear infinite;z-index:1}
+.hero:after{background:radial-gradient(circle,rgba(245,196,67,.62),rgba(159,214,242,.18) 45%,transparent 68%)}
+.hero h2{font-family:"Cormorant Garamond","Hind Siliguri",serif;font-size:clamp(25px,5vw,36px);color:#fff8dd;line-height:1.15}
+.stat{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border-color:rgba(245,196,67,.38);border-radius:18px;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.stat b{color:#ffe9a8}
+.tabs{position:sticky;top:67px;z-index:15;margin:0 -4px;padding:10px 4px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px);border-radius:0 0 22px 22px}
+.tab{padding:11px 17px;border-color:color-mix(in srgb,var(--gold) 42%,var(--line));background:linear-gradient(180deg,var(--surf),color-mix(in srgb,var(--surf) 88%,var(--gold)));box-shadow:0 10px 22px -18px rgba(15,90,46,.65);transition:.2s}
+.tab:hover{transform:translateY(-1px)}.tab.on{background:linear-gradient(100deg,#072b17,#0f5a2e 55%,#1b8a47);color:#ffe9a8;border-color:rgba(245,196,67,.7);box-shadow:0 16px 30px -16px rgba(7,43,23,.85)}
+.card{border-radius:28px;padding:22px;border-color:color-mix(in srgb,var(--gold) 38%,var(--line));background:linear-gradient(165deg,var(--surf),color-mix(in srgb,var(--surf) 92%,var(--sky)) 130%);box-shadow:0 28px 54px -34px rgba(15,90,46,.62),inset 0 1px 0 rgba(255,255,255,.55);animation:admIn .45s ease both}
+.card h3{font-size:21px;color:var(--g)}.card h3:before{content:"";display:block;width:44px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--g2));margin-bottom:10px}
+input,textarea,select{border-radius:16px;background:color-mix(in srgb,var(--bg) 72%,var(--surf));border-color:color-mix(in srgb,var(--gold) 30%,var(--line));padding:12px 14px}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,196,67,.28),0 12px 24px -20px rgba(15,90,46,.7)}
+.place{border-radius:24px;padding:16px;border-color:color-mix(in srgb,var(--gold) 36%,var(--line));box-shadow:0 18px 36px -30px rgba(15,90,46,.7)}
+.btn{border-radius:16px}.btnP{background:linear-gradient(100deg,#072b17,#0f5a2e 52%,#1b8a47);color:#ffe9a8;border:1px solid rgba(245,196,67,.65)}
+.btnG{border-radius:16px;background:linear-gradient(180deg,var(--surf),color-mix(in srgb,var(--surf) 90%,var(--gold)))}
+.bar{background:linear-gradient(100deg,rgba(7,43,23,.96),rgba(15,90,46,.94));border-top:2px solid rgba(245,196,67,.75);box-shadow:0 -20px 42px -28px rgba(7,43,23,.9)}
+.bar .btnP{background:linear-gradient(100deg,#ffe9a8,var(--gold));color:#07351b;box-shadow:0 16px 30px -16px rgba(0,0,0,.75)}
+.bar .btnG{background:rgba(255,255,255,.12);color:#fff8dd;border-color:rgba(255,255,255,.3)}
+.bar .dirty{color:#ffd27a}.bar .dirty.ok{color:#9fe8b4}
+.delayVal{background:linear-gradient(100deg,#ffe9a8,var(--gold));color:#07351b}
+@keyframes admIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes admSpin{to{transform:rotate(360deg)}}
+@media(max-width:640px){.tabs{top:63px}.hero{padding:20px;border-radius:24px}.card{padding:17px;border-radius:22px}.bar .dirty{display:none}}
+@media(prefers-reduced-motion:reduce){.card,.hero:before{animation:none}.tab{transition:none}}
 </style>
 </head>
 <body>
@@ -181,7 +215,7 @@ total:"মোট বাজেট (জনপ্রতি, টাকা)",items:"�
 expT:"খরচ হিসাব",expS:"প্রতিটা খরচ লিখুন — বাজেটের কত বাকি দেখুন। এটা শুধু অ্যাডমিনে, পাবলিক সাইটে নয়।",expLock:"🔒 প্রাইভেট · শুধু অ্যাডমিন প্যানেলে",
 expNameL:"খরচের নাম",expAmtL:"টাকা",expAdd:"＋ যোগ করুন",expNamePh:"যেমন: সিএনজি ভাড়া",expDel:"মুছুন",expEmpty:"এখনো কোনো খরচ নেই। উপরে প্রথমটা যোগ করুন।",
 expSpent:"খরচ হয়েছে",expLeft:"বাজেটের বাকি",expOver:function(n){return "⚠ বাজেটের চেয়ে "+bn(n)+" টাকা বেশি!"},expOk:function(n){return bn(n)+" টাকা বাকি — বাজেটের মধ্যে আছে।"},
-textsT:"সাইটের লেখা",textsS:"নোটিশ লিখলে মূল সাইটের উপরে লাল NOTICE টিকারে স্ক্রল করে দেখাবে। খালি রাখলে দেখাবে না। একাধিক নোটিশ হলে প্রতি লাইনে একটা লিখুন, শুরুতে জরুরি: / সাধারণ: / ছুটি: দিলে সেই রঙের পিল আসবে।",
+textsT:"সাইটের লেখা",textsS:"শুধু এখানে লেখা নোটিশই মূল সাইটের উপরে লাল NOTICE টিকারে স্ক্রল করে দেখাবে, অন্য কোনো লেখা বা ট্যাগ থাকবে না। খালি রাখলে টিকার দেখাবে না। একাধিক নোটিশ হলে প্রতি লাইনে একটা লিখুন।",
 noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticePh:"যেমন: কাল সকাল ৭টায় বিমানবন্দর স্টেশনে থাকবে",
 dataT:"ডেটা",dataS:"সেটিংস এই ব্রাউজারেই থাকে। অন্য ফোনে নিতে এক্সপোর্ট করে ফাইলটা পাঠান, সেখানে ইমপোর্ট করুন।",
 exp:"⬇ এক্সপোর্ট (JSON)",imp:"⬆ ইমপোর্ট",reset:"↺ আগের মতো করুন",saved:"✓ সেভ হয়েছে — মূল সাইটে প্রয়োগ",dirty:"● সেভ বাকি",clean:"✓ সেভ করা আছে",
@@ -208,7 +242,7 @@ total:"Total budget (per person, Tk)",items:"Budget breakdown",quick:"Expense qu
 expT:"Expense tracker",expS:"Write each expense — see what is left of the budget. Admin only, not on the public site.",expLock:"🔒 Private · admin panel only",
 expNameL:"Expense name",expAmtL:"Amount ৳",expAdd:"＋ Add",expNamePh:"e.g. CNG fare",expDel:"Delete",expEmpty:"No expenses yet. Add your first one above.",
 expSpent:"Spent",expLeft:"Left of budget",expOver:function(n){return "⚠ ৳"+n+" over budget!"},expOk:function(n){return "৳"+n+" left — within budget."},
-textsT:"Site texts",textsS:"A notice scrolls in the red NOTICE ticker at the top of the main site. Leave empty to hide. For several notices write one per line, prefix Urgent: / General: / Holiday: for that colour pill.",
+textsT:"Site texts",textsS:"Only the notice written here scrolls in the red NOTICE ticker at the top of the main site — no other text or tags. Leave empty to hide the ticker. For several notices, write one per line.",
 noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticePh:"e.g. Be at Airport station by 7 AM",
 dataT:"Data",dataS:"Settings live in this browser. Export to move them to another phone, then import there.",
 exp:"⬇ Export (JSON)",imp:"⬆ Import",reset:"↺ Reset to defaults",saved:"✓ Saved — applied to main site",dirty:"● Unsaved changes",clean:"✓ Saved",

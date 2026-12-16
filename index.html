@@ -428,24 +428,11 @@ load();setInterval(load,30000);
 <footer><h2 id="fT"></h2><small id="fS"></small><small style="opacity:.65">Photos: Wikimedia Commons contributors (CC BY-SA)</small>
 <small style="display:block;margin-top:10px"><a href="admin.html" style="opacity:.55;color:inherit;text-decoration:none;font-weight:600">⚙ Admin</a></small></footer>
 <script>(function(){
-var CATS={
- urgent:{cls:"ntUrgent",bn:"জরুরি",en:"Urgent"},
- general:{cls:"ntGeneral",bn:"সাধারণ",en:"General"},
- holiday:{cls:"ntHoliday",bn:"ছুটি",en:"Holiday"}
-};
-var ALIAS={"urgent":"urgent","জরুরি":"urgent","general":"general","সাধারণ":"general","holiday":"holiday","ছুটি":"holiday","trip":"holiday","ভ্রমণ":"holiday"};
-function esc(s){return String(s).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function parse(txt,bn){
- var items=String(txt||"").split(/\r?\n|\s*\|\s*/).map(function(s){return s.trim()}).filter(Boolean).map(function(s){
-  var m=s.match(/^\[?\s*(urgent|general|holiday|trip|জরুরি|সাধারণ|ছুটি|ভ্রমণ)\s*\]?\s*[:：-]\s*(.+)$/i);
-  if(m)return{cat:ALIAS[m[1].toLowerCase()]||"general",text:m[2].trim()};
-  return{cat:"urgent",text:s};
- });
- if(items.length===1){
-  items.push({cat:"general",text:bn?"মহানগর প্রভাতী সকাল ৭:৪৫ কমলাপুর → কুমিল্লা সকাল ১০:৫১":"Mahanagar Provati 7:45 AM Kamalapur → Cumilla 10:51 AM"});
-  items.push({cat:"holiday",text:bn?"কুমিল্লা একদিনের ভ্রমণ · বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬":"Cumilla day trip · Thu, 24 Dec 2026"});
- }
- return items;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function parse(txt){
+ return String(txt||"").split(/\r?\n|\s*\|\s*/).map(function(s){
+  return s.trim().replace(/^\[?\s*(urgent|general|holiday|trip|জরুরি|সাধারণ|ছুটি|ভ্রমণ)\s*\]?\s*[:：-]\s*/i,"").trim();
+ }).filter(Boolean);
 }
 function apply(){
  var c=window.CUMILLA_CFG,el=document.getElementById("adminNotice");if(!el)return;
@@ -456,10 +443,12 @@ function apply(){
  el.setAttribute("aria-label",bn?"নোটিশ":"Notice");
  var track=document.getElementById("ntTrack");if(!track)return;
  if(el.hidden){track.innerHTML="";return}
- var items=parse(txt,bn);
- var one=items.map(function(it){
-  var cat=CATS[it.cat]||CATS.general;
-  return '<span class="ntItem"><span class="ntPill '+cat.cls+'">'+esc(bn?cat.bn:cat.en)+'</span><span class="ntTxt">'+esc(it.text)+'</span><span class="ntDia" aria-hidden="true">◆</span></span>';
+ var items=parse(txt);
+ if(!items.length){el.hidden=true;track.innerHTML="";return}
+ var seq=items.slice();
+ while(seq.length<4)seq=seq.concat(items);
+ var one=seq.map(function(it){
+  return '<span class="ntItem"><span class="ntTxt">'+esc(it)+'</span><span class="ntDia" aria-hidden="true">◆</span></span>';
  }).join("");
  /* two identical halves = seamless right-to-left loop; second half hidden from AT */
  track.innerHTML='<span class="ntHalf">'+one+'</span><span class="ntHalf" aria-hidden="true">'+one+'</span>';
