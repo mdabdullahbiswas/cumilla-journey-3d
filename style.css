@@ -1312,12 +1312,12 @@ html[lang=bn] .alertchip{font-size:14.5px;line-height:1.6}
 .mapInfo{min-height:28px;font-weight:800;margin:14px 0 0;color:var(--g)}
 
 /* premium notice ticker — site green+gold+sky theme, blends with header/hero */
-#adminNotice{position:relative;z-index:55;display:flex;align-items:stretch;margin:56px 0 0;height:46px;overflow:hidden;color:var(--ink);background:linear-gradient(90deg,color-mix(in srgb,var(--sky1) 45%,var(--surf)),var(--surf) 45%,color-mix(in srgb,var(--gold) 16%,var(--surf)));border-bottom:2px solid color-mix(in srgb,var(--gold) 80%,transparent);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--g) 65%,transparent),inset 0 1px 0 color-mix(in srgb,var(--gold) 35%,transparent)}
+#adminNotice{position:relative;z-index:55;display:flex;align-items:stretch;margin:87px 14px 14px;height:46px;overflow:hidden;border-radius:14px;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));color:var(--ink);background:linear-gradient(90deg,color-mix(in srgb,var(--sky1) 45%,var(--surf)),var(--surf) 45%,color-mix(in srgb,var(--gold) 16%,var(--surf)));border-bottom:2px solid color-mix(in srgb,var(--gold) 80%,transparent);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--g) 65%,transparent),inset 0 1px 0 color-mix(in srgb,var(--gold) 35%,transparent)}
 #adminNotice[hidden]{display:none}
-.ntLabel{position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 26px 0 16px;color:#fff;background:linear-gradient(120deg,color-mix(in srgb,var(--g) 82%,#06210f),var(--g) 55%,var(--g2));clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-:root:not([data-theme="light"]) .ntLabel{color:#06210f}
+.ntLabel{position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 26px 0 16px;color:#fff;background:linear-gradient(120deg,#8f0f1d,#c8102e 55%,#e5323e);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+:root:not([data-theme="light"]) .ntLabel{color:#fff}
 html[lang=bn] .ntLabel{letter-spacing:.02em;font-size:14px}
-.ntLabel i{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 75%,transparent);animation:ntPulse 1.5s ease-out infinite}
+.ntLabel i{width:8px;height:8px;border-radius:50%;background:#fff;flex:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 75%,transparent);animation:ntPulse 1.5s ease-out infinite}
 .ntLabel::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-130%);animation:ntShine 3.4s ease-in-out infinite;pointer-events:none}
 .ntView{position:relative;flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 36px),transparent)}
 .ntTrack{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:ntTicker 28s linear infinite}
@@ -1334,5 +1334,5 @@ html[lang=bn] .ntLabel{letter-spacing:.02em;font-size:14px}
 @keyframes ntTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes ntShine{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
 @keyframes ntPulse{70%{box-shadow:0 0 0 8px rgba(245,196,67,0)}100%{box-shadow:0 0 0 0 rgba(245,196,67,0)}}
-@media(max-width:640px){#adminNotice{height:44px;margin-top:52px}.ntLabel{padding:0 22px 0 12px;font-size:12px}html[lang=bn] .ntLabel{font-size:13px}.ntItem{font-size:13.5px;gap:8px;padding-left:14px}.ntPill{font-size:11.5px;padding:2px 9px}}
+@media(max-width:640px){#adminNotice{height:44px;margin:85px 10px 12px;border-radius:12px}.ntLabel{padding:0 22px 0 12px;font-size:12px}html[lang=bn] .ntLabel{font-size:13px}.ntItem{font-size:13.5px;gap:8px;padding-left:14px}.ntPill{font-size:11.5px;padding:2px 9px}}
 @media (prefers-reduced-motion:reduce){.ntTrack{animation:none}.ntLabel i,.ntLabel::after{animation:none}.ntView{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
