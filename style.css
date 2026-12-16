@@ -50,10 +50,13 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline
 .skyc button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 @media (max-width:720px){.hero{padding-top:114px}.skyc{right:8px}.skyc button{padding:7px 8px}}
 .land svg{position:absolute;bottom:0;width:100%;height:150px}
-.rail{position:absolute;left:0;right:0;bottom:30px;height:6px;background:#5a4a3a}
-.rail::after{content:"";position:absolute;inset:6px 0 -10px;background:repeating-linear-gradient(90deg,#6b5640 0 10px,transparent 10px 26px)}
-.train{position:absolute;bottom:34px;left:0;width:330px;animation:go 16s linear infinite}
-@keyframes go{from{transform:translateX(-360px)}to{transform:translateX(100vw)}}
+.rail{position:absolute;left:0;right:0;bottom:24px;height:14px;background:linear-gradient(#c9ccd1 0 2px,#7d838c 2px 4px,transparent 4px),repeating-linear-gradient(90deg,#4a3826 0 12px,transparent 12px 30px);background-position:0 0,0 5px;background-size:100% 5px,30px 9px;background-repeat:no-repeat,repeat-x;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.rail::after{content:"";position:absolute;left:0;right:0;top:13px;height:12px;background:radial-gradient(circle at 6px 4px,#8b8f8a 2.5px,transparent 3px),radial-gradient(circle at 18px 8px,#6f736e 2px,transparent 2.6px);background-size:26px 12px;opacity:.8}
+.train{position:absolute;bottom:26px;left:0;width:520px;max-width:none;animation:go 18s linear infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.train .wh{transform-box:fill-box;transform-origin:center;animation:whspin 1.1s linear infinite}
+@keyframes whspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.train,.train .wh{animation:none}}
+@keyframes go{from{transform:translateX(-560px)}to{transform:translateX(100vw)}}
 .wrap{max-width:900px;margin:auto;padding:0 20px}
 section{padding:80px 0 0}
 h2.s{font-size:clamp(30px,5vw,48px);margin-bottom:10px}
@@ -727,7 +730,7 @@ img,svg,video{max-width:100%}
  .hw{gap:26px}
  .hero .arch{max-width:min(78vw,320px);aspect-ratio:4/4.6;margin-left:auto;margin-right:auto}
  .chips{gap:8px}
- .train{width:230px;bottom:32px}
+ .train{width:350px;bottom:26px}
  .ph{height:220px;min-height:0}
  .cd .tx,#stops .cd .tx{padding:18px 18px 20px}
  #stops .tx p{font-size:16px}
@@ -808,3 +811,44 @@ img,svg,video{max-width:100%}
 .hero:not(.dk) .chip{background:rgba(255,253,244,.92);border-color:rgba(15,90,46,.35);color:#4d6a56}
 .hero:not(.dk) .chip b{color:#0d2f1a}
 .hero:not(.dk) .chip.y{background:linear-gradient(135deg,#fbe7a6,#f5c443 55%,#1b8a47);color:#06210f}
+
+/* Hero arch slideshow: best photo of each place */
+.hero .arch{isolation:isolate}
+.hero .arch::after{z-index:3}
+.hslide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.hslide.on{opacity:1;z-index:1}
+.hslide img{width:100%;height:100%;object-fit:cover;display:block}
+.hslide.on img{animation:kenburns 6s ease-out both}
+@keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.13) translateY(-1.5%)}}
+.arch.paused .hslide.on img{animation-play-state:paused}
+.hlab{position:absolute;left:14px;bottom:34px;z-index:4;display:flex;align-items:center;gap:8px;max-width:calc(100% - 28px);padding:7px 13px;border-radius:999px;background:rgba(7,21,12,.62);border:1px solid rgba(245,196,67,.55);color:#fbe7a6;font:600 13px/1.3 "Hind Siliguri",system-ui,sans-serif;letter-spacing:.02em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .5s,transform .5s}
+.hlab b{color:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hlab .hnum{color:#f5c443;font-size:11px;white-space:nowrap}
+.hdots{position:absolute;left:0;right:0;bottom:12px;z-index:4;display:flex;justify-content:center;gap:6px}
+.hdots button{width:18px;height:4px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.45);cursor:pointer;transition:background .4s,width .4s}
+.hdots button.on{width:30px;background:#f5c443}
+.hprog{position:absolute;left:0;bottom:0;height:3px;width:0;z-index:5;background:linear-gradient(90deg,#1b8a47,#f5c443)}
+@media (prefers-reduced-motion:reduce){.hslide{transition:none}.hslide.on img{animation:none}.hlab{transition:none}}
+
+/* Premium buttons site-wide: glass + gold */
+.bar button,.skyc button,.locb,.locmini,summary{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,color .25s,border-color .25s}
+.bar button{min-height:40px;padding:8px 17px;background:rgba(255,255,255,.08);border:1px solid rgba(245,196,67,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px -8px rgba(0,0,0,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#bTh{width:44px;height:44px;padding:0;display:inline-grid;place-items:center;font-size:18px;border-radius:50%}
+.lsw{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:rgba(7,21,12,.45);border:1px solid rgba(245,196,67,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lsw button{margin:0;border-color:transparent;box-shadow:none;background:transparent}
+.lsw button[aria-pressed=true]{background:linear-gradient(135deg,#fbe7a6,#f5c443 55%,#e0a81e);box-shadow:0 6px 16px -6px rgba(245,196,67,.9),inset 0 1px 0 rgba(255,255,255,.7)}
+.skyc button{min-height:38px;padding:9px 14px}
+.zm,#lb button{width:48px;height:48px;font-size:24px;color:#fbe7a6;background:rgba(7,21,12,.55);border:1px solid rgba(245,196,67,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px -10px rgba(0,0,0,.8);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4)}
+.zm{width:44px;height:44px;font-size:19px}
+#lb .pv,#lb .nx{margin-top:-24px}
+.zm:hover,#lb button:hover{background:linear-gradient(135deg,#fbe7a6,#f5c443);color:#06210f;border-color:#fbe7a6;transform:scale(1.08);box-shadow:0 0 0 1px rgba(251,231,166,.8),0 14px 30px -10px rgba(245,196,67,.75)}
+.zm:active,#lb button:active,.bar button:active,.skyc button:active{transform:scale(.92)}
+.locb{min-height:48px;padding:10px 18px 10px 10px;border:1px solid rgba(245,196,67,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 24px -14px rgba(0,0,0,.65)}
+.locb:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 30px -14px rgba(0,0,0,.7),0 0 0 1px rgba(245,196,67,.45)}
+.locmini{min-height:40px;padding:8px 14px;border:1px solid rgba(245,196,67,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px -12px rgba(0,0,0,.6)}
+.locmini:hover{transform:translateY(-2px)} .locmini:active{transform:scale(.95)}
+details>summary{min-height:48px;display:flex;align-items:center}
+.hdots button{height:6px;min-height:6px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+@media (hover:none){#lb .pv,#lb .nx{display:grid}}
+@media (prefers-reduced-motion:reduce){.bar button,.skyc button,.locb,.locmini,.zm,#lb button{transition:none}}
+.hero .arch{width:100%}
