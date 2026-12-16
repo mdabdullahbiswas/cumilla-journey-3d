@@ -26,7 +26,7 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 </head>
 <body>
 <div class="bar"><b id="logo"></b><span class="bctl"><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span><button id="bTh" aria-label="Toggle theme"></button></span></div>
-<div id="adminNotice" hidden role="status"><span class="ntLive"><i></i><b id="ntLiveTxt">LIVE</b></span><span class="ntTxt" id="ntTxt"></span><span class="ntSpark" aria-hidden="true">✦</span></div>
+<div id="adminNotice" hidden role="status" aria-label="Notice"><span class="ntLabel"><i aria-hidden="true"></i><b id="ntLabelTxt">NOTICE</b></span><div class="ntView"><div class="ntTrack" id="ntTrack"></div></div></div>
 <header class="hero">
 <div class="sky" aria-hidden="true"><div class="stars"></div><div class="o glow"></div><div class="o sun"></div><div class="o moon"></div></div>
 <div class="cloud" style="top:14%"></div><div class="cloud"></div>
@@ -427,10 +427,60 @@ load();setInterval(load,30000);
 </main>
 <footer><h2 id="fT"></h2><small id="fS"></small><small style="opacity:.65">Photos: Wikimedia Commons contributors (CC BY-SA)</small>
 <small style="display:block;margin-top:10px"><a href="admin.html" style="opacity:.55;color:inherit;text-decoration:none;font-weight:600">⚙ Admin</a></small></footer>
-<script>(function(){function apply(){var c=window.CUMILLA_CFG,el=document.getElementById("adminNotice");if(!el)return;
-var txt=c&&c.texts?(document.documentElement.lang==="bn"?(c.texts.noticeBn||c.texts.noticeEn):(c.texts.noticeEn||c.texts.noticeBn)):"";
-el.hidden=!txt;var nt=document.getElementById("ntTxt"),lv=document.getElementById("ntLiveTxt");if(nt)nt.textContent=txt||"";if(lv)lv.textContent=document.documentElement.lang==="bn"?"লাইভ":"LIVE"}
-apply();document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(apply,60)})})();</script>
+<script>(function(){
+var CATS={
+ urgent:{cls:"ntUrgent",bn:"জরুরি",en:"Urgent"},
+ general:{cls:"ntGeneral",bn:"সাধারণ",en:"General"},
+ holiday:{cls:"ntHoliday",bn:"ছুটি",en:"Holiday"}
+};
+var ALIAS={"urgent":"urgent","জরুরি":"urgent","general":"general","সাধারণ":"general","holiday":"holiday","ছুটি":"holiday","trip":"holiday","ভ্রমণ":"holiday"};
+function esc(s){return String(s).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function parse(txt,bn){
+ var items=String(txt||"").split(/\r?\n|\s*\|\s*/).map(function(s){return s.trim()}).filter(Boolean).map(function(s){
+  var m=s.match(/^\[?\s*(urgent|general|holiday|trip|জরুরি|সাধারণ|ছুটি|ভ্রমণ)\s*\]?\s*[:：-]\s*(.+)$/i);
+  if(m)return{cat:ALIAS[m[1].toLowerCase()]||"general",text:m[2].trim()};
+  return{cat:"urgent",text:s};
+ });
+ if(items.length===1){
+  items.push({cat:"general",text:bn?"মহানগর প্রভাতী সকাল ৭:৪৫ কমলাপুর → কুমিল্লা সকাল ১০:৫১":"Mahanagar Provati 7:45 AM Kamalapur → Cumilla 10:51 AM"});
+  items.push({cat:"holiday",text:bn?"কুমিল্লা একদিনের ভ্রমণ · বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬":"Cumilla day trip · Thu, 24 Dec 2026"});
+ }
+ return items;
+}
+function apply(){
+ var c=window.CUMILLA_CFG,el=document.getElementById("adminNotice");if(!el)return;
+ var bn=document.documentElement.lang==="bn";
+ var txt=c&&c.texts?(bn?(c.texts.noticeBn||c.texts.noticeEn):(c.texts.noticeEn||c.texts.noticeBn)):"";
+ el.hidden=!String(txt||"").trim();
+ var lab=document.getElementById("ntLabelTxt");if(lab)lab.textContent=bn?"নোটিশ":"NOTICE";
+ el.setAttribute("aria-label",bn?"নোটিশ":"Notice");
+ var track=document.getElementById("ntTrack");if(!track)return;
+ if(el.hidden){track.innerHTML="";return}
+ var items=parse(txt,bn);
+ var one=items.map(function(it){
+  var cat=CATS[it.cat]||CATS.general;
+  return '<span class="ntItem"><span class="ntPill '+cat.cls+'">'+esc(bn?cat.bn:cat.en)+'</span><span class="ntTxt">'+esc(it.text)+'</span><span class="ntDia" aria-hidden="true">◆</span></span>';
+ }).join("");
+ /* two identical halves = seamless right-to-left loop; second half hidden from AT */
+ track.innerHTML='<span class="ntHalf">'+one+'</span><span class="ntHalf" aria-hidden="true">'+one+'</span>';
+ /* speed by content length: ~55px/s, min 18s */
+ requestAnimationFrame(function(){
+  var half=track.querySelector(".ntHalf");
+  if(half){var w=half.getBoundingClientRect().width;track.style.animationDuration=Math.max(18,Math.round(w/55))+"s"}
+ });
+}
+apply();
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(apply,60)});
+var el=document.getElementById("adminNotice");
+if(el){
+ var pause=function(){el.classList.add("ntPaused")},resume=function(){el.classList.remove("ntPaused")};
+ el.addEventListener("mouseenter",pause);el.addEventListener("mouseleave",resume);
+ el.addEventListener("touchstart",pause,{passive:true});
+ el.addEventListener("touchend",function(){setTimeout(resume,1600)},{passive:true});
+ el.addEventListener("touchcancel",resume,{passive:true});
+ el.addEventListener("focusin",pause);el.addEventListener("focusout",resume);
+}
+})();</script>
 <script>
 function gal(k,n){var a=[].concat(IM[k]),bn_=lang==="bn";return '<div class="ph"><div class="trk">'+a.map(function(u,j){return '<img src="'+u+'" alt="'+n+' '+(j+1)+'/'+a.length+'" loading="lazy" decoding="async" width="1000" height="750" data-j="'+j+'">'}).join('')+'</div>'+(a.length>1?'<div class="dots">'+a.map(function(u,j){return '<i'+(j?'':' class="on"')+'></i>'}).join('')+'</div>':'')+'<button class="zm" type="button" aria-label="'+(bn_?'পূর্ণস্ক্রিনে দেখুন':'View fullscreen')+'">\u2922</button></div>'}
 var IM={"w": ["assets/war-cemetery-1.webp", "assets/war-cemetery-2.webp", "assets/war-cemetery-3.webp", "assets/war-cemetery-4.webp"], "p": ["assets/rani-palace-1.webp", "assets/rani-palace-2.webp", "assets/rani-palace-3.webp", "assets/rani-palace-4.webp"], "s": ["assets/shalban-1.webp", "assets/shalban-2.webp", "assets/shalban-3.webp", "assets/shalban-4.webp"], "m": ["assets/museum-1.webp", "assets/museum-2.webp", "assets/museum-3.webp", "assets/museum-4.webp"], "n": ["assets/nab-shalban-1.webp", "assets/nab-shalban-2.webp", "assets/nab-shalban-3.webp", "assets/nab-shalban-4.webp"], "r": ["assets/rupban-1.webp", "assets/rupban-2.webp", "assets/rupban-3.webp", "assets/rupban-4.webp"], "i2": ["assets/itakhola-1.webp", "assets/itakhola-2.webp", "assets/itakhola-3.webp", "assets/itakhola-4.webp"], "u": ["assets/cumilla-university-1.webp"], "d": ["assets/dharmasagar-1.webp", "assets/dharmasagar-2.webp", "assets/dharmasagar-3.webp", "assets/dharmasagar-4.webp"], "h": "assets/hero-station.webp"};
