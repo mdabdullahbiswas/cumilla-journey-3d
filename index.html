@@ -26,7 +26,7 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 </head>
 <body>
 <div class="bar"><b id="logo"></b><span class="bctl"><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span><button id="bTh" aria-label="Toggle theme"></button></span></div>
-<div id="adminNotice" hidden style="margin:64px auto 0;max-width:900px;width:calc(100% - 32px);padding:12px 18px;border-radius:16px;background:linear-gradient(100deg,#0f5a2e,#1b8a47);color:#fff;font-weight:600;text-align:center;box-shadow:0 14px 30px -14px rgba(15,90,46,.6)"></div>
+<div id="adminNotice" hidden role="status"><span class="ntLive"><i></i><b id="ntLiveTxt">LIVE</b></span><span class="ntTxt" id="ntTxt"></span><span class="ntSpark" aria-hidden="true">✦</span></div>
 <header class="hero">
 <div class="sky" aria-hidden="true"><div class="stars"></div><div class="o glow"></div><div class="o sun"></div><div class="o moon"></div></div>
 <div class="cloud" style="top:14%"></div><div class="cloud"></div>
@@ -429,7 +429,7 @@ load();setInterval(load,30000);
 <small style="display:block;margin-top:10px"><a href="admin.html" style="opacity:.55;color:inherit;text-decoration:none;font-weight:600">⚙ Admin</a></small></footer>
 <script>(function(){function apply(){var c=window.CUMILLA_CFG,el=document.getElementById("adminNotice");if(!el)return;
 var txt=c&&c.texts?(document.documentElement.lang==="bn"?(c.texts.noticeBn||c.texts.noticeEn):(c.texts.noticeEn||c.texts.noticeBn)):"";
-el.hidden=!txt;el.textContent=txt||""}
+el.hidden=!txt;var nt=document.getElementById("ntTxt"),lv=document.getElementById("ntLiveTxt");if(nt)nt.textContent=txt||"";if(lv)lv.textContent=document.documentElement.lang==="bn"?"লাইভ":"LIVE"}
 apply();document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(apply,60)})})();</script>
 <script>
 function gal(k,n){var a=[].concat(IM[k]),bn_=lang==="bn";return '<div class="ph"><div class="trk">'+a.map(function(u,j){return '<img src="'+u+'" alt="'+n+' '+(j+1)+'/'+a.length+'" loading="lazy" decoding="async" width="1000" height="750" data-j="'+j+'">'}).join('')+'</div>'+(a.length>1?'<div class="dots">'+a.map(function(u,j){return '<i'+(j?'':' class="on"')+'></i>'}).join('')+'</div>':'')+'<button class="zm" type="button" aria-label="'+(bn_?'পূর্ণস্ক্রিনে দেখুন':'View fullscreen')+'">\u2922</button></div>'}
