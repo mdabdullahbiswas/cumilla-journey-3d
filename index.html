@@ -150,6 +150,232 @@ b.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="A
 var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();show(n)})});
 labels();document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(labels,0)});})();
 </script>
+<section id="liveDay" aria-labelledby="ldT"><h2 class="s rv" id="ldT"></h2><p class="sub rv" id="ldS"></p>
+<div class="ldCard rv">
+<div class="ldHead"><span class="ldBadge"><i></i><span id="ldBadge"></span></span><span class="ldClock" id="ldClock"></span></div>
+<p class="ldQ" id="ldQ"></p>
+<div class="ldChips" id="ldChips" role="group"></div>
+<div class="ldInputs">
+<label class="ldLab"><span id="ldArrL"></span><input type="time" id="ldArr" min="10:51" max="14:51" step="60"></label>
+<label class="ldLab"><span id="ldNowL"></span><input type="time" id="ldNowIn" step="60"></label>
+<button type="button" class="ldReset" id="ldReset"></button>
+</div>
+<p class="ldTier" id="ldTier" aria-live="polite"></p>
+<div class="ldNowGrid">
+<article class="ldNow"><small id="ldNowT"></small><b id="ldNowName"></b><span id="ldNowTime"></span></article>
+<article class="ldNext"><small id="ldNextT"></small><b id="ldNextName"></b><span id="ldNextMeta"></span><span class="ldLeave" id="ldLeave"></span></article>
+</div>
+<div class="ldProg" aria-hidden="true"><i id="ldProgBar"></i></div>
+<ol class="ldList" id="ldList"></ol>
+<p class="ldDead" id="ldDead"></p>
+</div></section>
+<section id="mapSec" aria-labelledby="mapT"><h2 class="s rv" id="mapT"></h2><p class="sub rv" id="mapS"></p>
+<div class="mapCard rv"><div id="routeMap" role="application" aria-label="Route map"></div>
+<p class="mapInfo" id="mapInfo" aria-live="polite"></p><div class="mapLegend" id="mapLegend"></div>
+<p class="mapNote" id="mapNote"></p></div></section>
+<section id="expSec" aria-labelledby="expT"><h2 class="s rv" id="expT"></h2><p class="sub rv" id="expS"></p>
+<div class="expCard rv">
+<form class="expForm" id="expForm">
+<label class="ldLab grow"><span id="expNameL"></span><input type="text" id="expName" maxlength="40" autocomplete="off"></label>
+<label class="ldLab"><span id="expAmtL"></span><input type="number" id="expAmt" min="1" max="100000" inputmode="numeric"></label>
+<button type="submit" class="expAdd" id="expAdd"></button>
+</form>
+<div class="expQuick" id="expQuick"></div>
+<ul class="expList" id="expList"></ul>
+<p class="expEmpty" id="expEmpty"></p>
+<div class="expSum"><div><small id="expSpentL"></small><b id="expSpent"></b></div><div><small id="expLeftL"></small><b id="expLeft"></b></div></div>
+<div class="expProg" aria-hidden="true"><i id="expBar"></i></div>
+<p class="expMsg" id="expMsg" aria-live="polite"></p>
+</div></section>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+"use strict";
+var ARR=651,DEAD=1010,TRAIN=1049,KEY="cumillaLiveDay",EKEY="cumillaExpenses";
+var PLACES=[
+{id:"station",en:"Cumilla Station",bn:"কুমিল্লা স্টেশন",lat:23.4683,lng:91.1768,skipAt:999},
+{id:"war",en:"Mainamati War Cemetery",bn:"ময়নামতি ওয়ার সিমেট্রি",lat:23.4870,lng:91.1129,travel:29,dur:30,min:10,latest:720,kmEn:"≈9 km · CNG",kmBn:"প্রায় ৯ কিমি · সিএনজি",skipAt:31},
+{id:"rani",en:"Rani Mainamati's Palace",bn:"রাণী ময়নামতির প্রাসাদ",lat:23.4550,lng:91.1240,travel:10,dur:25,min:15,kmEn:"≈1.2–3 km · auto",kmBn:"প্রায় ১.২–৩ কিমি · অটো",skipAt:31},
+{id:"lunch",en:"Dhuhr & lunch · Kotbari",bn:"যোহর ও খাবার · কোটবাড়ি",lat:23.4380,lng:91.1380,travel:25,dur:30,min:20,kmEn:"≈8 km · CNG",kmBn:"প্রায় ৮ কিমি · সিএনজি",skipAt:999,icon:"🕌"},
+{id:"uni",en:"Cumilla University + Lalmai",bn:"কুমিল্লা বিশ্ববিদ্যালয় + লালমাই",lat:23.4280,lng:91.1440,travel:5,dur:15,min:10,kmEn:"short hop · auto",kmBn:"কাছেই · অটো",skipAt:61},
+{id:"shalban",en:"Shalban Vihara",bn:"শালবন বিহার",lat:23.4262,lng:91.1372,travel:10,dur:30,min:20,earliest:810,kmEn:"≈2 km · auto",kmBn:"প্রায় ২ কিমি · অটো",skipAt:999},
+{id:"museum",en:"Mainamati Museum",bn:"ময়নামতি জাদুঘর",lat:23.4270,lng:91.1358,travel:5,dur:20,min:15,kmEn:"walk",kmBn:"হেঁটে",skipAt:999},
+{id:"nab",en:"Nab Shalban Vihara",bn:"নব শালবন বিহার",lat:23.4330,lng:91.1340,travel:5,dur:15,min:10,kmEn:"walk · under 1 km",kmBn:"হেঁটে · ১ কিমির মধ্যে",skipAt:91},
+{id:"rupban",en:"Rupban Mura",bn:"রূপবান মুড়া",lat:23.4363,lng:91.1295,travel:10,dur:15,min:10,kmEn:"1.3 km · auto",kmBn:"১.৩ কিমি · অটো",skipAt:999},
+{id:"itakhola",en:"Itakhola Mura",bn:"ইটাখোলা মুড়া",lat:23.4388,lng:91.1294,travel:5,dur:15,min:10,kmEn:"cross the road · walk",kmBn:"রাস্তা পার · হেঁটে",skipAt:999},
+{id:"asr",en:"Asr prayer",bn:"আসরের নামাজ",lat:23.4388,lng:91.1294,travel:5,dur:15,min:10,earliest:940,kmEn:"nearby",kmBn:"কাছেই",skipAt:999,icon:"🕌"},
+{id:"dharma",en:"Dharmasagar Lake",bn:"ধর্মসাগর দিঘি",lat:23.4656,lng:91.1793,travel:20,dur:35,min:15,kmEn:"≈7–8 km · CNG",kmBn:"প্রায় ৭–৮ কিমি · সিএনজি",skipAt:999},
+{id:"return",en:"Cumilla Station · Godhuli 5:29 PM",bn:"কুমিল্লা স্টেশন · গোধূলি বিকেল ৫:২৯",lat:23.4683,lng:91.1768,travel:20,dur:19,min:19,kmEn:"2 km · rickshaw",kmBn:"২ কিমি · রিকশা",skipAt:999,icon:"🚂"}];
+var T={
+en:{ldT:"Live Day Mode",ldS:"Tell it the train delay once — the whole day re-plans itself.",live:"LIVE · 24 DEC",prev:"PREVIEW",clock:"Clock",q:"How late is Provati?",min:"min",onTime:"On time",arrL:"…or actual Cumilla arrival",nowL:"Time now (preview)",reset:"Reset",tier:function(d,a){return d===0?"On time — full plan, all 9 places. Arrive Cumilla "+a+".":"Delay "+d+" min — arrive Cumilla "+a+". Schedule shifted, skipped places greyed."},
+nowT:"You should be at",nextT:"Next",travel:"On the way / waiting",before:"Not started yet",after:"Day finished — safe journey home",none:"—",leaveIn:function(m){return m<=0?"Leave now!":"Leave in "+m+" min"},startsIn:function(m){return "Starts in "+m+" min"},dead:"⏰ Fixed deadline: leave Dharmasagar by 4:50 PM · Maghrib 5:16 at station · Godhuli 5:29 PM. This never moves.",
+skip:"Skipped",mapT:"Route on the map",mapS:"Every place pinned in order. Tap a pin for its name and time.",mapNote:"Pins are approximate. Straight line shows order, not the road. Tap a number below to jump to that pin.",
+expT:"Expense tracker",expS:"Write each expense — see what is left of the ৳900 budget.",nameL:"Expense name",amtL:"Amount ৳",add:"＋ Add",namePh:"e.g. CNG fare",del:"Delete",empty:"No expenses yet. Add your first one above.",spent:"Spent",left:"Left of ৳900",over:function(n){return "⚠ ৳"+n+" over budget!"},ok:function(n){return "৳"+n+" left — within budget."},quick:[["CNG",40],["Auto",20],["Ticket",30],["Water",20],["Rickshaw",30]]},
+bn:{ldT:"লাইভ ডে মোড",ldS:"ট্রেন কত দেরি একবার জানান — পুরো দিনের প্ল্যান নিজে ঠিক হয়ে যাবে।",live:"লাইভ · ২৪ ডিসেম্বর",prev:"প্রিভিউ",clock:"ঘড়ি",q:"প্রভাতী কত মিনিট দেরি?",min:"মিনিট",onTime:"সময়মতো",arrL:"…অথবা কুমিল্লা পৌঁছানোর আসল সময়",nowL:"এখনকার সময় (প্রিভিউ)",reset:"রিসেট",tier:function(d,a){return d===0?"সময়মতো — পুরো প্ল্যান, ৯টা জায়গাই। কুমিল্লা পৌঁছানো "+a+"।":"দেরি "+bn(d)+" মিনিট — কুমিল্লা পৌঁছানো "+a+"। সময় সরে গেছে, বাদ জায়গা ধূসর।"},
+nowT:"এখন থাকার কথা",nextT:"এরপর",travel:"পথে / অপেক্ষা",before:"এখনো শুরু হয়নি",after:"দিন শেষ — নিরাপদে বাড়ি ফিরুন",none:"—",leaveIn:function(m){return m<=0?"এখনই রওনা দিন!":"রওনা দিতে বাকি "+bn(m)+" মিনিট"},startsIn:function(m){return "শুরু হতে বাকি "+bn(m)+" মিনিট"},dead:"⏰ নির্দিষ্ট ডেডলাইন: বিকেল ৪:৫০-এ ধর্মসাগর ছাড়ুন · মাগরিব ৫:১৬ স্টেশনে · গোধূলি বিকেল ৫:২৯। এটা কখনো পিছবে না।",
+skip:"বাদ",mapT:"মানচিত্রে রুট",mapS:"সব জায়গা ক্রম অনুযায়ী পিন করা। পিনে চাপ দিলে নাম ও সময় দেখাবে।",mapNote:"পিন আনুমানিক জায়গায়। সরল রেখা শুধু ক্রম বোঝায়, রাস্তা নয়। নিচের নম্বরে চাপ দিলে সেই পিনে যাবে।",
+expT:"খরচ হিসাব",expS:"প্রতিটা খরচ লিখুন — ৯০০ টাকা বাজেটের কত বাকি দেখুন।",nameL:"খরচের নাম",amtL:"টাকা",add:"＋ যোগ করুন",namePh:"যেমন: সিএনজি ভাড়া",del:"মুছুন",empty:"এখনো কোনো খরচ নেই। উপরে প্রথমটা যোগ করুন।",spent:"খরচ হয়েছে",left:"৯০০ টাকার বাকি",over:function(n){return "⚠ বাজেটের চেয়ে "+bn(n)+" টাকা বেশি!"},ok:function(n){return bn(n)+" টাকা বাকি — বাজেটের মধ্যে আছে।"},quick:[["সিএনজি",40],["অটো",20],["টিকিট",30],["পানি",20],["রিকশা",30]]}};
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function lang(){return document.documentElement.lang==="bn"?"bn":"en"}
+function num(n){return lang()==="bn"?bn(n):String(n)}
+function fmt(m){m=Math.round(m);var h=Math.floor(m/60),mm=m%60,ap=h>=12?"PM":"AM",h12=h%12||12;
+ if(lang()==="bn"){var part=h<12?"সকাল":h<16?"দুপুর":h<18?"বিকেল":"সন্ধ্যা";return part+" "+bn(h12)+":"+bn(mm<10?"0"+mm:mm)}
+ return h12+":"+(mm<10?"0":"")+mm+" "+ap}
+function hhmm(m){var h=Math.floor(m/60),mm=m%60;return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm}
+function dhakaNow(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
+ return{date:o.year+"-"+o.month+"-"+o.day,min:(+o.hour%24)*60+(+o.minute)}}catch(e){var d=new Date();return{date:"",min:d.getHours()*60+d.getMinutes()}}}
+var delay=0,clockEdited=false,clockMin=dhakaNow().min;
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"{}");if(typeof saved.delay==="number")delay=Math.max(0,Math.min(240,saved.delay))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({delay:delay}))}catch(e){}}
+function compute(d){
+ var items=PLACES.slice(1).map(function(p){var x=Object.assign({},p);x.skipped=d>=p.skipAt;x.dur=p.dur;return x});
+ function pass(){var t=ARR+d,prev="station";
+  items.forEach(function(x){if(x.skipped)return;
+   var tr=x.travel,kmEn=x.kmEn,kmBn=x.kmBn;
+   if(x.id==="lunch"&&prev==="station"){tr=30;kmEn="≈9 km · CNG direct";kmBn="প্রায় ৯ কিমি · সিএনজি সরাসরি"}
+   if(x.id==="shalban"&&prev==="lunch"){tr=5;kmEn="walk / short auto";kmBn="হেঁটে / ছোট অটো"}
+   x.tr=tr;x.legEn=kmEn;x.legBn=kmBn;
+   x.start=Math.max(t+tr,x.earliest||0);x.end=x.start+x.dur;
+   if(x.latest&&x.end>x.latest){x.dur=Math.max(x.min,x.latest-x.start);x.end=x.start+x.dur}
+   t=x.end;prev=x.id});}
+ pass();
+ var guard=0;
+ while(guard++<60){var dh=items.filter(function(x){return x.id==="dharma"})[0];
+  if(!dh||dh.end<=DEAD)break;
+  var cand=items.filter(function(x){return !x.skipped&&x.id!=="return"&&x.dur>x.min})
+   .sort(function(a,b){return (b.dur-b.min)-(a.dur-a.min)})[0];
+  if(!cand)break;cand.dur--;pass()}
+ var ret=items.filter(function(x){return x.id==="return"})[0];
+ if(ret){ret.end=TRAIN;ret.start=Math.min(ret.start,TRAIN-10)}
+ return items}
+var schedule=[];
+function applyGrey(){var cards=document.querySelectorAll("#stops .st");
+ var order=["war","rani","uni","shalban","museum","nab","rupban","itakhola","dharma"];
+ cards.forEach(function(c,i){var it=schedule.filter(function(x){return x.id===order[i]})[0];
+  c.classList.toggle("ld-skip",!!(it&&it.skipped))})}
+function render(){
+ var t=T[lang()];schedule=compute(delay);
+ document.getElementById("ldT").textContent=t.ldT;document.getElementById("ldS").textContent=t.ldS;
+ var dn=dhakaNow(),isDay=dn.date==="2026-12-24";
+ document.getElementById("ldBadge").textContent=isDay?t.live:t.prev;
+ document.getElementById("ldClock").textContent=t.clock+" "+fmt(clockMin);
+ document.getElementById("ldQ").textContent=t.q;
+ document.getElementById("ldArrL").textContent=t.arrL;document.getElementById("ldNowL").textContent=t.nowL;
+ document.getElementById("ldReset").textContent=t.reset;
+ document.getElementById("ldArr").value=hhmm(ARR+delay);
+ if(document.activeElement!==document.getElementById("ldNowIn"))document.getElementById("ldNowIn").value=hhmm(clockMin);
+ var chips=[0,15,30,45,60,90,120];
+ document.getElementById("ldChips").innerHTML=chips.map(function(c){
+  return '<button type="button" class="ldChip'+(c===delay?" on":"")+'" data-d="'+c+'" aria-pressed="'+(c===delay)+'">'+(c===0?t.onTime:num(c)+" "+t.min)+"</button>"}).join("");
+ document.getElementById("ldTier").textContent=t.tier(delay,fmt(ARR+delay));
+ var kept=schedule.filter(function(x){return !x.skipped});
+ var now=null,next=null;
+ kept.forEach(function(x){if(clockMin>=x.start&&clockMin<x.end)now=x;if(!next&&x.start>clockMin)next=x});
+ document.getElementById("ldNowT").textContent=t.nowT;document.getElementById("ldNextT").textContent=t.nextT;
+ document.getElementById("ldNowName").textContent=now?(now.icon?now.icon+" ":"")+now[lang()]:clockMin<ARR+delay?t.before:clockMin>=TRAIN?t.after:t.travel;
+ document.getElementById("ldNowTime").textContent=now?fmt(now.start)+" – "+fmt(now.end):"";
+ document.getElementById("ldNextName").textContent=next?(next.icon?next.icon+" ":"")+next[lang()]:t.none;
+ document.getElementById("ldNextMeta").textContent=next?fmt(next.start)+" · "+(lang()==="bn"?next.legBn:next.legEn):"";
+ var leave="";
+ if(now)leave=t.leaveIn(Math.round(now.end-clockMin));
+ else if(next)leave=t.startsIn(Math.round(next.start-clockMin));
+ document.getElementById("ldLeave").textContent=leave;
+ var pct=Math.max(0,Math.min(100,(clockMin-ARR)/(TRAIN-ARR)*100));
+ document.getElementById("ldProgBar").style.width=pct+"%";
+ document.getElementById("ldList").innerHTML=schedule.map(function(x){
+  var cls=x.skipped?"skip":now&&x.id===now.id?"now":next&&x.id===next.id?"next":clockMin>=x.end?"done":"";
+  var time=x.skipped?"✕ "+t.skip:fmt(x.start)+" – "+fmt(x.end);
+  return '<li class="ldRow '+cls+'"><span class="ldDot"></span><b>'+(x.icon?x.icon+" ":"")+x[lang()]+'</b><span class="ldTime">'+time+"</span></li>"}).join("");
+ document.getElementById("ldDead").textContent=t.dead;
+ applyGrey();renderMapLabels();renderExp()}
+document.getElementById("ldChips").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;delay=+b.dataset.d;save();render()});
+document.getElementById("ldArr").addEventListener("change",function(e){var v=e.target.value;if(!v)return;var p=v.split(":");delay=Math.max(0,Math.min(240,(+p[0])*60+(+p[1])-ARR));save();render()});
+document.getElementById("ldNowIn").addEventListener("change",function(e){var v=e.target.value;if(!v)return;var p=v.split(":");clockMin=(+p[0])*60+(+p[1]);clockEdited=true;render()});
+document.getElementById("ldReset").addEventListener("click",function(){delay=0;clockEdited=false;clockMin=dhakaNow().min;save();render()});
+setInterval(function(){if(!clockEdited){var m=dhakaNow().min;if(m!==clockMin){clockMin=m;render()}}},30000);
+/* map */
+var map=null,markers=[],LF=window.L;
+function mapPlaces(){return PLACES.filter(function(p){return p.id!=="lunch"&&p.id!=="asr"})}
+function fallbackMap(){
+ var el=document.getElementById("routeMap");if(el.dataset.fb)return;el.dataset.fb="1";
+ var pts=mapPlaces(),lats=pts.map(function(p){return p.lat}),lngs=pts.map(function(p){return p.lng});
+ var la0=Math.min.apply(null,lats),la1=Math.max.apply(null,lats),ln0=Math.min.apply(null,lngs),ln1=Math.max.apply(null,lngs);
+ var OFF={station:[-4,-5],dharma:[2,4],return:[5,-6],uni:[7,2],shalban:[-6,-1],museum:[5,0],nab:[6,-4],rupban:[-6,-3],itakhola:[3,-7]};
+ function xy(p){var o=OFF[p.id]||[0,0];return[8+(p.lng-ln0)/(ln1-ln0)*84+o[0],92-(p.lat-la0)/(la1-la0)*84+o[1]]}
+ var line=pts.map(function(p){var c=xy(p);return c[0]+","+c[1]}).join(" ");
+ el.innerHTML='<svg class="fbSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+line+'" fill="none" stroke="#0f5a2e" stroke-width="1.1" stroke-dasharray="2.4 2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
+ +pts.map(function(p,i){var c=xy(p);return '<button type="button" class="fbPin'+(i===0||i===pts.length-1?" end":"")+'" data-i="'+i+'" style="left:'+c[0]+'%;top:'+c[1]+'%" aria-label="'+p[lang()]+'">'+(i===0?"◆":i)+"</button>"}).join("");
+ el.addEventListener("click",function(e){var b=e.target.closest(".fbPin");if(b)showPin(+b.dataset.i)})}
+function showPin(i){var p=mapPlaces()[i],sched={};schedule.forEach(function(x){sched[x.id]=x});
+ var s=sched[p.id],time=p.id==="station"?fmt(ARR+delay):s?(s.skipped?"✕ "+T[lang()].skip:fmt(s.start)+" – "+fmt(s.end)):"";
+ document.getElementById("mapInfo").textContent=(i===0?"◆":num(i))+" · "+p[lang()]+" · "+time;
+ if(map&&markers[i]){map.flyTo([p.lat,p.lng],15);setTimeout(function(){markers[i].openPopup()},650)}}
+function initMap(){
+ document.getElementById("mapT").textContent=T[lang()].mapT;
+ if(map)return;
+ if(!LF||typeof LF.map!=="function"){fallbackMap();return}
+ map=LF.map("routeMap",{scrollWheelZoom:false});
+ LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(map);
+ var pts=mapPlaces().map(function(p){return[p.lat,p.lng]});
+ LF.polyline(pts,{color:"#0f5a2e",weight:4,opacity:.85,dashArray:"2 8",lineCap:"round"}).addTo(map);
+ mapPlaces().forEach(function(p,i){
+  var icon=LF.divIcon({className:"mapPinWrap",html:'<span class="mapPin'+(i===0||i===mapPlaces().length-1?" end":"")+'">'+(i===0?"◆":i)+"</span>",iconSize:[30,30],iconAnchor:[15,15]});
+  var mk=LF.marker([p.lat,p.lng],{icon:icon}).addTo(map);markers.push(mk)});
+ map.fitBounds(LF.latLngBounds(pts),{padding:[28,28]});
+ renderMapLabels()}
+function renderMapLabels(){
+ var t=T[lang()];
+ document.getElementById("mapT").textContent=t.mapT;document.getElementById("mapS").textContent=t.mapS;
+ document.getElementById("mapNote").textContent=t.mapNote;
+ var sched={};schedule.forEach(function(x){sched[x.id]=x});
+ document.getElementById("mapLegend").innerHTML=mapPlaces().map(function(p,i){
+  var s=sched[p.id],time=p.id==="station"?fmt(ARR+delay):s?(s.skipped?"✕ "+t.skip:fmt(s.start)):"";
+  return '<button type="button" class="mapLeg" data-i="'+i+'"><i>'+(i===0?"◆":i)+"</i>"+p[lang()]+' <span>'+time+"</span></button>"}).join("");
+ markers.forEach(function(mk,i){var p=mapPlaces()[i],s=sched[p.id];
+  var time=p.id==="station"?fmt(ARR+delay):s?(s.skipped?"✕ "+t.skip:fmt(s.start)+" – "+fmt(s.end)):"";
+  mk.bindPopup("<b>"+p[lang()]+"</b><br>"+time)})}
+document.getElementById("mapLegend").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)showPin(+b.dataset.i)});
+if(document.readyState==="complete")initMap();else window.addEventListener("load",initMap);
+setTimeout(initMap,1200);
+/* expenses */
+var expenses=[];
+try{expenses=JSON.parse(localStorage.getItem(EKEY)||"[]");if(!Array.isArray(expenses))expenses=[]}catch(e){expenses=[]}
+function saveExp(){try{localStorage.setItem(EKEY,JSON.stringify(expenses))}catch(e){}}
+function money(n){return lang()==="bn"?bn(n)+" টাকা":"৳"+n}
+function renderExp(){
+ var t=T[lang()];
+ document.getElementById("expT").textContent=t.expT;document.getElementById("expS").textContent=t.expS;
+ document.getElementById("expNameL").textContent=t.nameL;document.getElementById("expAmtL").textContent=t.amtL;
+ document.getElementById("expName").placeholder=t.namePh;document.getElementById("expAdd").textContent=t.add;
+ document.getElementById("expQuick").innerHTML=t.quick.map(function(q,i){
+  return '<button type="button" class="expQ" data-q="'+i+'">'+q[0]+" · "+money(q[1])+"</button>"}).join("");
+ var total=expenses.reduce(function(s,x){return s+x.amt},0);
+ document.getElementById("expList").innerHTML=expenses.map(function(x,i){
+  return '<li class="expRow"><b>'+x.name.replace(/</g,"&lt;")+'</b><span>'+money(x.amt)+'</span><button type="button" class="expDel" data-i="'+i+'" aria-label="'+t.del+'">✕</button></li>'}).join("");
+ document.getElementById("expEmpty").textContent=expenses.length?"":t.empty;
+ document.getElementById("expSpentL").textContent=t.spent;document.getElementById("expLeftL").textContent=t.left;
+ document.getElementById("expSpent").textContent=money(total);
+ document.getElementById("expLeft").textContent=money(Math.max(0,900-total));
+ var bar=document.getElementById("expBar");
+ bar.style.width=Math.min(100,total/900*100)+"%";
+ bar.classList.toggle("over",total>900);
+ document.getElementById("expMsg").textContent=total>900?t.over(total-900):t.ok(900-total)}
+function addExp(name,amt){name=String(name||"").trim();amt=Math.round(+amt);
+ if(!name||!amt||amt<1)return false;expenses.push({name:name,amt:amt});saveExp();renderExp();return true}
+document.getElementById("expForm").addEventListener("submit",function(e){e.preventDefault();
+ var n=document.getElementById("expName"),a=document.getElementById("expAmt");
+ if(addExp(n.value,a.value)){n.value="";a.value="";n.focus()}});
+document.getElementById("expQuick").addEventListener("click",function(e){var b=e.target.closest("[data-q]");if(!b)return;
+ var q=T[lang()].quick[+b.dataset.q];addExp(q[0],q[1])});
+document.getElementById("expList").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;
+ expenses.splice(+b.dataset.i,1);saveExp();renderExp()});
+render();
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(function(){render();initMap()},60)});
+var stopsEl=document.getElementById("stops");
+if(stopsEl&&window.MutationObserver)new MutationObserver(function(){applyGrey()}).observe(stopsEl,{childList:true});
+})();
+</script>
 <section><h2 class="s rv" id="rT"></h2><p class="sub rv" id="rS"></p><div class="jr" id="jr"><div class="eng">🚂</div><div id="stops"></div></div></section>
 <section id="pray"><h2 class="s" id="ptT"></h2><p class="sub" id="ptS"></p><p class="pt-v" id="ptV"></p><div class="pt-panel" id="ptP"><div class="pt-vis"><div class="pt-bar" aria-hidden="true"><div class="bands"></div></div></div><div class="pt-leg" id="ptL"></div><div class="pt-cols" id="ptC"></div></div><small class="pt-n" id="ptN"></small></section>
 
