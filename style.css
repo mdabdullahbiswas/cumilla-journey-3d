@@ -1252,17 +1252,6 @@ html[lang=bn] .alertchip{font-size:14.5px;line-height:1.6}
 :root:not([data-theme="light"]) .ldBadge{color:#06210f;background:var(--gold)}
 .ldBadge i{width:9px;height:9px;border-radius:50%;background:#ff5a4e;animation:pulse 1.6s ease-in-out infinite}
 .ldClock{font-weight:700;color:var(--mute)}
-.ldQ{font-weight:800;font-size:18px;margin:18px 0 10px}
-.ldChips{display:flex;flex-wrap:wrap;gap:8px}
-.ldChip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;transition:transform .15s,box-shadow .15s}
-.ldChip:hover{transform:translateY(-1px)}
-.ldChip.on{background:linear-gradient(135deg,var(--g2),var(--g));color:#fff8dd;border-color:transparent;box-shadow:0 10px 20px -10px rgba(15,90,46,.7)}
-.ldInputs{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}
-.ldLab{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:var(--mute)}
-.ldLab.grow{flex:1 1 180px}
-.ldLab input{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;min-height:48px}
-.ldLab input:focus{outline:3px solid var(--gold);outline-offset:1px}
-.ldReset{font:inherit;font-weight:800;cursor:pointer;border-radius:14px;padding:12px 18px;min-height:48px;border:1.5px solid var(--gold);background:var(--gold2);color:var(--ink)}
 .ldTier{font-weight:700;margin:16px 0 0;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--gold) 16%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
 .ldNowGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 .ldNow,.ldNext{border:1px solid var(--line);border-radius:20px;padding:18px;background:color-mix(in srgb,var(--surf) 82%,var(--bg));display:flex;flex-direction:column;gap:4px}
