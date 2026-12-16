@@ -1311,29 +1311,28 @@ html[lang=bn] .alertchip{font-size:14.5px;line-height:1.6}
 .fbPin:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .mapInfo{min-height:28px;font-weight:800;margin:14px 0 0;color:var(--g)}
 
-/* premium notice ticker — red NOTICE label + scrolling items (screenshot style) */
-#adminNotice{position:relative;z-index:55;display:flex;align-items:stretch;margin:56px 0 0;height:46px;overflow:hidden;color:#17301f;background:linear-gradient(180deg,#fffef8,#f4f8ec);border-top:1px solid rgba(15,90,46,.14);border-bottom:2px solid rgba(245,196,67,.85);box-shadow:0 14px 30px -18px rgba(15,90,46,.55),inset 0 1px 0 #fff}
-:root:not([data-theme="light"]) #adminNotice{color:#eaf6e2;background:linear-gradient(180deg,#12291a,#0b1f12);border-top-color:rgba(245,196,67,.25);box-shadow:0 14px 30px -16px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+/* premium notice ticker — site green+gold+sky theme, blends with header/hero */
+#adminNotice{position:relative;z-index:55;display:flex;align-items:stretch;margin:56px 0 0;height:46px;overflow:hidden;color:var(--ink);background:linear-gradient(90deg,color-mix(in srgb,var(--sky1) 45%,var(--surf)),var(--surf) 45%,color-mix(in srgb,var(--gold) 16%,var(--surf)));border-bottom:2px solid color-mix(in srgb,var(--gold) 80%,transparent);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--g) 65%,transparent),inset 0 1px 0 color-mix(in srgb,var(--gold) 35%,transparent)}
 #adminNotice[hidden]{display:none}
-.ntLabel{position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 26px 0 16px;color:#fff;background:linear-gradient(120deg,#a30d24,#d81f36 55%,#ef3a4b);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);box-shadow:8px 0 18px -8px rgba(216,31,54,.8);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.ntLabel{position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 26px 0 16px;color:#fff;background:linear-gradient(120deg,color-mix(in srgb,var(--g) 82%,#06210f),var(--g) 55%,var(--g2));clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+:root:not([data-theme="light"]) .ntLabel{color:#06210f}
 html[lang=bn] .ntLabel{letter-spacing:.02em;font-size:14px}
-.ntLabel i{width:8px;height:8px;border-radius:50%;background:#fff;flex:none;box-shadow:0 0 0 0 rgba(255,255,255,.75);animation:ntPulse 1.5s ease-out infinite}
+.ntLabel i{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 75%,transparent);animation:ntPulse 1.5s ease-out infinite}
 .ntLabel::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-130%);animation:ntShine 3.4s ease-in-out infinite;pointer-events:none}
 .ntView{position:relative;flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 36px),transparent)}
 .ntTrack{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:ntTicker 28s linear infinite}
 #adminNotice:hover .ntTrack,#adminNotice.ntPaused .ntTrack,#adminNotice:focus-within .ntTrack{animation-play-state:paused}
 .ntHalf{display:inline-flex;align-items:center;flex:none}
-.ntItem{display:inline-flex;align-items:center;gap:10px;padding:0 6px 0 18px;font-size:14.5px;font-weight:700;line-height:1.35}
+.ntItem{display:inline-flex;align-items:center;gap:10px;padding:0 6px 0 18px;font-size:14.5px;font-weight:700;line-height:1.35;color:var(--ink)}
 .ntPill{flex:none;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:800;line-height:1.5;border:1px solid transparent}
-.ntHoliday{background:#e2efff;color:#2563eb;border-color:#bfd9ff}
-.ntGeneral{background:#e3f6e6;color:#178a4c;border-color:#bfe8cb}
-.ntUrgent{background:#ffe7e7;color:#d81f36;border-color:#ffc9c9}
-:root:not([data-theme="light"]) .ntHoliday{background:rgba(37,99,235,.2);color:#9ec5ff;border-color:rgba(120,170,255,.4)}
-:root:not([data-theme="light"]) .ntGeneral{background:rgba(23,138,76,.22);color:#8fe3ae;border-color:rgba(110,220,155,.35)}
-:root:not([data-theme="light"]) .ntUrgent{background:rgba(216,31,54,.2);color:#ffb3ba;border-color:rgba(255,120,135,.4)}
-.ntDia{color:#e0a81e;font-size:9px;margin-left:8px}
+.ntHoliday{background:color-mix(in srgb,var(--sky1) 55%,var(--surf));color:color-mix(in srgb,var(--sky1) 35%,var(--ink));border-color:color-mix(in srgb,var(--sky1) 70%,var(--line))}
+.ntGeneral{background:color-mix(in srgb,var(--g2) 16%,var(--surf));color:var(--g);border-color:color-mix(in srgb,var(--g2) 38%,var(--line))}
+.ntUrgent{background:var(--gold);color:#06210f;border-color:color-mix(in srgb,var(--gold) 70%,var(--br))}
+:root:not([data-theme="light"]) .ntHoliday{color:#bfe3f7}
+:root:not([data-theme="light"]) .ntGeneral{color:#8fe3ae}
+.ntDia{color:var(--gold);font-size:9px;margin-left:8px}
 @keyframes ntTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes ntShine{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
-@keyframes ntPulse{70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@keyframes ntPulse{70%{box-shadow:0 0 0 8px rgba(245,196,67,0)}100%{box-shadow:0 0 0 0 rgba(245,196,67,0)}}
 @media(max-width:640px){#adminNotice{height:44px;margin-top:52px}.ntLabel{padding:0 22px 0 12px;font-size:12px}html[lang=bn] .ntLabel{font-size:13px}.ntItem{font-size:13.5px;gap:8px;padding-left:14px}.ntPill{font-size:11.5px;padding:2px 9px}}
 @media (prefers-reduced-motion:reduce){.ntTrack{animation:none}.ntLabel i,.ntLabel::after{animation:none}.ntView{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
