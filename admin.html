@@ -116,6 +116,7 @@ input[type=range]{accent-color:var(--g2);padding:0;border:0;background:transpare
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
+<script src="sync.js"></script>
 
 <script>
 "use strict";
@@ -164,7 +165,13 @@ noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticeP
 dataT:"ডেটা",dataS:"সেটিংস এই ব্রাউজারেই থাকে। অন্য ফোনে নিতে এক্সপোর্ট করে ফাইলটা পাঠান, সেখানে ইমপোর্ট করুন।",
 exp:"⬇ এক্সপোর্ট (JSON)",imp:"⬆ ইমপোর্ট",reset:"↺ আগের মতো করুন",saved:"✓ সেভ হয়েছে — মূল সাইটে প্রয়োগ",dirty:"● সেভ বাকি",clean:"✓ সেভ করা আছে",
 view:"সাইট দেখুন ↗",save:"✓ সেভ করুন",resetAsk:"সব সেটিংস আগের মতো হয়ে যাবে। নিশ্চিত?",importOk:"✓ ইমপোর্ট হয়েছে, এখন সেভ করুন",importBad:"ফাইলটা ঠিক নেই",
-foot:"নোট: অ্যাডমিন প্যানেলের বদল শুধু এই ফোন/ব্রাউজারেই প্রয়োগ হয় (localStorage)। সবার জন্য বদলাতে হলে কোড আপডেট করে আপলোড করতে হবে।"},
+foot:"নোট: অ্যাডমিন প্যানেলের বদল শুধু এই ফোন/ব্রাউজারেই প্রয়োগ হয় (localStorage)। সবার জন্য বদলাতে হলে কোড আপডেট করে আপলোড করতে হবে।",
+heroSync:"সময়, দেরি, জায়গা, ভাড়া, বাজেট — বদলে “সেভ করুন” চাপলেই Google Sheet হয়ে সবার ফোনে পৌঁছে যাবে (সাধারণত ১ মিনিটের মধ্যে)।",
+footSync:"নোট: সেভ করলে বদল Google Sheet-এ জমা হয়, সবার ফোনে একই বদল দেখায়। সেভের সময় অ্যাডমিন পাসওয়ার্ড লাগবে।",
+pwPrompt:"অ্যাডমিন পাসওয়ার্ড দিন (Google Sheet-এ সেভের জন্য):",syncing:"⏳ সবার জন্য সেভ হচ্ছে…",
+syncSaved:"✓ সেভ হয়েছে — সবার ফোনে পৌঁছাবে",syncBadPw:"✕ পাসওয়ার্ড ভুল — আবার সেভ চাপুন",
+syncFail:"⚠ এই ফোনে সেভ হয়েছে, কিন্তু Sheet-এ পৌঁছায়নি — ইন্টারনেট দেখে আবার সেভ করুন",
+syncOff:"পাসওয়ার্ড দেওয়া হয়নি — শুধু এই ফোনে সেভ হয়েছে",pulled:"☁ Sheet থেকে সর্বশেষ সেটিংস এসেছে"},
 en:{title:"Admin Panel",sub:"Cumilla trip · everything in one place",heroT:"Changes apply to the main site",
 heroS:"Times, delay, places, fares, budget — edit and press Save; the site updates on this phone/browser.",
 tabs:["🚂 Train & delay","📍 Places","💰 Budget & fares","✍️ Texts","🗂 Data"],
@@ -182,7 +189,13 @@ noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticeP
 dataT:"Data",dataS:"Settings live in this browser. Export to move them to another phone, then import there.",
 exp:"⬇ Export (JSON)",imp:"⬆ Import",reset:"↺ Reset to defaults",saved:"✓ Saved — applied to main site",dirty:"● Unsaved changes",clean:"✓ Saved",
 view:"View site ↗",save:"✓ Save",resetAsk:"Reset all settings to defaults?",importOk:"✓ Imported — now press Save",importBad:"That file is not valid",
-foot:"Note: admin changes apply only on this phone/browser (localStorage). To change for everyone, the code must be updated and uploaded."}};
+foot:"Note: admin changes apply only on this phone/browser (localStorage). To change for everyone, the code must be updated and uploaded.",
+heroSync:"Times, delay, places, fares, budget — press Save and the change reaches every phone via Google Sheet (usually within a minute).",
+footSync:"Note: saving stores the change in Google Sheet, so every phone sees the same thing. Saving asks for the admin password.",
+pwPrompt:"Enter the admin password (to save to Google Sheet):",syncing:"⏳ Saving for everyone…",
+syncSaved:"✓ Saved — will reach every phone",syncBadPw:"✕ Wrong password — press Save again",
+syncFail:"⚠ Saved on this phone only; Sheet not reached — check internet and save again",
+syncOff:"No password entered — saved on this phone only",pulled:"☁ Latest settings loaded from Sheet"}};
 var lang="bn",tab=0,cfg=load(),isDirty=false;
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var c=JSON.parse(localStorage.getItem(KEY)||"null");
@@ -212,14 +225,14 @@ function render(){
  document.getElementById("hTitle").textContent=x.title;
  document.getElementById("hSub").textContent=x.sub;
  document.getElementById("heroT").textContent=x.heroT;
- document.getElementById("heroS").textContent=x.heroS;
+ document.getElementById("heroS").textContent=(window.CumillaSync&&CumillaSync.enabled)?x.heroSync:x.heroS;
  document.getElementById("stArrL").textContent=x.stArr;
  document.getElementById("stDelayL").textContent=x.stDelay;
  document.getElementById("stBudgetL").textContent=x.stBudget;
  document.getElementById("stPlacesL").textContent=x.stPlaces;
  document.getElementById("viewBtn").textContent=x.view;
  document.getElementById("saveBtn").textContent=x.save;
- document.getElementById("footNote").textContent=x.foot;
+ document.getElementById("footNote").textContent=(window.CumillaSync&&CumillaSync.enabled)?x.footSync:x.foot;
  document.getElementById("tabs").innerHTML=x.tabs.map(function(s,i){
   return '<button type="button" class="tab'+(i===tab?" on":"")+'" data-tab="'+i+'">'+s+"</button>"}).join("");
  var P=document.getElementById("panels"),h="";
@@ -340,9 +353,26 @@ document.getElementById("saveBtn").onclick=function(){
  try{localStorage.setItem(KEY,JSON.stringify(cfg));
   localStorage.setItem("cumillaLiveDay",JSON.stringify({delay:+cfg.train.delay||0,at:Date.now()}));
  }catch(e){}
- isDirty=false;paintDirty();toast(t().saved)};
+ isDirty=false;paintDirty();
+ if(!(window.CumillaSync&&CumillaSync.enabled)){toast(t().saved);return}
+ var pw="";try{pw=sessionStorage.getItem("cumillaAdminPw")||""}catch(e){}
+ if(!pw){pw=prompt(t().pwPrompt)||"";
+  if(!pw){toast(t().syncOff);return}
+  try{sessionStorage.setItem("cumillaAdminPw",pw)}catch(e){}}
+ toast(t().syncing);
+ CumillaSync.saveConfig(cfg,pw).then(function(r){
+  if(r&&r.ok)toast(t().syncSaved);
+  else if(r&&r.error==="bad-password"){
+   try{sessionStorage.removeItem("cumillaAdminPw")}catch(e){}
+   toast(t().syncBadPw)}
+  else toast(t().syncFail)})};
 window.addEventListener("beforeunload",function(e){if(isDirty){e.preventDefault();e.returnValue=""}});
 render();
+if(window.CumillaSync&&CumillaSync.enabled){
+ CumillaSync.watch(function(remote){
+  if(isDirty)return;
+  cfg=Object.assign(clone(DEFAULTS),remote);
+  CumillaSync.store(cfg);render();toast(t().pulled)})}
 </script>
 </body>
 </html>

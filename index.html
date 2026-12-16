@@ -19,6 +19,8 @@ window.CFG_T=function(v,d){if(!v)return d;var a=String(v).split(":");return (+a[
 window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?"0"+mm:mm;
  if(bn){var part=h<12?"সকাল":h<16?"দুপুর":h<18?"বিকেল":"সন্ধ্যা";return part+" "+String(h12).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})+":"+String(z).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
  return h12+":"+z+" "+(h>=12?"PM":"AM")};</script>
+<script src="sync.js"></script>
+<script>if(window.CumillaSync)CumillaSync.watch();</script>
 <link rel="preload" as="image" href="assets/hero-station.webp" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
