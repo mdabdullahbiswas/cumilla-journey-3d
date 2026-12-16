@@ -968,3 +968,127 @@ html[lang=bn] .tk-seat small{letter-spacing:0;text-transform:none}
  .tk-brand{flex:1 1 calc(100% - 60px)}
  .tk-date{flex:1 1 100%;text-align:center}
 }
+
+/* Boarding pass — realistic airline ticket */
+#bpSec .pass{border-radius:18px;border:1px solid #cfe3d2;background:
+ radial-gradient(700px 260px at 85% -10%,rgba(245,196,67,.16),transparent 60%),
+ repeating-radial-gradient(circle at 115% 120%,transparent 0 14px,rgba(10,122,61,.05) 14px 15px),
+ repeating-linear-gradient(0deg,rgba(16,40,26,.016) 0 1px,transparent 1px 3px),
+ linear-gradient(180deg,#fffefa,#fbf7ea);
+ box-shadow:0 34px 64px -30px rgba(6,60,32,.6),0 4px 14px -6px rgba(6,60,32,.35),inset 0 1px 0 #fff}
+:root:not([data-theme="light"]) #bpSec .pass{background:radial-gradient(700px 260px at 85% -10%,rgba(245,196,67,.14),transparent 60%),repeating-radial-gradient(circle at 115% 120%,transparent 0 14px,rgba(245,196,67,.055) 14px 15px),linear-gradient(165deg,#102e1d,#081a0f 72%);border-color:rgba(245,196,67,.45)}
+.al-head{display:flex;align-items:center;gap:13px;padding:15px 22px;color:#fff;background:linear-gradient(100deg,#043d22,#065f2e 45%,#0a8a44 80%,#065f2e);border-bottom:3px solid #f5c443;position:relative;overflow:hidden}
+.al-head::after{content:"";position:absolute;right:-30px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,67,.45),transparent 65%)}
+.al-logo{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#ffe9a8,#f5c443 60%,#d99a16);color:#043d22;box-shadow:inset 0 1px 0 #fff8,0 8px 18px -8px #000;z-index:1}
+.al-brand{flex:1;min-width:0;z-index:1;line-height:1.2}
+.al-brand b{display:block;font-size:clamp(18px,4.4vw,25px);letter-spacing:.05em;font-weight:800;white-space:nowrap}
+html[lang=bn] .al-brand b{letter-spacing:0}
+.al-brand small{color:#ffe9a8;font-weight:700;letter-spacing:.16em;font-size:10.5px}
+html[lang=bn] .al-brand small{letter-spacing:.03em;font-size:12px}
+.al-head-r{display:flex;flex-direction:column;align-items:flex-end;gap:5px;z-index:1}
+.al-bp{font-weight:800;letter-spacing:.22em;font-size:clamp(12px,3vw,16px);white-space:nowrap}
+html[lang=bn] .al-bp{letter-spacing:.02em}
+.al-class{padding:2px 11px;border:1.5px solid #f5c443;border-radius:99px;color:#ffe9a8;font-size:11px;font-weight:800;letter-spacing:.14em}
+.al-body{display:grid;grid-template-columns:1fr 212px}
+.al-main{padding:22px 26px 18px;position:relative}
+.al-route{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start}
+.al-city{min-width:0}
+.al-city.end{text-align:right}
+.al-city>small:first-child{font-size:11px;font-weight:800;letter-spacing:.2em;color:#7a8a7d}
+html[lang=bn] .al-city>small:first-child{letter-spacing:.02em;font-size:12.5px}
+.al-code{font-size:clamp(46px,10vw,72px);font-weight:800;line-height:1.02;letter-spacing:.02em;color:#065f2e;font-variant-numeric:tabular-nums}
+:root:not([data-theme="light"]) .al-code{color:#f5c443}
+.al-city>b{display:block;font-size:clamp(15px,3.6vw,19px)}
+.al-time{font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.15;color:#10281a;font-variant-numeric:tabular-nums}
+:root:not([data-theme="light"]) .al-time{color:#eaf6e2}
+.al-time span{font-size:.45em;letter-spacing:.1em;color:#b8860b}
+.al-sub{display:block;color:#5b7263;font-size:13px}
+:root:not([data-theme="light"]) .al-sub{color:#9dbba6}
+.al-city .locmini{margin-top:8px;padding:4px 11px;font-size:12.5px;color:#065f2e;border-color:rgba(10,122,61,.45);background:rgba(10,122,61,.06)}
+:root:not([data-theme="light"]) .al-city .locmini{color:#fbe7a6}
+.al-mid{display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:34px;color:#0a8a44;min-width:104px}
+.al-arc{width:104px;height:38px}
+.al-train-ic{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#065f2e,#0a8a44);color:#ffe9a8;box-shadow:0 10px 20px -10px rgba(6,60,32,.8),0 0 0 4px rgba(245,196,67,.25);margin-top:-16px}
+.al-dur{margin-top:6px;padding:3px 12px;border-radius:99px;background:#e7f4e4;border:1px solid rgba(10,122,61,.3);color:#065f2e;font-weight:800;font-size:12.5px;white-space:nowrap}
+:root:not([data-theme="light"]) .al-dur{background:rgba(245,196,67,.14);color:#fbe7a6;border-color:rgba(245,196,67,.4)}
+.al-fields{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 0;border-top:1.5px solid rgba(10,122,61,.35);border-bottom:1.5px solid rgba(10,122,61,.35)}
+.al-fields>div{padding:11px 12px 9px;border-right:1px dashed rgba(10,122,61,.3)}
+.al-fields>div:nth-child(4n){border-right:0}
+.al-fields>div:nth-child(-n+4){border-bottom:1px dashed rgba(10,122,61,.3)}
+.al-fields dt{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#7a8a7d}
+html[lang=bn] .al-fields dt{letter-spacing:.01em;font-size:12px}
+.al-fields dd{margin:1px 0 0;font-size:clamp(17px,4vw,22px);font-weight:800;line-height:1.25;white-space:nowrap}
+.al-fields .hl dd{color:#065f2e;background:linear-gradient(180deg,transparent 62%,rgba(245,196,67,.55) 62%)}
+:root:not([data-theme="light"]) .al-fields .hl dd{color:#f5c443}
+.al-fields small{display:block;color:#5b7263;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root:not([data-theme="light"]) .al-fields small{color:#9dbba6}
+.al-note{margin:12px 2px 0;font-size:13px;color:#5b7263;display:flex;gap:8px;align-items:center}
+.al-note::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#c2410c;box-shadow:0 0 0 3px rgba(194,65,12,.18)}
+:root:not([data-theme="light"]) .al-note{color:#9dbba6}
+.al-stub{position:relative;display:flex;flex-direction:column;align-items:center;gap:11px;padding:18px 18px 16px;text-align:center;background:linear-gradient(180deg,rgba(10,122,61,.07),rgba(245,196,67,.13));border-left:2.5px dashed rgba(10,122,61,.55)}
+:root:not([data-theme="light"]) .al-stub{border-left-color:rgba(245,196,67,.5)}
+.al-stub::before,.al-stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1.5px solid rgba(10,122,61,.5);box-shadow:inset 0 2px 5px rgba(6,60,32,.3)}
+.al-stub::before{top:-14px}.al-stub::after{bottom:-14px}
+.al-stub-top{display:flex;flex-direction:column;gap:1px}
+.al-stub-top span{font-size:10.5px;font-weight:800;letter-spacing:.22em;color:#7a8a7d}
+html[lang=bn] .al-stub-top span{letter-spacing:.02em;font-size:12px}
+.al-stub-top b{font-size:19px;letter-spacing:.06em;color:#065f2e}
+:root:not([data-theme="light"]) .al-stub-top b{color:#f5c443}
+.al-qr{display:grid;grid-template-columns:repeat(21,1fr);gap:0;width:118px;height:118px;padding:8px;background:#fff;border-radius:10px;box-shadow:0 12px 26px -14px rgba(6,60,32,.6),inset 0 0 0 1px rgba(10,122,61,.3)}
+.al-qr i.on{background:#0b2e1a}
+.al-stub-f{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;margin:0;width:100%}
+.al-stub-f dt{font-size:10px;font-weight:800;letter-spacing:.16em;color:#7a8a7d}
+html[lang=bn] .al-stub-f dt{letter-spacing:.01em;font-size:11.5px}
+.al-stub-f dd{margin:0;font-weight:800;font-size:16px}
+.al-stub-f dd.big{font-size:21px;color:#065f2e}
+:root:not([data-theme="light"]) .al-stub-f dd.big{color:#f5c443}
+.al-bar{width:100%;height:38px;color:#10281a;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 7px,transparent 7px 9px,currentColor 9px 10px,transparent 10px 14px,currentColor 14px 17px,transparent 17px 19px,currentColor 19px 20px,transparent 20px 24px)}
+:root:not([data-theme="light"]) .al-bar{color:#eaf6e2}
+.al-code2{font-size:10.5px;letter-spacing:.12em;color:#5b7263;font-weight:700}
+:root:not([data-theme="light"]) .al-code2{color:#9dbba6}
+@media(max-width:720px){
+ .al-head{padding:13px 16px;gap:10px}.al-logo{width:42px;height:42px;border-radius:10px}
+ .al-body{grid-template-columns:1fr}
+ .al-main{padding:18px 16px 14px}
+ .al-mid{min-width:76px;padding-top:28px}.al-arc{width:76px;height:28px}
+ .al-fields{grid-template-columns:repeat(4,1fr)}
+ .al-fields>div{padding:9px 7px 7px}
+ .al-fields dd{font-size:15.5px}
+ .al-stub{border-left:0;border-top:2.5px dashed rgba(10,122,61,.55);padding:18px 16px 16px}
+ :root:not([data-theme="light"]) .al-stub{border-top-color:rgba(245,196,67,.5)}
+ .al-stub::before,.al-stub::after{top:-13px;bottom:auto}
+ .al-stub::before{left:-14px}.al-stub::after{left:auto;right:-14px}
+ .al-stub-f{max-width:300px}
+}
+@media(max-width:400px){
+ .al-code{font-size:42px}.al-time{font-size:24px}
+ .al-mid{min-width:60px}.al-arc{width:60px}
+ .al-fields dd{font-size:13.5px}.al-fields small{font-size:10.5px}
+ .al-brand b{font-size:17px}
+}
+
+/* Route cards — distinct light colour per place */
+.rt-card{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 16%,#fff),color-mix(in srgb,var(--c) 6%,#fffdf7) 70%);border:1px solid color-mix(in srgb,var(--c) 42%,#fff);box-shadow:0 18px 34px -24px color-mix(in srgb,var(--c) 65%,#000)}
+:root:not([data-theme="light"]) .rt-card{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 30%,#0e2415),color-mix(in srgb,var(--c) 12%,#081a0f) 75%);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.rt-card>b{color:color-mix(in srgb,var(--c) 72%,#10281a)}
+:root:not([data-theme="light"]) .rt-card>b{color:color-mix(in srgb,var(--c) 45%,#fff)}
+.rt-stop .rt-dot{background:linear-gradient(145deg,color-mix(in srgb,var(--c) 55%,#fff),var(--c));border-color:color-mix(in srgb,var(--c) 60%,#f5c443);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.rt-leg em{color:color-mix(in srgb,var(--c) 75%,#333)}
+:root:not([data-theme="light"]) .rt-leg em{color:color-mix(in srgb,var(--c) 40%,#eaf6e2)}
+.rt-fare{background:color-mix(in srgb,var(--c) 18%,#fff);border:1px solid color-mix(in srgb,var(--c) 45%,#fff);color:color-mix(in srgb,var(--c) 78%,#10281a)}
+:root:not([data-theme="light"]) .rt-fare{background:color-mix(in srgb,var(--c) 28%,transparent);color:#fff;border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+#bpSec .pass{max-width:100%;overflow:hidden}
+.al-body,.al-main,.al-route,.al-fields>div{min-width:0}
+.al-fields .hl dd{display:inline-block;padding-right:5px}
+@media(max-width:720px){
+ .al-brand b{white-space:normal;font-size:16px;line-height:1.25}
+ .al-brand small{letter-spacing:.06em}
+ .al-bp{font-size:11px;letter-spacing:.14em}
+ html[lang=bn] .al-bp{font-size:13px}
+ .al-route{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)}
+ .al-code{font-size:40px}
+ .al-city>b{font-size:14.5px}
+ .al-time{font-size:23px}
+ .al-fields dd{white-space:normal;overflow-wrap:anywhere}
+ .al-fields small{white-space:normal}
+}
