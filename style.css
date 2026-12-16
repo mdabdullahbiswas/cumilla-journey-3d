@@ -1325,8 +1325,8 @@ html[lang=bn] .ntLabel{letter-spacing:.02em;font-size:14px}
 .ntHalf{display:inline-flex;align-items:center;flex:none}
 .ntItem{display:inline-flex;align-items:center;gap:14px;padding:0 8px 0 22px;font-size:15px;font-weight:750;letter-spacing:.01em;line-height:1.35;color:var(--ink)}
 :root:not([data-theme="light"]) :root:not([data-theme="light"]) .ntDia{color:var(--gold);font-size:9px;margin-left:8px}
-@keyframes ntTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ntTicker{0%{transform:translateX(var(--ntFrom,100%))}82%{transform:translateX(var(--ntTo,-100%))}100%{transform:translateX(var(--ntTo,-100%))}}
 @keyframes ntShine{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
 @keyframes ntPulse{70%{box-shadow:0 0 0 8px rgba(245,196,67,0)}100%{box-shadow:0 0 0 0 rgba(245,196,67,0)}}
 @media(max-width:640px){#adminNotice{height:44px;margin:85px 10px 12px;border-radius:12px}.ntLabel{padding:0 22px 0 12px;font-size:12px}html[lang=bn] .ntLabel{font-size:13px}.ntItem{font-size:13.5px;gap:8px;padding-left:14px}}
-@media (prefers-reduced-motion:reduce){.ntTrack{animation:none}.ntLabel i,.ntLabel::after{animation:none}.ntView{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+@media (prefers-reduced-motion:reduce){.ntTrack{animation:none;transform:none}.ntLabel i,.ntLabel::after{animation:none}.ntView{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}

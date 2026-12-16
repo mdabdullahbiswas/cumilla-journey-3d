@@ -445,17 +445,21 @@ function apply(){
  if(el.hidden){track.innerHTML="";return}
  var items=parse(txt);
  if(!items.length){el.hidden=true;track.innerHTML="";return}
- var seq=items.slice();
- while(seq.length<4)seq=seq.concat(items);
- var one=seq.map(function(it){
-  return '<span class="ntItem"><span class="ntTxt">'+esc(it)+'</span><span class="ntDia" aria-hidden="true">◆</span></span>';
+ /* each notice exactly once per loop — never repeated to fill the bar */
+ var one=items.map(function(it,i){
+  return '<span class="ntItem"><span class="ntTxt">'+esc(it)+'</span>'+(i<items.length-1?'<span class="ntDia" aria-hidden="true">◆</span>':'')+'</span>';
  }).join("");
- /* two identical halves = seamless right-to-left loop; second half hidden from AT */
- track.innerHTML='<span class="ntHalf">'+one+'</span><span class="ntHalf" aria-hidden="true">'+one+'</span>';
- /* speed by content length: ~55px/s, min 18s */
+ track.innerHTML='<span class="ntHalf">'+one+'</span>';
+ /* scroll in from the right, out to the left, then a blank pause before
+    the next loop — a single short notice crosses once, with a gap */
  requestAnimationFrame(function(){
-  var half=track.querySelector(".ntHalf");
-  if(half){var w=half.getBoundingClientRect().width;track.style.animationDuration=Math.max(18,Math.round(w/55))+"s"}
+  var half=track.querySelector(".ntHalf"),view=track.parentElement;
+  if(!half||!view)return;
+  var vw=view.getBoundingClientRect().width,w=half.getBoundingClientRect().width;
+  track.style.setProperty("--ntFrom",Math.round(vw)+"px");
+  track.style.setProperty("--ntTo",(-Math.round(w)-24)+"px");
+  track.style.animation="none";void track.offsetWidth;track.style.animation="";
+  track.style.animationDuration=Math.max(9,Math.round((vw+w+24)/50)+3)+"s";
  });
 }
 apply();
