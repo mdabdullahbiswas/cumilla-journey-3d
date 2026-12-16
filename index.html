@@ -104,18 +104,22 @@
 </div>
 <small class="wxSource" id="wxSource"></small>
 </div></section>
-<section id="bpSec"><h2 class="s rv" id="bpT"></h2><div class="pass rv" id="pass"></div><details class="rv" id="dOut"></details><details id="dBack"></details></section>
-<section id="trackSec"><h2 class="s rv" id="trkT"></h2><p class="sub rv" id="trkS"></p><div class="trkGrid" id="trkGrid"></div></section>
+<section id="bpSec"><h2 class="s rv" id="bpT"></h2><div class="pass rv" id="pass"></div></section>
+<section id="trainHub" aria-labelledby="hubT"><h2 class="s rv" id="hubT"></h2><p class="sub rv" id="hubS"></p>
+<div class="hubCard rv">
+<div class="hubTabs" role="tablist" aria-label="Train"><button class="hubTab on" type="button" role="tab" aria-selected="true" aria-controls="panel-times" data-tab="times" id="tab-times"></button><button class="hubTab" type="button" role="tab" aria-selected="false" aria-controls="panel-track" data-tab="track" id="tab-track"></button><button class="hubTab" type="button" role="tab" aria-selected="false" aria-controls="panel-delay" data-tab="delay" id="tab-delay"></button></div>
+<div class="hubPanel" role="tabpanel" aria-labelledby="tab-times" id="panel-times"><div class="hubTimes"><details id="dOut" open></details><details id="dBack" open></details></div></div>
+<div class="hubPanel" role="tabpanel" aria-labelledby="tab-track" id="panel-track" hidden><div class="trkGrid" id="trkGrid"></div></div>
 <script>
 (function(){var T={en:{t:"Live train tracking",s:"Check where your train is, its delay and next stop before leaving.",live:"LIVE",out:"Outbound",back:"Return",prov:"Mahanagar Provati",god:"Mahanagar Godhuli",r1:"Dhaka 7:45 AM → Cumilla 10:51 AM",r2:"Cumilla 5:29 PM → Dhaka 8:45 PM",note:"Both trains run daily. Times verified from TrainKothay & BD Train Tracking.",a:"TrainKothay",b:"BD Train Tracking",open:"Track live"},
 bn:{t:"লাইভ ট্রেন ট্র্যাকিং",s:"বের হওয়ার আগে দেখে নিন ট্রেন কোথায় আছে, কত দেরি, পরের স্টেশন কোনটা।",live:"লাইভ",out:"যাওয়া",back:"ফেরা",prov:"মহানগর প্রভাতী",god:"মহানগর গোধূলি",r1:"ঢাকা সকাল ৭:৪৫ → কুমিল্লা সকাল ১০:৫১",r2:"কুমিল্লা বিকেল ৫:২৯ → ঢাকা রাত ৮:৪৫",note:"দুটো ট্রেনই প্রতিদিন চলে। সময় TrainKothay ও BD Train Tracking থেকে যাচাই করা।",a:"TrainKothay",b:"BD Train Tracking",open:"লাইভ দেখুন"}};
 var L=[["704","prov","out","r1","https://www.trainkothay.com/dhaka-to-chattogram-mohanagar-provati-704/","https://bdtraintracking.com/track/704"],["703","god","back","r2","https://www.trainkothay.com/chattogram-to-dhaka-mohanagar-godhuli-703/","https://bdtraintracking.com/track/703"]];
 function draw(){var t=T[document.documentElement.lang==="bn"?"bn":"en"];
-document.getElementById("trkT").textContent=t.t;document.getElementById("trkS").textContent=t.s;
 document.getElementById("trkGrid").innerHTML=L.map(function(x){return '<article class="trkCard"><div class="trkTop"><span class="trkLive"><i></i>'+t.live+'</span><span class="trkDir">'+t[x[2]]+'</span></div><div class="trkNo">'+x[0]+'</div><h3>'+t[x[1]]+'</h3><p>'+t[x[3]]+'</p><div class="trkBtns"><a class="trkBtn p" href="'+x[4]+'" target="_blank" rel="noopener noreferrer"><span>'+t.a+'</span><b>'+t.open+' ↗</b></a><a class="trkBtn" href="'+x[5]+'" target="_blank" rel="noopener noreferrer"><span>'+t.b+'</span><b>'+t.open+' ↗</b></a></div></article>'}).join("")+'<p class="trkNote">'+t.note+'</p>'}
 draw();document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(draw,0)});})();
 </script>
-<section id="delaySec"><h2 class="s rv" id="dlyT"></h2><p class="sub rv" id="dlyS"></p><div class="dlyWrap rv" id="dlyWrap"></div></section>
+<div class="hubPanel" role="tabpanel" aria-labelledby="tab-delay" id="panel-delay" hidden><p class="hubIntro" id="dlyS"></p><div class="dlyWrap" id="dlyWrap"></div></div>
+</div></section>
 <script>
 (function(){var I=["✓","◐","⚠","⏱"],T={en:{t:"Train late? Backup plan",s:"Provati averages ~1h 32m late. Check live, follow your tier.",arr:"Arrive",skip:"Skip",dead:"⏰ Leave Dharmasagar by 4:50 PM · Godhuli 5:29 · Maghrib 5:16 at station",ret:"↩ Godhuli ~46m late avg — wait at station after 5:10 PM.",tiers:[
 {b:"0–30m late",a:"by 11:21 AM",k:"Full plan — all 8 places",x:"Nothing"},
@@ -128,9 +132,23 @@ bn:{t:"ট্রেন দেরি হলে — বিকল্প প্ল�
 {b:"৬০–৯০ মিনিট",a:"১১:৫১–১২:২১",k:"কোটবাড়ি → শালবন এলাকা → ধর্মসাগর কম সময়",x:"ওয়ার সিমেট্রি, রাণী প্রাসাদ"},
 {b:"৯০+ মিনিট",a:"দুপুর ১২:২১-এর পর",k:"শুধু মূল: শালবন, জাদুঘর, রূপবান, ইটাখোলা, ধর্মসাগর",x:"সিমেট্রি, রাণী, বিশ্ববিদ্যালয়"}]}};
 function draw(){var t=T[document.documentElement.lang==="bn"?"bn":"en"];
-document.getElementById("dlyT").textContent=t.t;document.getElementById("dlyS").textContent=t.s;
+document.getElementById("dlyS").textContent=t.s;
 document.getElementById("dlyWrap").innerHTML=t.tiers.map(function(x,i){return '<article class="dlyCard t'+i+'"><div class="dlyTop"><span class="dlyIco">'+I[i]+'</span><span class="dlyBadge">'+x.b+'</span><span class="dlyArr">'+t.arr+' <b>'+x.a+'</b></span></div><p class="dlyKeep">'+x.k+'</p><p class="dlySkip"><span>✕ '+t.skip+'</span> '+x.x+'</p></article>'}).join("")+'<p class="dlyDead">'+t.dead+'</p><p class="dlyRet">'+t.ret+'</p>'}
 draw();document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(draw,0)});})();
+</script>
+<script>
+(function(){var T={en:{t:"Your trains, one place",s:"Times, live tracking and the backup plan — together.",tabs:["\u25f7 Times","\u25cf Live tracking","\u26a0 If late"]},
+bn:{t:"ট্রেনের সব তথ্য এক জায়গায়",s:"সময়সূচি, লাইভ ট্র্যাকিং আর বিকল্প প্ল্যান — একসাথে।",tabs:["\u25f7 সময়সূচি","\u25cf লাইভ ট্র্যাকিং","\u26a0 দেরি হলে"]}};
+var tabs=[].slice.call(document.querySelectorAll(".hubTab"));
+function labels(){var t=T[document.documentElement.lang==="bn"?"bn":"en"];
+document.getElementById("hubT").textContent=t.t;document.getElementById("hubS").textContent=t.s;
+tabs.forEach(function(b,i){b.textContent=t.tabs[i]})}
+function show(b){tabs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);
+var p=document.getElementById("panel-"+x.dataset.tab);p.hidden=!on;if(on){p.classList.remove("hubIn");void p.offsetWidth;p.classList.add("hubIn")}})}
+tabs.forEach(function(b,i){b.addEventListener("click",function(){show(b)});
+b.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;
+var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();show(n)})});
+labels();document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(labels,0)});})();
 </script>
 <section><h2 class="s rv" id="rT"></h2><p class="sub rv" id="rS"></p><div class="jr" id="jr"><div class="eng">🚂</div><div id="stops"></div></div></section>
 <section id="pray"><h2 class="s" id="ptT"></h2><p class="sub" id="ptS"></p><p class="pt-v" id="ptV"></p><div class="pt-panel" id="ptP"><div class="pt-vis"><div class="pt-bar" aria-hidden="true"><div class="bands"></div></div></div><div class="pt-leg" id="ptL"></div><div class="pt-cols" id="ptC"></div></div><small class="pt-n" id="ptN"></small></section>
