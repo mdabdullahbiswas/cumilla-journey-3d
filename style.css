@@ -1149,3 +1149,25 @@ html[lang=bn] .al-sub{font-size:12px;letter-spacing:.02em;text-transform:none}
 .al-stub-f dd.big{white-space:nowrap;font-size:20px}
 .al-stub-f dd{white-space:nowrap}
 @media(max-width:720px){.al-body{grid-template-columns:1fr}.al-brand b{font-size:17px}}
+
+/* live train tracking */
+.trkGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.trkCard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:22px;background:radial-gradient(340px 180px at 100% 0,color-mix(in srgb,var(--gold) 24%,transparent),transparent 65%),linear-gradient(150deg,color-mix(in srgb,var(--g2) 14%,transparent),transparent 55%),var(--surf);box-shadow:var(--sh)}
+.trkTop{display:flex;justify-content:space-between;align-items:center}
+.trkLive{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--g)}
+.trkLive i{width:9px;height:9px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.5);animation:trkPulse 1.6s infinite}
+@keyframes trkPulse{70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+@media(prefers-reduced-motion:reduce){.trkLive i{animation:none}}
+.trkDir{background:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px}
+.trkNo{font-size:52px;font-weight:800;line-height:1;color:var(--g);margin-top:14px;letter-spacing:-.02em}
+.trkCard h3{font-size:22px;margin-top:4px}
+.trkCard p{color:var(--mute);margin:6px 0 16px;font-weight:600}
+.trkBtns{display:grid;gap:10px}
+.trkBtn{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:10px 16px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--surf) 82%,transparent);color:var(--ink);text-decoration:none;font-weight:700;transition:transform .18s,box-shadow .18s}
+.trkBtn b{color:var(--g);white-space:nowrap}
+.trkBtn.p{background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;border-color:transparent;box-shadow:0 12px 24px -12px rgba(15,90,46,.65)}
+.trkBtn.p b{color:var(--gold)}
+.trkBtn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.trkBtn:active{transform:scale(.98)}
+.trkNote{grid-column:1/-1;color:var(--mute);font-size:14px;margin:0}
+@media(max-width:640px){.trkGrid{grid-template-columns:1fr}.trkNo{font-size:44px}}
