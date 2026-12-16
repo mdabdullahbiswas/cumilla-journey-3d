@@ -80,6 +80,24 @@ input[type=range]{accent-color:var(--g2);padding:0;border:0;background:transpare
 .sumBar{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 4px}
 .sumBar i{display:block;height:100%;background:linear-gradient(90deg,#0f5a2e,#55c27a,var(--gold));border-radius:999px;transition:.3s}
 .note{font-size:13px;color:var(--mute);font-weight:600;line-height:1.65}
+.expForm{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.expForm .grow{flex:1;min-width:180px}.expAmt{width:130px}
+.expAdd{font:inherit;font-weight:800;cursor:pointer;border:none;border-radius:14px;padding:13px 22px;min-height:50px;background:linear-gradient(135deg,var(--g2),#0f5a2e);color:#fff8dd;box-shadow:0 12px 22px -12px rgba(15,90,46,.8)}
+.expQuick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.expQ{font:inherit;font-weight:700;cursor:pointer;border:1.5px dashed color-mix(in srgb,var(--gold) 65%,transparent);background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--ink);border-radius:99px;padding:9px 15px;min-height:42px}
+.expList{list-style:none;margin:16px 0 0;padding:0}
+.expRow{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:16px;margin-top:8px;background:color-mix(in srgb,var(--surf) 82%,var(--bg))}
+.expRow b{flex:1;min-width:0;overflow-wrap:anywhere}.expRow span{font-weight:800;white-space:nowrap}
+.expDel{font:inherit;cursor:pointer;width:38px;height:38px;border-radius:50%;border:1.5px solid color-mix(in srgb,#d64545 55%,transparent);background:color-mix(in srgb,#d64545 12%,transparent);color:#d64545;font-weight:800;flex:none}
+.expEmpty{color:var(--mute);font-weight:600;margin:14px 0 0}
+.expSum{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.expSum div{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--bg)}
+.expSum small{display:block;text-transform:uppercase;letter-spacing:.08em;font-weight:800;font-size:12px;color:var(--mute)}
+.expSum b{font-size:26px}
+.expProg{height:14px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-top:14px;overflow:hidden}
+.expProg i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--g2),var(--gold));transition:width .5s ease}
+.expProg i.over{background:linear-gradient(90deg,#e07b2a,#d64545)}
+.expMsg{font-weight:800;margin:12px 0 0}.expLock{display:inline-block;background:color-mix(in srgb,var(--gold) 22%,transparent);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:800;margin-bottom:10px}
+@media(max-width:640px){.expAmt{width:110px}.expSum b{font-size:22px}}
 [hidden]{display:none!important}
 @media(max-width:640px){h1{font-size:21px;white-space:nowrap}.sub{display:none}.logo{width:38px;height:38px}.pill button{padding:7px 10px}.iconBtn{width:36px;height:36px;flex:none}.grid,.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.rowItem{grid-template-columns:1fr 1fr}.rowItem input:last-child{grid-column:1/-1}.card{padding:16px}.hero{padding:18px}}
 </style>
@@ -150,7 +168,7 @@ var DEFAULTS={
 var T={
 bn:{title:"অ্যাডমিন প্যানেল",sub:"কুমিল্লা ভ্রমণ · সব কন্ট্রোল এক জায়গায়",heroT:"যা বদলাবেন, মূল সাইটে প্রয়োগ হবে",
 heroS:"সময়, দেরি, জায়গা, ভাড়া, বাজেট — বদলে “সেভ করুন” চাপলেই এই ফোন/ব্রাউজারে সাইট আপডেট হয়ে যাবে।",
-tabs:["🚂 ট্রেন ও দেরি","📍 জায়গা","💰 বাজেট ও ভাড়া","✍️ লেখা","🗂 ডেটা"],
+tabs:["🚂 ট্রেন ও দেরি","📍 জায়গা","💰 বাজেট ও ভাড়া","🧾 খরচ হিসাব","✍️ লেখা","🗂 ডেটা"],
 stArr:"কুমিল্লা পৌঁছানো",stDelay:"দেরি",stBudget:"বাজেট",stPlaces:"চালু জায়গা",min:"মিনিট",taka:"টাকা",
 trainT:"ট্রেনের সময়",trainS:"কমলাপুর অনুযায়ী সময় রাখুন। বিমানবন্দর থেকে উঠলেও এই সময়ই সাইটে দেখাবে।",
 outDep:"প্রভাতী ছাড়বে (ঢাকা)",outArr:"কুমিল্লা পৌঁছাবে",retDep:"গোধূলি ছাড়বে (কুমিল্লা)",retArr:"ঢাকা পৌঁছাবে",
@@ -160,6 +178,9 @@ nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"থাকা�
 fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",
 budgetT:"বাজেট",budgetS:"মোট বাজেট খরচ হিসাবের জন্য। নিচের ভাগগুলো বাজেট অংশে দেখাবে।",
 total:"মোট বাজেট (জনপ্রতি, টাকা)",items:"বাজেটের ভাগ",quick:"খরচের দ্রুত বাটন (ভাড়া)",sum:"ভাগগুলোর যোগফল",
+expT:"খরচ হিসাব",expS:"প্রতিটা খরচ লিখুন — বাজেটের কত বাকি দেখুন। এটা শুধু অ্যাডমিনে, পাবলিক সাইটে নয়।",expLock:"🔒 প্রাইভেট · শুধু অ্যাডমিন প্যানেলে",
+expNameL:"খরচের নাম",expAmtL:"টাকা",expAdd:"＋ যোগ করুন",expNamePh:"যেমন: সিএনজি ভাড়া",expDel:"মুছুন",expEmpty:"এখনো কোনো খরচ নেই। উপরে প্রথমটা যোগ করুন।",
+expSpent:"খরচ হয়েছে",expLeft:"বাজেটের বাকি",expOver:function(n){return "⚠ বাজেটের চেয়ে "+bn(n)+" টাকা বেশি!"},expOk:function(n){return bn(n)+" টাকা বাকি — বাজেটের মধ্যে আছে।"},
 textsT:"সাইটের লেখা",textsS:"নোটিশ লিখলে মূল সাইটের উপরে সবুজ ব্যানারে দেখাবে। খালি রাখলে দেখাবে না।",
 noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticePh:"যেমন: কাল সকাল ৭টায় বিমানবন্দর স্টেশনে থাকবে",
 dataT:"ডেটা",dataS:"সেটিংস এই ব্রাউজারেই থাকে। অন্য ফোনে নিতে এক্সপোর্ট করে ফাইলটা পাঠান, সেখানে ইমপোর্ট করুন।",
@@ -174,7 +195,7 @@ syncFail:"⚠ এই ফোনে সেভ হয়েছে, কিন্ত�
 syncOff:"পাসওয়ার্ড দেওয়া হয়নি — শুধু এই ফোনে সেভ হয়েছে",pulled:"☁ Sheet থেকে সর্বশেষ সেটিংস এসেছে"},
 en:{title:"Admin Panel",sub:"Cumilla trip · everything in one place",heroT:"Changes apply to the main site",
 heroS:"Times, delay, places, fares, budget — edit and press Save; the site updates on this phone/browser.",
-tabs:["🚂 Train & delay","📍 Places","💰 Budget & fares","✍️ Texts","🗂 Data"],
+tabs:["🚂 Train & delay","📍 Places","💰 Budget & fares","🧾 Expenses","✍️ Texts","🗂 Data"],
 stArr:"Arrive Cumilla",stDelay:"Delay",stBudget:"Budget",stPlaces:"Places on",min:"min",taka:"Tk",
 trainT:"Train times",trainS:"Keep Kamalapur times, even though you board at Airport station.",
 outDep:"Provati departs (Dhaka)",outArr:"Arrives Cumilla",retDep:"Godhuli departs (Cumilla)",retArr:"Arrives Dhaka",
@@ -184,6 +205,9 @@ nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"Stay (minutes)
 fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",
 budgetT:"Budget",budgetS:"Total budget drives the expense tracker. The breakdown shows in the budget section.",
 total:"Total budget (per person, Tk)",items:"Budget breakdown",quick:"Expense quick buttons (fares)",sum:"Breakdown total",
+expT:"Expense tracker",expS:"Write each expense — see what is left of the budget. Admin only, not on the public site.",expLock:"🔒 Private · admin panel only",
+expNameL:"Expense name",expAmtL:"Amount ৳",expAdd:"＋ Add",expNamePh:"e.g. CNG fare",expDel:"Delete",expEmpty:"No expenses yet. Add your first one above.",
+expSpent:"Spent",expLeft:"Left of budget",expOver:function(n){return "⚠ ৳"+n+" over budget!"},expOk:function(n){return "৳"+n+" left — within budget."},
 textsT:"Site texts",textsS:"A notice appears as a green banner at the top of the main site. Leave empty to hide.",
 noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticePh:"e.g. Be at Airport station by 7 AM",
 dataT:"Data",dataS:"Settings live in this browser. Export to move them to another phone, then import there.",
@@ -217,6 +241,31 @@ function stats(){
  document.getElementById("stPlaces").textContent=num(cfg.places.filter(function(p){return p.enabled}).length)+"/"+num(cfg.places.length)}
 function field(label,path,type,val,extra){
  return '<label><span>'+label+'</span><input type="'+type+'" data-path="'+path+'" value="'+esc(val)+'" '+(extra||"")+'></label>'}
+
+/* expenses — private, admin only; same localStorage key/data as before */
+var EKEY="cumillaExpenses",expenses=[];
+try{expenses=JSON.parse(localStorage.getItem(EKEY)||"[]");if(!Array.isArray(expenses))expenses=[]}catch(e){expenses=[]}
+expenses=expenses.filter(function(x){return x&&x.name&&+x.amt>0}).map(function(x){return{name:String(x.name),amt:Math.round(+x.amt)}});
+function saveExp(){try{localStorage.setItem(EKEY,JSON.stringify(expenses))}catch(e){}}
+function money(n){return lang==="bn"?bn(n)+" টাকা":"৳"+n}
+function addExp(name,amt){name=String(name||"").trim();amt=Math.round(+amt);
+ if(!name||!amt||amt<1)return false;expenses.push({name:name,amt:amt});saveExp();render();return true}
+function expHtml(x){
+ var budget=+cfg.budgetTotal||900;
+ var total=expenses.reduce(function(s2,y){return s2+y.amt},0);
+ var quick=(cfg.quickFares||[]).map(function(q){return[lang==="bn"?(q.bn||q.en):(q.en||q.bn),+q.amt||0]});
+ return '<section class="card"><span class="expLock">'+x.expLock+'</span><h3>'+x.expT+'</h3><p class="hint">'+x.expS+'</p>'
+ +'<form class="expForm" id="exForm"><label class="grow"><span>'+x.expNameL+'</span><input type="text" id="exName" maxlength="40" autocomplete="off" placeholder="'+esc(x.expNamePh)+'"></label>'
+ +'<label class="expAmt"><span>'+x.expAmtL+'</span><input type="number" id="exAmt" min="1" max="100000" inputmode="numeric"></label>'
+ +'<button type="submit" class="expAdd">'+x.expAdd+'</button></form>'
+ +'<div class="expQuick">'+quick.map(function(q,i){return '<button type="button" class="expQ" data-exq="'+i+'">'+esc(q[0])+" · "+money(q[1])+"</button>"}).join("")+"</div>"
+ +(expenses.length?'<ul class="expList">'+expenses.map(function(y,i){
+   return '<li class="expRow"><b>'+esc(y.name)+'</b><span>'+money(y.amt)+'</span><button type="button" class="expDel" data-exdel="'+i+'" aria-label="'+x.expDel+'">✕</button></li>'}).join("")+"</ul>"
+  :'<p class="expEmpty">'+x.expEmpty+"</p>")
+ +'<div class="expSum"><div><small>'+x.expSpent+'</small><b>'+money(total)+'</b></div>'
+ +'<div><small>'+x.expLeft+" ("+money(budget)+')</small><b>'+money(Math.max(0,budget-total))+"</b></div></div>"
+ +'<div class="expProg" aria-hidden="true"><i class="'+(total>budget?"over":"")+'" style="width:'+Math.min(100,budget?total/budget*100:0)+'%"></i></div>'
+ +'<p class="expMsg" aria-live="polite">'+(total>budget?x.expOver(total-budget):x.expOk(budget-total))+"</p></section>"}
 function render(){
  document.documentElement.lang=lang;
  document.getElementById("lBN").classList.toggle("on",lang==="bn");
@@ -283,6 +332,8 @@ function render(){
       +'<input type="number" min="0" data-quick="'+i+'" data-k="amt" value="'+it.amt+'" aria-label="Tk"></div>'}).join("")
    +"</section>";
  }else if(tab===3){
+  h=expHtml(x);
+ }else if(tab===4){
   h='<section class="card"><h3>'+x.textsT+'</h3><p class="hint">'+x.textsS+"</p>"
    +'<label><span>'+x.noticeBn+'</span><textarea data-path="texts.noticeBn" placeholder="'+esc(x.noticePh)+'">'+esc(cfg.texts.noticeBn)+"</textarea></label>"
    +'<label style="margin-top:14px"><span>'+x.noticeEn+'</span><textarea data-path="texts.noticeEn" placeholder="e.g. Be at Airport station by 7 AM">'+esc(cfg.texts.noticeEn)+"</textarea></label></section>";
@@ -319,7 +370,15 @@ document.getElementById("panels").addEventListener("input",function(e){
    if(key==="item"&&k==="amt")render();
    return}}
 });
+document.getElementById("panels").addEventListener("submit",function(e){
+ if(e.target.id!=="exForm")return;e.preventDefault();
+ var n=document.getElementById("exName"),a=document.getElementById("exAmt");
+ if(addExp(n.value,a.value)){var n2=document.getElementById("exName");if(n2)n2.focus()}});
 document.getElementById("panels").addEventListener("click",function(e){
+ var q=e.target.closest("[data-exq]");
+ if(q){var f=(cfg.quickFares||[])[+q.dataset.exq];if(f)addExp(lang==="bn"?(f.bn||f.en):(f.en||f.bn),f.amt);return}
+ var d=e.target.closest("[data-exdel]");
+ if(d){expenses.splice(+d.dataset.exdel,1);saveExp();render();return}
  var mv=e.target.closest("[data-move]");
  if(mv){var i=+mv.dataset.i,j=i+(+mv.dataset.move);
   var tmp=cfg.places[i];cfg.places[i]=cfg.places[j];cfg.places[j]=tmp;
