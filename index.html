@@ -14,11 +14,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
 <script>(function(){try{var t=localStorage.getItem("cumilla-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
 
+<script>/*admin-config*/window.CUMILLA_CFG=(function(){try{return JSON.parse(localStorage.getItem("cumillaAdminConfig")||"null")}catch(e){return null}})();
+window.CFG_T=function(v,d){if(!v)return d;var a=String(v).split(":");return (+a[0])*60+(+a[1]||0)};
+window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?"0"+mm:mm;
+ if(bn){var part=h<12?"সকাল":h<16?"দুপুর":h<18?"বিকেল":"সন্ধ্যা";return part+" "+String(h12).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})+":"+String(z).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+ return h12+":"+z+" "+(h>=12?"PM":"AM")};</script>
 <link rel="preload" as="image" href="assets/hero-station.webp" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="bar"><b id="logo"></b><span class="bctl"><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span><button id="bTh" aria-label="Toggle theme"></button></span></div>
+<div id="adminNotice" hidden style="margin:64px auto 0;max-width:900px;width:calc(100% - 32px);padding:12px 18px;border-radius:16px;background:linear-gradient(100deg,#0f5a2e,#1b8a47);color:#fff;font-weight:600;text-align:center;box-shadow:0 14px 30px -14px rgba(15,90,46,.6)"></div>
 <header class="hero">
 <div class="sky" aria-hidden="true"><div class="stars"></div><div class="o glow"></div><div class="o sun"></div><div class="o moon"></div></div>
 <div class="cloud" style="top:14%"></div><div class="cloud"></div>
@@ -113,6 +119,11 @@
 <script>
 (function(){var T={en:{t:"Live train tracking",s:"Check where your train is, its delay and next stop before leaving.",live:"LIVE",out:"Outbound",back:"Return",prov:"Mahanagar Provati",god:"Mahanagar Godhuli",r1:"Dhaka 7:45 AM → Cumilla 10:51 AM",r2:"Cumilla 5:29 PM → Dhaka 8:45 PM",note:"Both trains run daily. Times verified from TrainKothay & BD Train Tracking.",a:"TrainKothay",b:"BD Train Tracking",open:"Track live"},
 bn:{t:"লাইভ ট্রেন ট্র্যাকিং",s:"বের হওয়ার আগে দেখে নিন ট্রেন কোথায় আছে, কত দেরি, পরের স্টেশন কোনটা।",live:"লাইভ",out:"যাওয়া",back:"ফেরা",prov:"মহানগর প্রভাতী",god:"মহানগর গোধূলি",r1:"ঢাকা সকাল ৭:৪৫ → কুমিল্লা সকাল ১০:৫১",r2:"কুমিল্লা বিকেল ৫:২৯ → ঢাকা রাত ৮:৪৫",note:"দুটো ট্রেনই প্রতিদিন চলে। সময় TrainKothay ও BD Train Tracking থেকে যাচাই করা।",a:"TrainKothay",b:"BD Train Tracking",open:"লাইভ দেখুন"}};
+if(window.CUMILLA_CFG&&CUMILLA_CFG.train){var _tr=CUMILLA_CFG.train;
+T.en.r1="Dhaka "+CFG_F(CFG_T(_tr.outDep,465))+" \u2192 Cumilla "+CFG_F(CFG_T(_tr.outArr,651));
+T.en.r2="Cumilla "+CFG_F(CFG_T(_tr.retDep,1049))+" \u2192 Dhaka "+CFG_F(CFG_T(_tr.retArr,1245));
+T.bn.r1="\u09a2\u09be\u0995\u09be "+CFG_F(CFG_T(_tr.outDep,465),1)+" \u2192 \u0995\u09c1\u09ae\u09bf\u09b2\u09cd\u09b2\u09be "+CFG_F(CFG_T(_tr.outArr,651),1);
+T.bn.r2="\u0995\u09c1\u09ae\u09bf\u09b2\u09cd\u09b2\u09be "+CFG_F(CFG_T(_tr.retDep,1049),1)+" \u2192 \u09a2\u09be\u0995\u09be "+CFG_F(CFG_T(_tr.retArr,1245),1)}
 var L=[["704","prov","out","r1","https://www.trainkothay.com/dhaka-to-chattogram-mohanagar-provati-704/","https://bdtraintracking.com/track/704"],["703","god","back","r2","https://www.trainkothay.com/chattogram-to-dhaka-mohanagar-godhuli-703/","https://bdtraintracking.com/track/703"]];
 function draw(){var t=T[document.documentElement.lang==="bn"?"bn":"en"];
 document.getElementById("trkGrid").innerHTML=L.map(function(x){return '<article class="trkCard"><div class="trkTop"><span class="trkLive"><i></i>'+t.live+'</span><span class="trkDir">'+t[x[2]]+'</span></div><div class="trkNo">'+x[0]+'</div><h3>'+t[x[1]]+'</h3><p>'+t[x[3]]+'</p><div class="trkBtns"><a class="trkBtn p" href="'+x[4]+'" target="_blank" rel="noopener noreferrer"><span>'+t.a+'</span><b>'+t.open+' ↗</b></a><a class="trkBtn" href="'+x[5]+'" target="_blank" rel="noopener noreferrer"><span>'+t.b+'</span><b>'+t.open+' ↗</b></a></div></article>'}).join("")+'<p class="trkNote">'+t.note+'</p>'}
@@ -131,6 +142,9 @@ bn:{t:"ট্রেন দেরি হলে — বিকল্প প্ল�
 {b:"৩০–৬০ মিনিট",a:"১১:২১–১১:৫১",k:"কুমিল্লা বিশ্ববিদ্যালয় + লালমাই → শালবন এলাকা → ধর্মসাগর",x:"ওয়ার সিমেট্রি, রাণী প্রাসাদ"},
 {b:"৬০–৯০ মিনিট",a:"১১:৫১–১২:২১",k:"কোটবাড়ি → শালবন এলাকা → ধর্মসাগর কম সময়",x:"ওয়ার সিমেট্রি, রাণী প্রাসাদ, বিশ্ববিদ্যালয়"},
 {b:"৯০+ মিনিট",a:"দুপুর ১২:২১-এর পর",k:"শুধু মূল: শালবন, জাদুঘর, রূপবান, ইটাখোলা, ধর্মসাগর",x:"সিমেট্রি, রাণী, বিশ্ববিদ্যালয়"}]}};
+if(window.CUMILLA_CFG&&CUMILLA_CFG.train){var _d=CFG_T(CUMILLA_CFG.train.deadline,1010),_r=CFG_T(CUMILLA_CFG.train.retDep,1049);
+T.en.dead="\u23f0 Leave Dharmasagar by "+CFG_F(_d)+" \u00b7 Godhuli "+CFG_F(_r).replace(/ [AP]M/,"")+" \u00b7 Maghrib 5:16 at station";
+T.bn.dead="\u23f0 "+CFG_F(_d,1)+"\u098f \u09a7\u09b0\u09cd\u09ae\u09b8\u09be\u0997\u09b0 \u099b\u09be\u09a1\u09bc\u09c1\u09a8 \u00b7 \u0997\u09cb\u09a7\u09c2\u09b2\u09bf "+CFG_F(_r,1)}
 function draw(){var t=T[document.documentElement.lang==="bn"?"bn":"en"];
 document.getElementById("dlyS").textContent=t.s;
 document.getElementById("dlyWrap").innerHTML=t.tiers.map(function(x,i){return '<article class="dlyCard t'+i+'"><div class="dlyTop"><span class="dlyIco">'+I[i]+'</span><span class="dlyBadge">'+x.b+'</span><span class="dlyArr">'+t.arr+' <b>'+x.a+'</b></span></div><p class="dlyKeep">'+x.k+'</p><p class="dlySkip"><span>✕ '+t.skip+'</span> '+x.x+'</p></article>'}).join("")+'<p class="dlyDead">'+t.dead+'</p><p class="dlyRet">'+t.ret+'</p>'}
@@ -192,7 +206,9 @@ labels();document.addEventListener("click",function(e){if(e.target.closest&&e.ta
 <script>
 (function(){
 "use strict";
-var ARR=651,DEAD=1010,TRAIN=1049,KEY="cumillaLiveDay",EKEY="cumillaExpenses";
+var _cfg=window.CUMILLA_CFG||{},_tr=_cfg.train||{};
+var ARR=CFG_T(_tr.outArr,651),DEAD=CFG_T(_tr.deadline,1010),TRAIN=CFG_T(_tr.retDep,1049),KEY="cumillaLiveDay",EKEY="cumillaExpenses";
+var BUDGET=+(_cfg.budgetTotal)||900;
 var PLACES=[
 {id:"station",en:"Cumilla Station",bn:"কুমিল্লা স্টেশন",lat:23.4683,lng:91.1768,skipAt:999},
 {id:"war",en:"Mainamati War Cemetery",bn:"ময়নামতি ওয়ার সিমেট্রি",lat:23.4870,lng:91.1129,travel:29,dur:30,min:10,latest:720,kmEn:"≈9 km · CNG",kmBn:"প্রায় ৯ কিমি · সিএনজি",skipAt:31},
@@ -207,6 +223,17 @@ var PLACES=[
 {id:"asr",en:"Asr prayer",bn:"আসরের নামাজ",lat:23.4388,lng:91.1294,travel:5,dur:15,min:10,earliest:940,kmEn:"nearby",kmBn:"কাছেই",skipAt:999,icon:"🕌"},
 {id:"dharma",en:"Dharmasagar Lake",bn:"ধর্মসাগর দিঘি",lat:23.4656,lng:91.1793,travel:20,dur:35,min:15,kmEn:"≈7–8 km · CNG",kmBn:"প্রায় ৭–৮ কিমি · সিএনজি",skipAt:999},
 {id:"return",en:"Cumilla Station · Godhuli 5:29 PM",bn:"কুমিল্লা স্টেশন · গোধূলি বিকেল ৫:২৯",lat:23.4683,lng:91.1768,travel:20,dur:19,min:19,kmEn:"2 km · rickshaw",kmBn:"২ কিমি · রিকশা",skipAt:999,icon:"🚂"}];
+if(_cfg.places&&_cfg.places.length){var _by={};PLACES.forEach(function(x){_by[x.id]=x});
+var _head=[_by.station],_tail=[_by["return"]],_mid=[];
+_cfg.places.forEach(function(o){var x=_by[o.id];if(!x)return;
+ if(o.en)x.en=o.en;if(o.bn)x.bn=o.bn;
+ if(o.dur!=null)x.dur=+o.dur;if(o.min!=null)x.min=Math.min(+o.min,x.dur);
+ if(o.travel!=null)x.travel=+o.travel;
+ if(o.fareEn)x.kmEn=o.fareEn;if(o.fareBn)x.kmBn=o.fareBn;
+ x.skipAt=o.enabled===false?0:(o.skipAt!=null?+o.skipAt:x.skipAt);
+ _mid.push(x)});
+PLACES.forEach(function(x){if(x.id!=="station"&&x.id!=="return"&&_mid.indexOf(x)<0)_mid.push(x)});
+PLACES=_head.concat(_mid,_tail)}
 var T={
 en:{ldT:"Live Day Mode",ldS:"Tell it the train delay once — the whole day re-plans itself.",live:"LIVE · 24 DEC",prev:"PREVIEW",clock:"Clock",q:"How late is Provati?",min:"min",onTime:"On time",arrL:"…or actual Cumilla arrival",nowL:"Time now (preview)",reset:"Reset",tier:function(d,a){return d===0?"On time — full plan, all 9 places. Arrive Cumilla "+a+".":"Delay "+d+" min — arrive Cumilla "+a+". Schedule shifted, skipped places greyed."},
 nowT:"You should be at",nextT:"Next",travel:"On the way / waiting",before:"Not started yet",after:"Day finished — safe journey home",none:"—",leaveIn:function(m){return m<=0?"Leave now!":"Leave in "+m+" min"},startsIn:function(m){return "Starts in "+m+" min"},dead:"⏰ Fixed deadline: leave Dharmasagar by 4:50 PM · Maghrib 5:16 at station · Godhuli 5:29 PM. This never moves.",
@@ -227,7 +254,8 @@ function dhakaNow(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dh
  return{date:o.year+"-"+o.month+"-"+o.day,min:(+o.hour%24)*60+(+o.minute)}}catch(e){var d=new Date();return{date:"",min:d.getHours()*60+d.getMinutes()}}}
 var delay=0,clockEdited=false,clockMin=dhakaNow().min;
 try{var saved=JSON.parse(localStorage.getItem(KEY)||"{}");if(typeof saved.delay==="number")delay=Math.max(0,Math.min(240,saved.delay))}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({delay:delay}))}catch(e){}}
+if(_tr.delay!=null&&_cfg.savedAt&&(!saved||!saved.at||_cfg.savedAt>saved.at))delay=Math.max(0,Math.min(240,+_tr.delay||0));
+function save(){try{localStorage.setItem(KEY,JSON.stringify({delay:delay,at:Date.now()}))}catch(e){}}
 function compute(d){
  var items=PLACES.slice(1).map(function(p){var x=Object.assign({},p);x.skipped=d>=p.skipAt;x.dur=p.dur;return x});
  function pass(){var t=ARR+d,prev="station";
@@ -287,7 +315,9 @@ function render(){
   var cls=x.skipped?"skip":now&&x.id===now.id?"now":next&&x.id===next.id?"next":clockMin>=x.end?"done":"";
   var time=x.skipped?"✕ "+t.skip:fmt(x.start)+" – "+fmt(x.end);
   return '<li class="ldRow '+cls+'"><span class="ldDot"></span><b>'+(x.icon?x.icon+" ":"")+x[lang()]+'</b><span class="ldTime">'+time+"</span></li>"}).join("");
- document.getElementById("ldDead").textContent=t.dead;
+ document.getElementById("ldDead").textContent=lang()==="bn"
+ ?"\u23f0 \u09a8\u09bf\u09b0\u09cd\u09a6\u09bf\u09b7\u09cd\u099f \u09a1\u09c7\u09a1\u09b2\u09be\u0987\u09a8: "+fmt(DEAD)+"\u098f \u09a7\u09b0\u09cd\u09ae\u09b8\u09be\u0997\u09b0 \u099b\u09be\u09a1\u09bc\u09c1\u09a8 \u00b7 \u0997\u09cb\u09a7\u09c2\u09b2\u09bf "+fmt(TRAIN)+"\u0964 \u098f\u099f\u09be \u0995\u0996\u09a8\u09cb \u09aa\u09bf\u099b\u09ac\u09c7 \u09a8\u09be\u0964"
+ :"\u23f0 Fixed deadline: leave Dharmasagar by "+fmt(DEAD)+" \u00b7 Godhuli "+fmt(TRAIN)+". This never moves.";
  applyGrey();renderMapLabels();renderExp()}
 document.getElementById("ldChips").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;delay=+b.dataset.d;save();render()});
 document.getElementById("ldArr").addEventListener("change",function(e){var v=e.target.value;if(!v)return;var p=v.split(":");delay=Math.max(0,Math.min(240,(+p[0])*60+(+p[1])-ARR));save();render()});
@@ -345,7 +375,9 @@ function saveExp(){try{localStorage.setItem(EKEY,JSON.stringify(expenses))}catch
 function money(n){return lang()==="bn"?bn(n)+" টাকা":"৳"+n}
 function renderExp(){
  var t=T[lang()];
- document.getElementById("expT").textContent=t.expT;document.getElementById("expS").textContent=t.expS;
+ document.getElementById("expT").textContent=t.expT;
+document.getElementById("expS").textContent=lang()==="bn"?"\u09aa\u09cd\u09b0\u09a4\u09bf\u099f\u09be \u0996\u09b0\u099a \u09b2\u09bf\u0996\u09c1\u09a8 \u2014 "+bn(BUDGET)+" \u099f\u09be\u0995\u09be \u09ac\u09be\u099c\u09c7\u099f\u09c7\u09b0 \u0995\u09a4 \u09ac\u09be\u0995\u09bf \u09a6\u09c7\u0996\u09c1\u09a8\u0964":"Write each expense \u2014 see what is left of the \u09f3"+BUDGET+" budget.";
+if(_cfg.quickFares&&_cfg.quickFares.length)t.quick=_cfg.quickFares.map(function(q){return[lang()==="bn"?(q.bn||q.en):(q.en||q.bn),+q.amt||0]});
  document.getElementById("expNameL").textContent=t.nameL;document.getElementById("expAmtL").textContent=t.amtL;
  document.getElementById("expName").placeholder=t.namePh;document.getElementById("expAdd").textContent=t.add;
  document.getElementById("expQuick").innerHTML=t.quick.map(function(q,i){
@@ -354,13 +386,13 @@ function renderExp(){
  document.getElementById("expList").innerHTML=expenses.map(function(x,i){
   return '<li class="expRow"><b>'+x.name.replace(/</g,"&lt;")+'</b><span>'+money(x.amt)+'</span><button type="button" class="expDel" data-i="'+i+'" aria-label="'+t.del+'">✕</button></li>'}).join("");
  document.getElementById("expEmpty").textContent=expenses.length?"":t.empty;
- document.getElementById("expSpentL").textContent=t.spent;document.getElementById("expLeftL").textContent=t.left;
+ document.getElementById("expSpentL").textContent=t.spent;document.getElementById("expLeftL").textContent=lang()==="bn"?bn(BUDGET)+" \u099f\u09be\u0995\u09be\u09b0 \u09ac\u09be\u0995\u09bf":"Left of \u09f3"+BUDGET;
  document.getElementById("expSpent").textContent=money(total);
- document.getElementById("expLeft").textContent=money(Math.max(0,900-total));
+ document.getElementById("expLeft").textContent=money(Math.max(0,BUDGET-total));
  var bar=document.getElementById("expBar");
- bar.style.width=Math.min(100,total/900*100)+"%";
- bar.classList.toggle("over",total>900);
- document.getElementById("expMsg").textContent=total>900?t.over(total-900):t.ok(900-total)}
+ bar.style.width=Math.min(100,total/BUDGET*100)+"%";
+ bar.classList.toggle("over",total>BUDGET);
+ document.getElementById("expMsg").textContent=total>BUDGET?t.over(total-BUDGET):t.ok(BUDGET-total)}
 function addExp(name,amt){name=String(name||"").trim();amt=Math.round(+amt);
  if(!name||!amt||amt<1)return false;expenses.push({name:name,amt:amt});saveExp();renderExp();return true}
 document.getElementById("expForm").addEventListener("submit",function(e){e.preventDefault();
@@ -417,6 +449,8 @@ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en)
 <script>
 (function(){var P=document.getElementById("bgP"),L=document.getElementById("bgL");if(!P)return;
 var D;try{D=JSON.parse(document.getElementById("bgData").textContent)}catch(e){return}
+if(window.CUMILLA_CFG&&CUMILLA_CFG.budgetItems&&CUMILLA_CFG.budgetItems.length)
+D.items=CUMILLA_CFG.budgetItems.map(function(x){return{en:x.en,bn:x.bn,amt:+x.amt||0}});
 var SHEET_URL=""; /* planned budget is fixed in bgData; sheet override disabled */
 var COL=["#0f5a2e","#f5c443","#1b8a47","#9fd6f2","#b4532a","#55c27a"],last="";
 var T={en:{h:"Trip budget",s:"Per-person planned cost, excluding food.",pp:"Fare per person",plan:"Where the fare goes (excl. food)",sp:"Spent so far",ph:"Share each",left:"Cash in hand",ex:"Where the money went",pd:"Who paid, who gets back",dep:"Deposited",own:"Paid directly",sh:"Share",rf:"Gets back ",due:"Owes ",ok:"Settled",all:"All entries",fund:"From the fund",depl:"Deposit",note:"Budget excludes food. Local fares total about ৳105–190/person shared; ৳180 is kept in the budget. Above each range is a loss — negotiate before boarding."},
@@ -462,7 +496,12 @@ load();setInterval(load,30000);
 })();
 </script>
 </main>
-<footer><h2 id="fT"></h2><small id="fS"></small><small style="opacity:.65">Photos: Wikimedia Commons contributors (CC BY-SA)</small></footer>
+<footer><h2 id="fT"></h2><small id="fS"></small><small style="opacity:.65">Photos: Wikimedia Commons contributors (CC BY-SA)</small>
+<small style="display:block;margin-top:10px"><a href="admin.html" style="opacity:.55;color:inherit;text-decoration:none;font-weight:600">⚙ Admin</a></small></footer>
+<script>(function(){function apply(){var c=window.CUMILLA_CFG,el=document.getElementById("adminNotice");if(!el)return;
+var txt=c&&c.texts?(document.documentElement.lang==="bn"?(c.texts.noticeBn||c.texts.noticeEn):(c.texts.noticeEn||c.texts.noticeBn)):"";
+el.hidden=!txt;el.textContent=txt||""}
+apply();document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(apply,60)})})();</script>
 <script>
 function gal(k,n){var a=[].concat(IM[k]),bn_=lang==="bn";return '<div class="ph"><div class="trk">'+a.map(function(u,j){return '<img src="'+u+'" alt="'+n+' '+(j+1)+'/'+a.length+'" loading="lazy" decoding="async" width="1000" height="750" data-j="'+j+'">'}).join('')+'</div>'+(a.length>1?'<div class="dots">'+a.map(function(u,j){return '<i'+(j?'':' class="on"')+'></i>'}).join('')+'</div>':'')+'<button class="zm" type="button" aria-label="'+(bn_?'পূর্ণস্ক্রিনে দেখুন':'View fullscreen')+'">\u2922</button></div>'}
 var IM={"w": ["assets/war-cemetery-1.webp", "assets/war-cemetery-2.webp", "assets/war-cemetery-3.webp", "assets/war-cemetery-4.webp"], "p": ["assets/rani-palace-1.webp", "assets/rani-palace-2.webp", "assets/rani-palace-3.webp", "assets/rani-palace-4.webp"], "s": ["assets/shalban-1.webp", "assets/shalban-2.webp", "assets/shalban-3.webp", "assets/shalban-4.webp"], "m": ["assets/museum-1.webp", "assets/museum-2.webp", "assets/museum-3.webp", "assets/museum-4.webp"], "n": ["assets/nab-shalban-1.webp", "assets/nab-shalban-2.webp", "assets/nab-shalban-3.webp", "assets/nab-shalban-4.webp"], "r": ["assets/rupban-1.webp", "assets/rupban-2.webp", "assets/rupban-3.webp", "assets/rupban-4.webp"], "i2": ["assets/itakhola-1.webp", "assets/itakhola-2.webp", "assets/itakhola-3.webp", "assets/itakhola-4.webp"], "u": ["assets/cumilla-university-1.webp"], "d": ["assets/dharmasagar-1.webp", "assets/dharmasagar-2.webp", "assets/dharmasagar-3.webp", "assets/dharmasagar-4.webp"], "h": "assets/hero-station.webp"};

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cumilla Trip — Admin Panel</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<script>(function(){try{var t=localStorage.getItem("cumilla-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#f2f8ea;--surf:#fffdf4;--ink:#0d2f1a;--mute:#4d6a56;--line:#d6e4c9;--g:#0f5a2e;--g2:#1b8a47;--gold:#f5c443;--sky:#9fd6f2;--red:#b3261e;--sh:0 22px 44px -26px rgba(15,90,46,.45)}
+html[data-theme=dark]{--bg:#07150c;--surf:#0e2415;--ink:#eaf6e2;--mute:#9dbba6;--line:#1c3a26;--g:#55c27a;--g2:#2ea35c;--sh:0 24px 48px -24px #000}
+body{margin:0;background:radial-gradient(900px 420px at 85% -80px,rgba(159,214,242,.5),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(245,196,67,.22),transparent 55%),var(--bg);color:var(--ink);font-family:"Hind Siliguri","Bricolage Grotesque",system-ui,sans-serif;padding:0 14px 110px}
+.wrap{max-width:880px;margin:0 auto}
+header{position:sticky;top:0;z-index:20;margin:0 -14px;padding:12px 14px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hrow{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#0a3d22,#1b8a47);color:var(--gold);display:grid;place-items:center;font-size:21px;box-shadow:var(--sh);flex:none}
+h1{font-family:"Cormorant Garamond","Hind Siliguri",serif;font-size:clamp(24px,5vw,34px);margin:0;line-height:1.05}
+.sub{color:var(--mute);font-size:13px;margin:2px 0 0;font-weight:600}
+.sp{flex:1}
+.pill{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surf)}
+.pill button{border:0;background:transparent;color:var(--mute);font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}
+.pill button.on{background:linear-gradient(100deg,#0f5a2e,#1b8a47);color:#fff}
+.iconBtn{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;font-size:17px}
+.hero{margin:22px 0 16px;padding:22px;border-radius:26px;color:#fff;background:linear-gradient(120deg,#072b17,#0f5a2e 55%,#1b8a47);box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-50px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,67,.55),transparent 65%)}
+.hero h2{margin:0 0 6px;font-size:clamp(20px,4.5vw,28px);position:relative;z-index:1}
+.hero p{margin:0;opacity:.92;font-weight:600;position:relative;z-index:1;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 12px}
+.stat small{display:block;opacity:.85;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.stat b{font-size:17px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--surf);color:var(--mute);font:inherit;font-weight:700;padding:10px 16px;border-radius:999px;cursor:pointer}
+.tab.on{background:linear-gradient(100deg,#0f5a2e,#1b8a47);color:#fff;border-color:transparent;box-shadow:0 12px 24px -14px rgba(15,90,46,.7)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--sh);margin-bottom:16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.card .hint{color:var(--mute);font-weight:600;font-size:13.5px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+label{display:block;font-weight:700;font-size:13.5px}
+label span{display:block;margin-bottom:6px;color:var(--mute)}
+input,textarea,select{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;outline:none;transition:.15s}
+input:focus,textarea:focus{border-color:var(--g2);box-shadow:0 0 0 4px rgba(27,138,71,.16)}
+textarea{min-height:74px;resize:vertical}
+.rangeRow{display:flex;align-items:center;gap:12px}
+input[type=range]{accent-color:var(--g2);padding:0;border:0;background:transparent;box-shadow:none!important}
+.delayVal{min-width:96px;text-align:center;background:linear-gradient(100deg,#0f5a2e,#1b8a47);color:#fff;border-radius:999px;padding:8px 10px;font-weight:800}
+.place{border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--surf) 92%,var(--gold)),var(--surf))}
+.place.off{opacity:.55}
+.pTop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.num{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--gold));color:#5a4300;font-weight:800;box-shadow:inset 0 -3px 6px rgba(0,0,0,.15)}
+.pTop b{font-size:16px}
+.mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);width:36px;height:36px;border-radius:12px;cursor:pointer;font-size:15px;flex:none}
+.mini:disabled{opacity:.35}
+.switch{position:relative;width:52px;height:30px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#c9d6c2;transition:.2s}
+.switch i:after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked+i{background:linear-gradient(100deg,#0f5a2e,#1b8a47)}
+.switch input:checked+i:after{transform:translateX(22px)}
+.rowItem{display:grid;grid-template-columns:1fr 1fr 110px;gap:10px;margin-bottom:10px}
+.btn{border:0;font:inherit;font-weight:800;border-radius:999px;padding:12px 20px;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btnP{background:linear-gradient(100deg,#0f5a2e,#1b8a47);color:#fff;box-shadow:0 14px 28px -14px rgba(15,90,46,.8)}
+.btnG{background:var(--surf);color:var(--ink);border:1.5px solid var(--line)}
+.btnGold{background:linear-gradient(100deg,#d9a51f,var(--gold));color:#4a3600}
+.btnRed{background:transparent;color:var(--red);border:1.5px solid color-mix(in srgb,var(--red) 45%,transparent)}
+.btnRow{display:flex;flex-wrap:wrap;gap:10px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.barIn{max-width:880px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .btnP{flex:1;padding:15px 10px;font-size:16px;white-space:nowrap}.bar .btnG{white-space:nowrap;padding:12px 14px}
+.dirty{font-weight:800;color:#b4532a;font-size:13px;white-space:nowrap}
+.dirty.ok{color:var(--g2)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#0a3d22;color:#fff;font-weight:700;padding:13px 22px;border-radius:999px;box-shadow:0 18px 36px -14px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s;z-index:40;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sumBar{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.sumBar i{display:block;height:100%;background:linear-gradient(90deg,#0f5a2e,#55c27a,var(--gold));border-radius:999px;transition:.3s}
+.note{font-size:13px;color:var(--mute);font-weight:600;line-height:1.65}
+[hidden]{display:none!important}
+@media(max-width:640px){h1{font-size:21px;white-space:nowrap}.sub{display:none}.logo{width:38px;height:38px}.pill button{padding:7px 10px}.iconBtn{width:36px;height:36px;flex:none}.grid,.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.rowItem{grid-template-columns:1fr 1fr}.rowItem input:last-child{grid-column:1/-1}.card{padding:16px}.hero{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="hrow">
+<div class="logo">⚙</div>
+<div><h1 id="hTitle">অ্যাডমিন প্যানেল</h1><p class="sub" id="hSub">কুমিল্লা ভ্রমণ · সব কন্ট্রোল এক জায়গায়</p></div>
+<div class="sp"></div>
+<div class="pill" role="group" aria-label="Language"><button id="lBN" class="on" type="button">বাংলা</button><button id="lEN" type="button">EN</button></div>
+<button class="iconBtn" id="themeBtn" type="button" aria-label="Theme">◐</button>
+</div></header>
+
+<div class="wrap">
+<section class="hero">
+<h2 id="heroT">যা বদলাবেন, মূল সাইটে সঙ্গে সঙ্গে প্রয়োগ হবে</h2>
+<p id="heroS">সময়, দেরি, জায়গা, ভাড়া, বাজেট — বদলে “সেভ করুন” চাপলেই এই ফোন/ব্রাউজারে সাইট আপডেট হয়ে যাবে।</p>
+<div class="stats">
+<div class="stat"><small id="stArrL">কুমিল্লা পৌঁছানো</small><b id="stArr">—</b></div>
+<div class="stat"><small id="stDelayL">দেরি</small><b id="stDelay">—</b></div>
+<div class="stat"><small id="stBudgetL">বাজেট</small><b id="stBudget">—</b></div>
+<div class="stat"><small id="stPlacesL">চালু জায়গা</small><b id="stPlaces">—</b></div>
+</div></section>
+
+<nav class="tabs" id="tabs"></nav>
+<main id="panels"></main>
+<p class="note" id="footNote"></p>
+</div>
+
+<div class="bar"><div class="barIn">
+<span class="dirty ok" id="dirty"></span>
+<a class="btn btnG" href="index.html" id="viewBtn" style="text-decoration:none">সাইট দেখুন ↗</a>
+<button class="btn btnP" id="saveBtn" type="button">✓ সেভ করুন</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script>
+"use strict";
+var KEY="cumillaAdminConfig";
+var DEFAULTS={
+ train:{outDep:"07:45",outArr:"10:51",retDep:"17:29",retArr:"20:45",deadline:"16:50",delay:0},
+ budgetTotal:900,
+ budgetItems:[
+  {en:"Train fare, round trip",bn:"ট্রেন ভাড়া (যাওয়া-আসা)",amt:500},
+  {en:"Online ticket charge",bn:"অনলাইন টিকিট চার্জ",amt:40},
+  {en:"CNG, auto and rickshaw",bn:"সিএনজি, অটো ও রিকশা",amt:180},
+  {en:"Entry tickets",bn:"প্রবেশ টিকিট",amt:120},
+  {en:"Water and miscellaneous",bn:"পানি ও ছোটখাটো",amt:60}],
+ quickFares:[
+  {en:"CNG",bn:"সিএনজি",amt:40},{en:"Auto",bn:"অটো",amt:20},{en:"Ticket",bn:"টিকিট",amt:30},
+  {en:"Water",bn:"পানি",amt:20},{en:"Rickshaw",bn:"রিকশা",amt:30}],
+ places:[
+  {id:"war",en:"Mainamati War Cemetery",bn:"ময়নামতি ওয়ার সিমেট্রি",dur:30,travel:29,skipAt:31,enabled:true,fareEn:"≈9 km · CNG",fareBn:"প্রায় ৯ কিমি · সিএনজি"},
+  {id:"rani",en:"Rani Mainamati's Palace",bn:"রাণী ময়নামতির প্রাসাদ",dur:25,travel:10,skipAt:31,enabled:true,fareEn:"≈1.2–3 km · auto",fareBn:"প্রায় ১.২–৩ কিমি · অটো"},
+  {id:"lunch",en:"Dhuhr & lunch · Kotbari",bn:"যোহর ও খাবার · কোটবাড়ি",dur:30,travel:25,skipAt:999,enabled:true,fareEn:"≈8 km · CNG",fareBn:"প্রায় ৮ কিমি · সিএনজি"},
+  {id:"uni",en:"Cumilla University + Lalmai",bn:"কুমিল্লা বিশ্ববিদ্যালয় + লালমাই",dur:15,travel:5,skipAt:61,enabled:true,fareEn:"short hop · auto",fareBn:"কাছেই · অটো"},
+  {id:"shalban",en:"Shalban Vihara",bn:"শালবন বিহার",dur:30,travel:10,skipAt:999,enabled:true,fareEn:"≈2 km · auto",fareBn:"প্রায় ২ কিমি · অটো"},
+  {id:"museum",en:"Mainamati Museum",bn:"ময়নামতি জাদুঘর",dur:20,travel:5,skipAt:999,enabled:true,fareEn:"walk",fareBn:"হেঁটে"},
+  {id:"nab",en:"Nab Shalban Vihara",bn:"নব শালবন বিহার",dur:15,travel:5,skipAt:91,enabled:true,fareEn:"walk · under 1 km",fareBn:"হেঁটে · ১ কিমির মধ্যে"},
+  {id:"rupban",en:"Rupban Mura",bn:"রূপবান মুড়া",dur:15,travel:10,skipAt:999,enabled:true,fareEn:"1.3 km · auto",fareBn:"১.৩ কিমি · অটো"},
+  {id:"itakhola",en:"Itakhola Mura",bn:"ইটাখোলা মুড়া",dur:15,travel:5,skipAt:999,enabled:true,fareEn:"cross the road · walk",fareBn:"রাস্তা পার · হেঁটে"},
+  {id:"asr",en:"Asr prayer",bn:"আসরের নামাজ",dur:15,travel:5,skipAt:999,enabled:true,fareEn:"nearby",fareBn:"কাছেই"},
+  {id:"dharma",en:"Dharmasagar Lake",bn:"ধর্মসাগর দিঘি",dur:35,travel:20,skipAt:999,enabled:true,fareEn:"≈7–8 km · CNG",fareBn:"প্রায় ৭–৮ কিমি · সিএনজি"}],
+ texts:{noticeBn:"",noticeEn:""}
+};
+var T={
+bn:{title:"অ্যাডমিন প্যানেল",sub:"কুমিল্লা ভ্রমণ · সব কন্ট্রোল এক জায়গায়",heroT:"যা বদলাবেন, মূল সাইটে প্রয়োগ হবে",
+heroS:"সময়, দেরি, জায়গা, ভাড়া, বাজেট — বদলে “সেভ করুন” চাপলেই এই ফোন/ব্রাউজারে সাইট আপডেট হয়ে যাবে।",
+tabs:["🚂 ট্রেন ও দেরি","📍 জায়গা","💰 বাজেট ও ভাড়া","✍️ লেখা","🗂 ডেটা"],
+stArr:"কুমিল্লা পৌঁছানো",stDelay:"দেরি",stBudget:"বাজেট",stPlaces:"চালু জায়গা",min:"মিনিট",taka:"টাকা",
+trainT:"ট্রেনের সময়",trainS:"কমলাপুর অনুযায়ী সময় রাখুন। বিমানবন্দর থেকে উঠলেও এই সময়ই সাইটে দেখাবে।",
+outDep:"প্রভাতী ছাড়বে (ঢাকা)",outArr:"কুমিল্লা পৌঁছাবে",retDep:"গোধূলি ছাড়বে (কুমিল্লা)",retArr:"ঢাকা পৌঁছাবে",
+deadline:"ধর্মসাগর ছাড়ার ডেডলাইন",delayT:"ট্রেন কত মিনিট দেরি?",delayS:"স্লাইডার টানুন বা সংখ্যা লিখুন। লাইভ ডে মোড, মানচিত্র আর বাদ যাওয়া জায়গা নিজে ঠিক হয়ে যাবে।",
+onTime:"সময়মতো",placesT:"জায়গা নিয়ন্ত্রণ",placesS:"ক্রম বদলাতে ↑ ↓ চাপুন। সুইচ বন্ধ করলে জায়গাটা বাদ যাবে। “দেরিতে বাদ” মানে ট্রেন অত মিনিটের বেশি দেরি করলে বাদ।",
+nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"থাকার সময় (মিনিট)",travel:"যেতে সময় (মিনিট)",skipAt:"দেরিতে বাদ (মিনিট, ৯৯৯=কখনো না)",
+fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",
+budgetT:"বাজেট",budgetS:"মোট বাজেট খরচ হিসাবের জন্য। নিচের ভাগগুলো বাজেট অংশে দেখাবে।",
+total:"মোট বাজেট (জনপ্রতি, টাকা)",items:"বাজেটের ভাগ",quick:"খরচের দ্রুত বাটন (ভাড়া)",sum:"ভাগগুলোর যোগফল",
+textsT:"সাইটের লেখা",textsS:"নোটিশ লিখলে মূল সাইটের উপরে সবুজ ব্যানারে দেখাবে। খালি রাখলে দেখাবে না।",
+noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticePh:"যেমন: কাল সকাল ৭টায় বিমানবন্দর স্টেশনে থাকবে",
+dataT:"ডেটা",dataS:"সেটিংস এই ব্রাউজারেই থাকে। অন্য ফোনে নিতে এক্সপোর্ট করে ফাইলটা পাঠান, সেখানে ইমপোর্ট করুন।",
+exp:"⬇ এক্সপোর্ট (JSON)",imp:"⬆ ইমপোর্ট",reset:"↺ আগের মতো করুন",saved:"✓ সেভ হয়েছে — মূল সাইটে প্রয়োগ",dirty:"● সেভ বাকি",clean:"✓ সেভ করা আছে",
+view:"সাইট দেখুন ↗",save:"✓ সেভ করুন",resetAsk:"সব সেটিংস আগের মতো হয়ে যাবে। নিশ্চিত?",importOk:"✓ ইমপোর্ট হয়েছে, এখন সেভ করুন",importBad:"ফাইলটা ঠিক নেই",
+foot:"নোট: অ্যাডমিন প্যানেলের বদল শুধু এই ফোন/ব্রাউজারেই প্রয়োগ হয় (localStorage)। সবার জন্য বদলাতে হলে কোড আপডেট করে আপলোড করতে হবে।"},
+en:{title:"Admin Panel",sub:"Cumilla trip · everything in one place",heroT:"Changes apply to the main site",
+heroS:"Times, delay, places, fares, budget — edit and press Save; the site updates on this phone/browser.",
+tabs:["🚂 Train & delay","📍 Places","💰 Budget & fares","✍️ Texts","🗂 Data"],
+stArr:"Arrive Cumilla",stDelay:"Delay",stBudget:"Budget",stPlaces:"Places on",min:"min",taka:"Tk",
+trainT:"Train times",trainS:"Keep Kamalapur times, even though you board at Airport station.",
+outDep:"Provati departs (Dhaka)",outArr:"Arrives Cumilla",retDep:"Godhuli departs (Cumilla)",retArr:"Arrives Dhaka",
+deadline:"Leave Dharmasagar deadline",delayT:"How late is the train?",delayS:"Drag the slider or type minutes. Live Day Mode, map and skipped places adjust themselves.",
+onTime:"On time",placesT:"Places control",placesS:"Use ↑ ↓ to reorder. Switch off to skip a place. “Skip when late” = skipped if delay exceeds that many minutes.",
+nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"Stay (minutes)",travel:"Travel (minutes)",skipAt:"Skip when late (min, 999=never)",
+fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",
+budgetT:"Budget",budgetS:"Total budget drives the expense tracker. The breakdown shows in the budget section.",
+total:"Total budget (per person, Tk)",items:"Budget breakdown",quick:"Expense quick buttons (fares)",sum:"Breakdown total",
+textsT:"Site texts",textsS:"A notice appears as a green banner at the top of the main site. Leave empty to hide.",
+noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticePh:"e.g. Be at Airport station by 7 AM",
+dataT:"Data",dataS:"Settings live in this browser. Export to move them to another phone, then import there.",
+exp:"⬇ Export (JSON)",imp:"⬆ Import",reset:"↺ Reset to defaults",saved:"✓ Saved — applied to main site",dirty:"● Unsaved changes",clean:"✓ Saved",
+view:"View site ↗",save:"✓ Save",resetAsk:"Reset all settings to defaults?",importOk:"✓ Imported — now press Save",importBad:"That file is not valid",
+foot:"Note: admin changes apply only on this phone/browser (localStorage). To change for everyone, the code must be updated and uploaded."}};
+var lang="bn",tab=0,cfg=load(),isDirty=false;
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function load(){try{var c=JSON.parse(localStorage.getItem(KEY)||"null");
+ if(c&&c.train&&c.places)return Object.assign(clone(DEFAULTS),c)}catch(e){}
+ return clone(DEFAULTS)}
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function num(n){return lang==="bn"?bn(n):String(n)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function t(){return T[lang]}
+function toast(m){var el=document.getElementById("toast");el.textContent=m;el.classList.add("show");
+ clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("show")},2600)}
+function markDirty(){isDirty=true;paintDirty()}
+function paintDirty(){var d=document.getElementById("dirty");
+ d.textContent=isDirty?t().dirty:t().clean;d.classList.toggle("ok",!isDirty)}
+function stats(){
+ document.getElementById("stArr").textContent=num(cfg.train.outArr);
+ document.getElementById("stDelay").textContent=cfg.train.delay?num(cfg.train.delay)+" "+t().min:t().onTime;
+ document.getElementById("stBudget").textContent=num(cfg.budgetTotal)+" "+t().taka;
+ document.getElementById("stPlaces").textContent=num(cfg.places.filter(function(p){return p.enabled}).length)+"/"+num(cfg.places.length)}
+function field(label,path,type,val,extra){
+ return '<label><span>'+label+'</span><input type="'+type+'" data-path="'+path+'" value="'+esc(val)+'" '+(extra||"")+'></label>'}
+function render(){
+ document.documentElement.lang=lang;
+ document.getElementById("lBN").classList.toggle("on",lang==="bn");
+ document.getElementById("lEN").classList.toggle("on",lang==="en");
+ var x=t();
+ document.getElementById("hTitle").textContent=x.title;
+ document.getElementById("hSub").textContent=x.sub;
+ document.getElementById("heroT").textContent=x.heroT;
+ document.getElementById("heroS").textContent=x.heroS;
+ document.getElementById("stArrL").textContent=x.stArr;
+ document.getElementById("stDelayL").textContent=x.stDelay;
+ document.getElementById("stBudgetL").textContent=x.stBudget;
+ document.getElementById("stPlacesL").textContent=x.stPlaces;
+ document.getElementById("viewBtn").textContent=x.view;
+ document.getElementById("saveBtn").textContent=x.save;
+ document.getElementById("footNote").textContent=x.foot;
+ document.getElementById("tabs").innerHTML=x.tabs.map(function(s,i){
+  return '<button type="button" class="tab'+(i===tab?" on":"")+'" data-tab="'+i+'">'+s+"</button>"}).join("");
+ var P=document.getElementById("panels"),h="";
+ if(tab===0){
+  h='<section class="card"><h3>'+x.trainT+'</h3><p class="hint">'+x.trainS+'</p><div class="grid">'
+   +field(x.outDep,"train.outDep","time",cfg.train.outDep)
+   +field(x.outArr,"train.outArr","time",cfg.train.outArr)
+   +field(x.retDep,"train.retDep","time",cfg.train.retDep)
+   +field(x.retArr,"train.retArr","time",cfg.train.retArr)
+   +field(x.deadline,"train.deadline","time",cfg.train.deadline)
+   +'</div></section>'
+   +'<section class="card"><h3>'+x.delayT+'</h3><p class="hint">'+x.delayS+'</p>'
+   +'<div class="rangeRow"><input type="range" id="delayRange" min="0" max="180" step="5" value="'+cfg.train.delay+'">'
+   +'<span class="delayVal" id="delayVal"></span></div>'
+   +'<div style="margin-top:14px;max-width:220px">'+field(x.delayT,"train.delay","number",cfg.train.delay,'min="0" max="240" inputmode="numeric"')+"</div></section>";
+ }else if(tab===1){
+  h='<section class="card"><h3>'+x.placesT+'</h3><p class="hint">'+x.placesS+"</p>"
+   +cfg.places.map(function(p,i){
+    return '<div class="place'+(p.enabled?"":" off")+'"><div class="pTop"><span class="num">'+num(i+1)+"</span><b>"
+     +esc(lang==="bn"?p.bn:p.en)+'</b><span class="sp"></span>'
+     +'<button type="button" class="mini" data-move="-1" data-i="'+i+'" '+(i===0?"disabled":"")+' aria-label="Up">↑</button>'
+     +'<button type="button" class="mini" data-move="1" data-i="'+i+'" '+(i===cfg.places.length-1?"disabled":"")+' aria-label="Down">↓</button>'
+     +'<span class="switch"><input type="checkbox" data-place="'+i+'" data-k="enabled" '+(p.enabled?"checked":"")+'><i></i></span></div>'
+     +'<div class="grid">'
+     +'<label><span>'+x.nameBn+'</span><input data-place="'+i+'" data-k="bn" value="'+esc(p.bn)+'"></label>'
+     +'<label><span>'+x.nameEn+'</span><input data-place="'+i+'" data-k="en" value="'+esc(p.en)+'"></label>'
+     +'<label><span>'+x.dur+'</span><input type="number" min="0" max="240" data-place="'+i+'" data-k="dur" value="'+p.dur+'"></label>'
+     +'<label><span>'+x.travel+'</span><input type="number" min="0" max="240" data-place="'+i+'" data-k="travel" value="'+p.travel+'"></label>'
+     +'<label><span>'+x.skipAt+'</span><input type="number" min="0" max="999" data-place="'+i+'" data-k="skipAt" value="'+p.skipAt+'"></label>'
+     +'<label><span>'+x.fareBn+'</span><input data-place="'+i+'" data-k="fareBn" value="'+esc(p.fareBn)+'"></label>'
+     +'<label><span>'+x.fareEn+'</span><input data-place="'+i+'" data-k="fareEn" value="'+esc(p.fareEn)+'"></label>'
+     +"</div></div>"}).join("")+"</section>";
+ }else if(tab===2){
+  var sum=cfg.budgetItems.reduce(function(s,i){return s+(+i.amt||0)},0);
+  h='<section class="card"><h3>'+x.budgetT+'</h3><p class="hint">'+x.budgetS+'</p>'
+   +'<div style="max-width:280px">'+field(x.total,"budgetTotal","number",cfg.budgetTotal,'min="0" max="100000" inputmode="numeric"')+"</div>"
+   +'<h3 style="margin-top:22px">'+x.items+"</h3>"
+   +cfg.budgetItems.map(function(it,i){
+     return '<div class="rowItem"><input data-item="'+i+'" data-k="bn" value="'+esc(it.bn)+'" aria-label="BN">'
+      +'<input data-item="'+i+'" data-k="en" value="'+esc(it.en)+'" aria-label="EN">'
+      +'<input type="number" min="0" data-item="'+i+'" data-k="amt" value="'+it.amt+'" aria-label="Tk"></div>'}).join("")
+   +'<p class="note">'+x.sum+": <b>"+num(sum)+" "+x.taka+"</b></p>"
+   +'<div class="sumBar"><i style="width:'+Math.min(100,cfg.budgetTotal?sum/cfg.budgetTotal*100:0)+'%"></i></div>'
+   +'<h3 style="margin-top:22px">'+x.quick+"</h3>"
+   +cfg.quickFares.map(function(it,i){
+     return '<div class="rowItem"><input data-quick="'+i+'" data-k="bn" value="'+esc(it.bn)+'" aria-label="BN">'
+      +'<input data-quick="'+i+'" data-k="en" value="'+esc(it.en)+'" aria-label="EN">'
+      +'<input type="number" min="0" data-quick="'+i+'" data-k="amt" value="'+it.amt+'" aria-label="Tk"></div>'}).join("")
+   +"</section>";
+ }else if(tab===3){
+  h='<section class="card"><h3>'+x.textsT+'</h3><p class="hint">'+x.textsS+"</p>"
+   +'<label><span>'+x.noticeBn+'</span><textarea data-path="texts.noticeBn" placeholder="'+esc(x.noticePh)+'">'+esc(cfg.texts.noticeBn)+"</textarea></label>"
+   +'<label style="margin-top:14px"><span>'+x.noticeEn+'</span><textarea data-path="texts.noticeEn" placeholder="e.g. Be at Airport station by 7 AM">'+esc(cfg.texts.noticeEn)+"</textarea></label></section>";
+ }else{
+  h='<section class="card"><h3>'+x.dataT+'</h3><p class="hint">'+x.dataS+'</p><div class="btnRow">'
+   +'<button type="button" class="btn btnGold" id="expBtn">'+x.exp+"</button>"
+   +'<button type="button" class="btn btnG" id="impBtn">'+x.imp+"</button>"
+   +'<button type="button" class="btn btnRed" id="resetBtn">'+x.reset+"</button></div></section>";
+ }
+ P.innerHTML=h;
+ var dv=document.getElementById("delayVal");
+ if(dv)dv.textContent=cfg.train.delay?num(cfg.train.delay)+" "+x.min:x.onTime;
+ stats();paintDirty();
+}
+function setPath(path,val){var a=path.split("."),o=cfg;
+ for(var i=0;i<a.length-1;i++)o=o[a[i]];
+ o[a[a.length-1]]=val}
+document.getElementById("panels").addEventListener("input",function(e){
+ var el=e.target;
+ if(el.id==="delayRange"){cfg.train.delay=+el.value;markDirty();render();return}
+ if(el.dataset.path){var v=el.value;
+  if(el.type==="number")v=Math.max(0,+v||0);
+  setPath(el.dataset.path,v);markDirty();stats();
+  var dv=document.getElementById("delayVal");
+  if(dv&&el.dataset.path==="train.delay"){dv.textContent=cfg.train.delay?num(cfg.train.delay)+" "+t().min:t().onTime;
+   var r=document.getElementById("delayRange");if(r)r.value=Math.min(180,cfg.train.delay)}
+  return}
+ var groups=[["place",cfg.places],["item",cfg.budgetItems],["quick",cfg.quickFares]];
+ for(var g=0;g<groups.length;g++){var key=groups[g][0];
+  if(el.dataset[key]!=null){var obj=groups[g][1][+el.dataset[key]],k=el.dataset.k;
+   obj[k]=el.type==="checkbox"?el.checked:el.type==="number"?Math.max(0,+el.value||0):el.value;
+   markDirty();stats();
+   if(key==="place"&&k==="enabled")render();
+   if(key==="item"&&k==="amt")render();
+   return}}
+});
+document.getElementById("panels").addEventListener("click",function(e){
+ var mv=e.target.closest("[data-move]");
+ if(mv){var i=+mv.dataset.i,j=i+(+mv.dataset.move);
+  var tmp=cfg.places[i];cfg.places[i]=cfg.places[j];cfg.places[j]=tmp;
+  markDirty();render();return}
+ if(e.target.id==="expBtn"){
+  var blob=new Blob([JSON.stringify(cfg,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="cumilla-admin-config.json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);return}
+ if(e.target.id==="impBtn"){document.getElementById("importFile").click();return}
+ if(e.target.id==="resetBtn"&&confirm(t().resetAsk)){
+  cfg=clone(DEFAULTS);markDirty();render();toast(t().reset)}
+});
+document.getElementById("importFile").addEventListener("change",function(e){
+ var f=e.target.files[0];if(!f)return;
+ f.text().then(function(txt){try{var c=JSON.parse(txt);
+   if(!c.train||!Array.isArray(c.places))throw 0;
+   cfg=Object.assign(clone(DEFAULTS),c);markDirty();render();toast(t().importOk)}
+  catch(err){toast(t().importBad)}});
+ e.target.value=""});
+document.getElementById("tabs").addEventListener("click",function(e){
+ var b=e.target.closest("[data-tab]");if(!b)return;tab=+b.dataset.tab;render();
+ window.scrollTo({top:0,behavior:"smooth"})});
+document.getElementById("lBN").onclick=function(){lang="bn";render()};
+document.getElementById("lEN").onclick=function(){lang="en";render()};
+document.getElementById("themeBtn").onclick=function(){
+ var r=document.documentElement,n=r.getAttribute("data-theme")==="light"?"dark":"light";
+ r.setAttribute("data-theme",n);try{localStorage.setItem("cumilla-theme",n)}catch(e){}};
+document.getElementById("saveBtn").onclick=function(){
+ cfg.savedAt=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify(cfg));
+  localStorage.setItem("cumillaLiveDay",JSON.stringify({delay:+cfg.train.delay||0,at:Date.now()}));
+ }catch(e){}
+ isDirty=false;paintDirty();toast(t().saved)};
+window.addEventListener("beforeunload",function(e){if(isDirty){e.preventDefault();e.returnValue=""}});
+render();
+</script>
+</body>
+</html>
