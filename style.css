@@ -852,3 +852,5 @@ details>summary{min-height:48px;display:flex;align-items:center}
 @media (hover:none){#lb .pv,#lb .nx{display:grid}}
 @media (prefers-reduced-motion:reduce){.bar button,.skyc button,.locb,.locmini,.zm,#lb button{transition:none}}
 .hero .arch{width:100%}
+.farechip{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;padding:7px 12px;border-radius:999px;font-weight:700;font-size:.86rem;color:var(--ink);background:linear-gradient(135deg,rgba(245,196,67,.28),rgba(27,138,71,.18));border:1px solid rgba(245,196,67,.65);box-shadow:0 6px 16px -8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.farechip::before{content:"৳";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold,#f5c443);color:#17351f;font-size:.78rem;flex:none}
