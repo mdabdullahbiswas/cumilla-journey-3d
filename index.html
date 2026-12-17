@@ -171,8 +171,7 @@ labels();document.addEventListener("click",function(e){if(e.target.closest&&e.ta
 </script>
 <section id="mapSec" aria-labelledby="mapT"><h2 class="s rv" id="mapT"></h2><p class="sub rv" id="mapS"></p>
 <div class="mapCard rv"><div id="routeMap" role="application" aria-label="Route map"></div>
-<p class="mapInfo" id="mapInfo" aria-live="polite"></p><div class="mapLegend" id="mapLegend"></div>
-<div class="routeGlance"><h3 class="rgT" id="oT"></h3><div class="strip rv" id="strip"></div></div>
+<p class="mapInfo" id="mapInfo" aria-live="polite"></p><div class="routeList" id="routeList"></div>
 <div id="mapFullRoute"></div>
 <p class="mapNote" id="mapNote"></p></div></section>
 <script>
@@ -209,10 +208,10 @@ PLACES=_head.concat(_mid,_tail)}
 var T={
 en:{live:"LIVE · 24 DEC",doneBadge:"✓ TRIP COMPLETED",clock:"Clock",doneMsg:"✓ Trip completed — Thursday 24 December 2026. Alhamdulillah, the Cumilla day trip is finished. Safe journey home.",tier:function(d,a){return d===0?"On time — full plan, all 9 places. Arrive Cumilla "+a+".":"Delay "+d+" min — arrive Cumilla "+a+". Schedule shifted, skipped places greyed."},
 nowT:"You should be at",nextT:"Next",travel:"On the way / waiting",before:"Not started yet",after:"Day finished — safe journey home",none:"—",leaveIn:function(m){return m<=0?"Leave now!":"Leave in "+m+" min"},startsIn:function(m){return "Starts in "+m+" min"},dead:"⏰ Fixed deadline: leave Dharmasagar by 4:50 PM · Maghrib 5:16 at station · Godhuli 5:29 PM. This never moves.",
-skip:"Skipped",done:"Done",nowBadge:"Now",nextBadge:"Next",mapT:"Route & map",mapS:"",mapNote:"Pins are approximate. Straight line shows order, not the road. Tap a number to jump to that pin."},
+skip:"Skipped",done:"Done",nowBadge:"Now",nextBadge:"Next",mapT:"Route & map",mapS:"",mapNote:"Pins are approximate. Straight line shows order, not the road. Tap a row to jump to that pin."},
 bn:{live:"লাইভ · ২৪ ডিসেম্বর",doneBadge:"✓ ভ্রমণ সম্পন্ন",clock:"ঘড়ি",doneMsg:"✓ ভ্রমণ সম্পন্ন — বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬। আলহামদুলিল্লাহ, কুমিল্লা ভ্রমণ শেষ। নিরাপদে বাড়ি ফিরুন।",tier:function(d,a){return d===0?"সময়মতো — পুরো প্ল্যান, ৯টা জায়গাই। কুমিল্লা পৌঁছানো "+a+"।":"দেরি "+bn(d)+" মিনিট — কুমিল্লা পৌঁছানো "+a+"। সময় সরে গেছে, বাদ জায়গা ধূসর।"},
 nowT:"এখন থাকার কথা",nextT:"এরপর",travel:"পথে / অপেক্ষা",before:"এখনো শুরু হয়নি",after:"দিন শেষ — নিরাপদে বাড়ি ফিরুন",none:"—",leaveIn:function(m){return m<=0?"এখনই রওনা দিন!":"রওনা দিতে বাকি "+bn(m)+" মিনিট"},startsIn:function(m){return "শুরু হতে বাকি "+bn(m)+" মিনিট"},dead:"⏰ নির্দিষ্ট ডেডলাইন: বিকেল ৪:৫০-এ ধর্মসাগর ছাড়ুন · মাগরিব ৫:১৬ স্টেশনে · গোধূলি বিকেল ৫:২৯। এটা কখনো পিছবে না।",
-skip:"বাদ",done:"হয়ে গেছে",nowBadge:"এখন",nextBadge:"এরপর",mapT:"রুট ও মানচিত্র",mapS:"",mapNote:"পিন আনুমানিক জায়গায়। সরল রেখা শুধু ক্রম বোঝায়, রাস্তা নয়। নম্বরে চাপ দিলে সেই পিনে যাবে।",
+skip:"বাদ",done:"হয়ে গেছে",nowBadge:"এখন",nextBadge:"এরপর",mapT:"রুট ও মানচিত্র",mapS:"",mapNote:"পিন আনুমানিক জায়গায়। সরল রেখা শুধু ক্রম বোঝায়, রাস্তা নয়। সারিতে চাপ দিলে সেই পিনে যাবে।",
 }};
 function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
 function lang(){return document.documentElement.lang==="bn"?"bn":"en"}
@@ -342,13 +341,18 @@ function renderMapLabels(){
  document.getElementById("mapT").textContent=t.mapT;document.getElementById("mapS").textContent=t.mapS;
  document.getElementById("mapNote").textContent=t.mapNote;
  var sched={};schedule.forEach(function(x){sched[x.id]=x});
- document.getElementById("mapLegend").innerHTML=mapPlaces().map(function(p,i){
-  var s=sched[p.id],time=p.id==="station"?fmt(ARR+delay):s?(s.skipped?"✕ "+t.skip:fmt(s.start)):"";
-  return '<button type="button" class="mapLeg" data-i="'+i+'"><i>'+(i===0?"◆":i)+"</i>"+p[lang()]+' <span>'+time+"</span></button>"}).join("");
+ var FARE={war:["৳25–40","২৫–৪০ টাকা"],rani:["৳10–20","১০–২০ টাকা"],uni:["৳25–40","২৫–৪০ টাকা"],shalban:["৳10–20","১০–২০ টাকা"],museum:["Free","ফ্রি"],nab:["Free","ফ্রি"],rupban:["৳10–20","১০–২০ টাকা"],itakhola:["Free","ফ্রি"],dharma:["৳20–40","২০–৪০ টাকা"],"return":["৳15–30","১৫–৩০ টাকা"]};
+ document.getElementById("routeList").innerHTML=mapPlaces().map(function(p,i){
+  var s=sched[p.id],bnL=lang()==="bn",time=p.id==="station"?fmt(ARR+delay):s?(s.skipped?"✕ "+t.skip:fmt(s.start)):"";
+  var leg=p.id==="station"?(bnL?"ট্রেনে পৌঁছানো":"Arrive by train")
+    :p.id==="uni"?(bnL?"প্রায় ৮ কিমি · সিএনজি":"≈8 km · CNG")
+    :(s?(bnL?s.legBn:s.legEn):(bnL?p.kmBn:p.kmEn))||"";
+  var fare=FARE[p.id]?(bnL?FARE[p.id][1]:FARE[p.id][0]):"";
+  return '<button type="button" class="routeRow'+(s&&s.skipped?" skipped":"")+'" data-i="'+i+'"><i>'+(i===0?"◆":num(i))+'</i><span class="rrMain"><b>'+p[lang()]+'</b><small>'+leg+'</small></span><span class="rrSide"><span class="rrTime">'+time+'</span>'+(fare?'<em class="rrFare">'+fare+'</em>':"")+"</span></button>"}).join("");
  markers.forEach(function(mk,i){var p=mapPlaces()[i],s=sched[p.id];
   var time=p.id==="station"?fmt(ARR+delay):s?(s.skipped?"✕ "+t.skip:fmt(s.start)+" – "+fmt(s.end)):"";
   mk.bindPopup("<b>"+p[lang()]+"</b><br>"+time)})}
-document.getElementById("mapLegend").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)showPin(+b.dataset.i)});
+document.getElementById("routeList").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)showPin(+b.dataset.i)});
 if("IntersectionObserver"in window){var mio=new IntersectionObserver(function(es){if(es[0].isIntersecting){mapWanted=true;mio.disconnect();initMap()}},{rootMargin:"700px"});mio.observe(document.getElementById("mapSec"))}
 else{mapWanted=true;initMap()}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(function(){render();initMap()},60)});
@@ -574,7 +578,7 @@ chips:[["Date","Thu, 24 Dec 2026"],["Per person","৳900 (excl. food)",1]],
 bpT:"Boarding pass",from:"Dhaka · Kamalapur",to:"Cumilla",dep:"Departs 7:45 AM",arr:"Arrives 10:51 AM",tr:"[704] · S_CHAIR",fare:"Total fare ৳540 · 2 seats",
 tkBrand:"BANGLADESH RAILWAY",tkSub:"E-TICKET · BOARDING PASS",tkDate:"Thu, 24 Dec 2026",tkTrainL:"Train",tkTrain:"Mahanagar Provati [704]",tkClassL:"Class",tkClass:"S_CHAIR · Shovon Chair",tkCoachL:"Coach",tkSeatL:"Seat",tkFareL:"Fare",tkFareB:"2 seats · Tk 270 per person",tkFareT:"Tk 540",tkDurL:"Journey",tkFromL:"From",tkToL:"To",tkNote:"Carry your NID or photo ID while travelling.",tOut:"Outbound times · Mahanagar Provati",tBack:"Return times · Mahanagar Godhuli",
 rT:"The journey",rS:"",
-oT:"Route at a glance",pT:"What to bring",pS:"Tick each item as you pack. Mornings are cold and foggy, afternoons are warm.",fT:"Safe travels.",fS:"24 December 2026 · Prices are approximate.",
+pT:"What to bring",pS:"Tick each item as you pack. Mornings are cold and foggy, afternoons are warm.",fT:"Safe travels.",fS:"24 December 2026 · Prices are approximate.",
 stops:[
 {n:"Mainamati War Cemetery",h:"CNG · ≈9 km from station",r:"Fare ৳25–40/person · reserve ৳150–200",d:"Second World War graves, kept in quiet green grounds.",a:["hot","⚠","Thu closes 12:00 PM · train 30m+ late = skip"],m:["11:20–11:50 AM","30 min"],f:"Free",i:"w"},
 {n:"Rani Mainamati’s Palace",h:"Auto/rickshaw · ≈1.2–3 km",r:"Fare ৳10–20/person",d:"Palace ruins on a hill. Short climb on foot.",a:["warn","◐","Train 30m+ late = skip, go to Comilla University & Lalmai Hill"],m:["12:00–12:25 PM","25 min"],f:"Free",i:"p"},
@@ -585,7 +589,6 @@ stops:[
 {n:"Rupban Mura",h:"Auto · 1.3 km",r:"Fare ৳10–20/person",d:"Hilltop temple and monastery, 6th–7th century.",a:["info","🎫","Ticket at gate · short hill climb"],m:["2:55–3:10 PM","15 min"],f:"Ticket ≈ ৳20",i:"r"},
 {n:"Itakhola Mura",r:"Walk · free",h:"On foot · across the road from Rupban",d:"Terraced stupa and monastery ruins on the Lalmai ridge.",a:["info","🕌","Asr 3:40 PM nearby · cross road carefully"],m:["3:15–3:30 PM","Asr 3:40 PM"],f:"Ticket ৳10–20",i:"i2"},
 {n:"Dharmasagar Lake",h:"CNG · ≈7–8 km",r:"Fare ৳20–40/person · then rickshaw to station 2 km ৳15–30/person",d:"Lakeside walk and rest before the return train.",a:["hot","⏰","Leave by 4:50 PM · Maghrib 5:16 at station · Godhuli 5:29"],m:["4:15–4:50 PM","35 min"],f:"Food extra",i:"d"}],
-one:[["Kamalapur","train"],["Cumilla Station","≈9 km CNG ৳25–40"],["War Cemetery","≈1.2–3 km auto ৳10–20"],["Rani’s Palace","≈8 km CNG ৳25–40"],["Comilla University & Lalmai Hill","≈2 km auto ৳10–20"],["Shalban Vihara","walk free"],["Museum","walk free"],["Nab Shalban","1.3 km auto ৳10–20"],["Rupban Mura","cross road free"],["Itakhola Mura","≈7–8 km CNG ৳20–40"],["Dharmasagar","2 km rickshaw ৳15–30"],["Station",""]],
 out:[["Kamalapur","7:45 AM"],["Airport Station","8:12 AM"],["Narsingdi","8:51 AM"],["Bhairab Bazar","9:16 AM"],["Brahmanbaria","9:40 AM"],["Akhaura","10:05 AM"],["Kasba","10:21 AM"],["Cumilla","10:51 AM"]],
 back:[["Cumilla","5:29 PM"],["Akhaura","6:23 PM"],["Brahmanbaria","6:45 PM"],["Bhairab Bazar","7:08 PM"],["Narsingdi","7:38 PM"],["Airport Station","8:18 PM"],["Dhaka","8:45 PM"]],
 pack:["Tickets","Power bank","Water bottle","Light winter wear","Tissues","NID or ID card","Cash in small notes","Comfortable walking shoes","Light snacks","Personal medicine","Cap or sunglasses","Scarf or mask for fog and dust","Prayer mat"],pkg:[["Essentials",[0,5,6,1,12]],["Wear and walk",[3,7,10,11]],["Food and health",[2,8,9,4]]],cur:"৳",ret:"Back in Dhaka 8:45 PM"},
@@ -594,7 +597,7 @@ chips:[["তারিখ","বৃহস্পতিবার, ২৪ ডিস�
 bpT:"বোর্ডিং পাস",from:"ঢাকা · কমলাপুর",to:"কুমিল্লা",dep:"ছাড়বে সকাল ৭:৪৫",arr:"পৌঁছাবে সকাল ১০:৫১",tr:"[৭০৪] · শো.চেয়ার",fare:"মোট ভাড়া ৫৪০ টাকা · ২ আসন",
 tkBrand:"বাংলাদেশ রেলওয়ে",tkSub:"ই-টিকিট · বোর্ডিং পাস",tkDate:"বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬",tkTrainL:"ট্রেন",tkTrain:"মহানগর প্রভাতী [৭০৪]",tkClassL:"শ্রেণি",tkClass:"শো.চেয়ার (S_CHAIR)",tkCoachL:"কোচ",tkSeatL:"আসন",tkFareL:"ভাড়া",tkFareB:"২ আসন · জনপ্রতি ২৭০ টাকা",tkFareT:"৫৪০ টাকা",tkDurL:"যাত্রা",tkFromL:"থেকে",tkToL:"গন্তব্য",tkNote:"ভ্রমণের সময় এনআইডি বা ছবিসহ পরিচয়পত্র সঙ্গে রাখুন।",tOut:"যাওয়ার সময়সূচি · মহানগর প্রভাতী",tBack:"ফেরার সময়সূচি · মহানগর গোধূলি",
 rT:"যাত্রাপথ",rS:"",
-oT:"রুট এক নজরে",pT:"সঙ্গে নেবেন",pS:"গোছানো হলে টিক দিন। সকালে ঠান্ডা ও কুয়াশা, দুপুরে রোদ।",fT:"ভ্রমণ শুভ হোক।",fS:"২৪ ডিসেম্বর ২০২৬ · দাম আনুমানিক",
+pT:"সঙ্গে নেবেন",pS:"গোছানো হলে টিক দিন। সকালে ঠান্ডা ও কুয়াশা, দুপুরে রোদ।",fT:"ভ্রমণ শুভ হোক।",fS:"২৪ ডিসেম্বর ২০২৬ · দাম আনুমানিক",
 stops:[
 {n:"ময়নামতি ওয়ার সিমেট্রি",h:"সিএনজি · স্টেশন থেকে প্রায় ৯ কিমি",r:"ভাড়া জনপ্রতি ২৫–৪০ টাকা · রিজার্ভ ১৫০–২০০ টাকা",d:"দ্বিতীয় বিশ্বযুদ্ধের সমাধিক্ষেত্র, শান্ত সবুজে ঘেরা।",a:["hot","⚠","বৃহস্পতিবার দুপুর ১২টায় বন্ধ · ট্রেন ৩০+ মিনিট দেরি = বাদ"],m:["সকাল ১১:২০–১১:৫০","৩০ মিনিট"],f:"প্রবেশ ফ্রি",i:"w"},
 {n:"রাণী ময়নামতির প্রাসাদ",h:"অটো/রিকশা · প্রায় ১.২–৩ কিমি",r:"ভাড়া জনপ্রতি ১০–২০ টাকা",d:"পাহাড়ের ওপর প্রাসাদের ধ্বংসাবশেষ। হেঁটে উঠতে হবে।",a:["warn","◐","ট্রেন ৩০+ মিনিট দেরি = বাদ, কুমিল্লা বিশ্ববিদ্যালয় ও লালমাই পাহাড়ে যান"],m:["দুপুর ১২:০০–১২:২৫","২৫ মিনিট"],f:"প্রবেশ ফ্রি",i:"p"},
@@ -605,7 +608,6 @@ stops:[
 {n:"রূপবান মুড়া",h:"অটো · ১.৩ কিমি",r:"ভাড়া জনপ্রতি ১০–২০ টাকা",d:"টিলার ওপর ষষ্ঠ-সপ্তম শতকের মন্দির ও বিহার।",a:["info","🎫","গেটে টিকিট · ছোট টিলা উঠতে হবে"],m:["দুপুর ২:৫৫–৩:১০","১৫ মিনিট"],f:"টিকিট প্রায় ২০ টাকা",i:"r"},
 {n:"ইটাখোলা মুড়া",r:"হেঁটে · ফ্রি",h:"হেঁটে · রূপবানের উল্টো দিকে রাস্তা পার",d:"লালমাই পাহাড়ে ধাপে ধাপে স্তূপ ও বিহারের ধ্বংসাবশেষ।",a:["info","🕌","আসর বিকেল ৩:৪০ কাছেই · সাবধানে রাস্তা পার হোন"],m:["বিকেল ৩:১৫–৩:৩০","আসর ৩:৪০"],f:"টিকিট ১০–২০ টাকা",i:"i2"},
 {n:"ধর্মসাগর দিঘি",h:"সিএনজি · প্রায় ৭–৮ কিমি",r:"ভাড়া জনপ্রতি ২০–৪০ টাকা · তারপর স্টেশনে রিকশা ২ কিমি জনপ্রতি ১৫–৩০ টাকা",d:"ফেরার ট্রেনের আগে দিঘির পাড়ে হাঁটা ও বিশ্রাম।",a:["hot","⏰","বিকেল ৪:৫০-এ রওনা · স্টেশনে মাগরিব ৫:১৬ · গোধূলি ৫:২৯"],m:["বিকেল ৪:১৫–৪:৫০","৩৫ মিনিট"],f:"খাবার আলাদা",i:"d"}],
-one:[["কমলাপুর","ট্রেন"],["কুমিল্লা স্টেশন","প্রায় ৯ কিমি সিএনজি ২৫–৪০ টাকা"],["ওয়ার সিমেট্রি","প্রায় ১.২–৩ কিমি অটো ১০–২০ টাকা"],["রাণীর প্রাসাদ","প্রায় ৮ কিমি সিএনজি ২৫–৪০ টাকা"],["কুমিল্লা বিশ্ববিদ্যালয় ও লালমাই পাহাড়","প্রায় ২ কিমি অটো ১০–২০ টাকা"],["শালবন বিহার","হেঁটে ফ্রি"],["জাদুঘর","হেঁটে ফ্রি"],["নব শালবন","১.৩ কিমি অটো ১০–২০ টাকা"],["রূপবান মুড়া","রাস্তা পার ফ্রি"],["ইটাখোলা মুড়া","প্রায় ৭–৮ কিমি সিএনজি ২০–৪০ টাকা"],["ধর্মসাগর","২ কিমি রিকশা ১৫–৩০ টাকা"],["স্টেশন",""]],
 out:[["কমলাপুর","সকাল ৭:৪৫"],["বিমানবন্দর স্টেশন","সকাল ৮:১২"],["নরসিংদী","সকাল ৮:৫১"],["ভৈরব বাজার","সকাল ৯:১৬"],["ব্রাহ্মণবাড়িয়া","সকাল ৯:৪০"],["আখাউড়া","সকাল ১০:০৫"],["কসবা","সকাল ১০:২১"],["কুমিল্লা","সকাল ১০:৫১"]],
 back:[["কুমিল্লা","বিকেল ৫:২৯"],["আখাউড়া","সন্ধ্যা ৬:২৩"],["ব্রাহ্মণবাড়িয়া","সন্ধ্যা ৬:৪৫"],["ভৈরব বাজার","সন্ধ্যা ৭:০৮"],["নরসিংদী","সন্ধ্যা ৭:৩৮"],["বিমানবন্দর স্টেশন","রাত ৮:১৮"],["ঢাকা","রাত ৮:৪৫"]],
 pack:["টিকিট","পাওয়ারব্যাংক","পানির বোতল","হালকা শীতের কাপড়","টিস্যু","এনআইডি বা পরিচয়পত্র","খুচরা নোটে নগদ টাকা","হাঁটার আরামদায়ক জুতো","হালকা শুকনো খাবার","নিজের প্রয়োজনীয় ওষুধ","টুপি বা সানগ্লাস","কুয়াশা-ধুলোর জন্য মাফলার বা মাস্ক","জায়নামাজ"],pkg:[["জরুরি জিনিস",[0,5,6,1,12]],["পোশাক ও হাঁটা",[3,7,10,11]],["খাবার ও স্বাস্থ্য",[2,8,9,4]]],cur:" টাকা",ret:"ঢাকা ফেরা রাত ৮:৪৫"}};
@@ -795,17 +797,16 @@ function renderPasses(b_){
 
 function render(){var t=D[lang];document.documentElement.lang=lang;document.title=lang==="en"?"Cumilla · Day Trip":"কুমিল্লা · ভ্রমণ";
 $("bEN").setAttribute("aria-pressed",lang==="en");$("bBN").setAttribute("aria-pressed",lang==="bn");
-["logo","tag","h1","lead","bpT","rT","rS","oT","pT","pS","fT","fS"].forEach(function(k){$(k).textContent=t[k]});
+["logo","tag","h1","lead","bpT","rT","rS","pT","pS","fT","fS"].forEach(function(k){$(k).textContent=t[k]});
 if(window.heroLang)heroLang();
 $("chips").innerHTML=t.chips.map(function(c){return '<div class="chip'+(c[2]?' y':'')+'">'+c[0]+'<b>'+c[1]+'</b></div>'}).join("");
 var b_=lang==="bn";renderPasses(b_);
 $("dOut").innerHTML='<summary>'+t.tOut+'</summary><small>'+t.tr+'</small>'+tbl(t.out);
 $("dBack").className="rv in";$("dBack").innerHTML='<summary>'+t.tBack+'</summary>'+tbl(t.back);
 $("stops").innerHTML=t.stops.map(function(s,i){return '<div class="st rv"><span class="dot"></span><div class="sign"><i>'+(lang==="bn"?bn(i+1):i+1)+'</i>'+s.n+'</div><div class="cd">'+gal(s.i,s.n)+'<div class="tx"><div class="hop">'+s.h+'</div>'+(s.r?'<div class="farechip">'+s.r+'</div>':'')+'<p>'+s.d+'</p>'+(s.a?'<div class="alertchip '+s.a[0]+'" role="note"><span class="al-ico" aria-hidden="true">'+s.a[1]+'</span><span>'+s.a[2]+'</span></div>':'')+'<div class="meta">'+s.m.map(function(x){return '<span>'+x+'</span>'}).join("")+'<span class="fee">'+s.f+'</span></div>'+loc(s,t.stops[i-1])+'</div></div></div>'}).join("");
-$("strip").innerHTML=t.one.map(function(p,i){var raw=i===0?"":t.one[i-1][1],leg=raw,fare="",m=leg.match(/(৳[\d–-]+|[\d০-৯–-]+ টাকা|free|ফ্রি)$/);if(m){fare=m[1];leg=leg.slice(0,m.index).trim()}if(leg==="train")leg="by train";if(leg==="ট্রেন")leg="ট্রেনে";var last=i===t.one.length-1,cols=["#1b8a47","#2b7bbb","#8a6d3b","#c0567a","#2f9a58","#7a63b8","#d97b3f","#178a7a","#6da544","#c95d4e","#b8860b"];return '<div class="rt-stop'+(i===0||last?' rt-end':'')+'" style="--i:'+i+';--c:'+cols[i%cols.length]+'"><span class="rt-dot">'+(i===0?'◆':last?'◆':i)+'</span><div class="rt-card"><b>'+p[0]+'</b>'+(i===0?'<span class="rt-leg"><em>'+(lang==="bn"?"শুরু":"Start")+'</em></span>':(leg||fare?'<span class="rt-leg">'+(leg?'<em>'+leg+'</em>':'')+(fare?'<span class="rt-fare">'+fare+'</span>':'')+'</span>':''))+'</div></div>'}).join("");
 fullRoute(t);var PKI=["🎫","🔋","💧","🧥","🧻","🪪","💵","👟","🥜","💊","🧢","🧣","🕌"],pkh="";t.pkg.forEach(function(g){pkh+='<li class="pk-h"><span>'+g[0]+'</span><em data-g="'+g[1].join(",")+'"></em></li>';g[1].forEach(function(i){pkh+='<li class="pk-i"><label><input type="checkbox" data-i="'+i+'"'+(chk[i]?" checked":"")+'><span class="pk-t">'+t.pack[i]+'</span><span class="pk-ic" aria-hidden="true">'+PKI[i]+'</span></label></li>'})});$("pack").innerHTML=pkh;window.pkUpd&&pkUpd();
 $("bTh").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀":"☾";watch();renderLive();if(window.jrMeasure)requestAnimationFrame(function(){jrMeasure();prog()})}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");if(e.target.id==="strip")e.target.classList.add("in");}})},{threshold:.18});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");}})},{threshold:.18});
 function watch(){document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});if("IntersectionObserver"in window){var lio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=e.target;if(i.dataset.src){i.src=i.dataset.src;delete i.dataset.src}lio.unobserve(i)}})},{rootMargin:"200px 0px"});document.querySelectorAll(".trk img[data-src]").forEach(function(i){lio.observe(i)})}else{document.querySelectorAll(".trk img[data-src]").forEach(function(i){i.src=i.dataset.src})}}
 var jrTop=0,jrH=1,jrRaf=0;
 function jrMeasure(){var r=$("jr").getBoundingClientRect();jrTop=r.top+scrollY;jrH=r.height||1}
@@ -1057,7 +1058,6 @@ pkUpd();
 
 
 
-<script>/*stripDrag*/(function(){var el=document.getElementById("strip");if(!el)return;var down=false,sx=0,sl=0,moved=false;el.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;down=true;moved=false;sx=e.clientX;sl=el.scrollLeft;el.classList.add("drag")});window.addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>3)moved=true;el.scrollLeft=sl-dx},{passive:true});window.addEventListener("pointerup",function(){down=false;el.classList.remove("drag")},{passive:true});el.addEventListener("click",function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)})();</script>
 
 
 <script>
