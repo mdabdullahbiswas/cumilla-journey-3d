@@ -527,6 +527,96 @@ html[data-theme=dark] .memPaidTxt{color:#ffe9a8}
  .memAmt input{width:124px}
  .memPaidRow{gap:8px}
 }
+
+/* GPS live location card (2026-12-18) */
+.gpsCard{position:relative;overflow:hidden;color:#fff8dd;border-color:rgba(245,196,67,.7);
+ background:radial-gradient(520px 240px at 100% -70px,rgba(245,196,67,.34),transparent 65%),
+ radial-gradient(420px 260px at -10% 110%,rgba(85,194,122,.34),transparent 62%),
+ linear-gradient(150deg,#072b17,#0f5a2e 56%,#176b3a);
+ box-shadow:0 28px 54px -30px rgba(7,43,23,.9),inset 0 1px 0 rgba(255,233,168,.4)}
+.gpsHead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.gpsHead h3{margin:0;color:#ffe9a8}
+.gpsHead h3:before{display:none}
+.gpsRadar{position:relative;flex:none;width:46px;height:46px;border-radius:50%;
+ border:2px solid rgba(255,233,168,.75);
+ background:radial-gradient(circle,rgba(245,196,67,.34) 0 22%,transparent 23%),
+ radial-gradient(circle,transparent 0 52%,rgba(255,233,168,.28) 53% 56%,transparent 57%),
+ radial-gradient(circle,transparent 0 78%,rgba(255,233,168,.2) 79% 82%,transparent 83%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 28px -14px rgba(0,0,0,.8)}
+.gpsRadar i{position:absolute;left:50%;top:50%;width:11px;height:11px;border-radius:50%;
+ transform:translate(-50%,-50%);background:linear-gradient(145deg,#ffe9a8,var(--gold));
+ box-shadow:0 0 0 4px rgba(245,196,67,.22),0 4px 10px rgba(0,0,0,.45)}
+.gpsRadar.on i{animation:gpsPulse 1.5s ease-in-out infinite}
+.gpsRadar.on:after{content:"";position:absolute;inset:3px;border-radius:50%;
+ background:conic-gradient(from 0deg,rgba(245,196,67,.5),transparent 24%);
+ animation:gpsSweep 2.6s linear infinite}
+@keyframes gpsPulse{0%,100%{box-shadow:0 0 0 3px rgba(245,196,67,.3),0 4px 10px rgba(0,0,0,.45)}
+ 50%{box-shadow:0 0 0 9px rgba(245,196,67,.08),0 4px 10px rgba(0,0,0,.45)}}
+@keyframes gpsSweep{to{transform:rotate(360deg)}}
+.gpsBtn{width:100%;min-height:58px;border:1px solid rgba(255,248,221,.75);cursor:pointer;
+ font:inherit;font-size:17.5px;font-weight:900;border-radius:18px;color:#07351b;
+ background:linear-gradient(100deg,#ffe9a8,var(--gold) 58%,#e3ac1e);
+ box-shadow:0 18px 34px -16px rgba(0,0,0,.8),inset 0 1px 0 #fff8dd;transition:.16s}
+.gpsBtn:active{transform:scale(.98)}
+.gpsBtn.stop{color:#fff;background:linear-gradient(100deg,#b3261e,#7d1610);
+ border-color:rgba(255,255,255,.5)}
+.gpsBtn:focus-visible{outline:3px solid #ffe9a8;outline-offset:2px}
+.gpsHint{margin:13px 2px 0;font-weight:650;line-height:1.65;color:rgba(255,248,221,.92)}
+.gpsWait i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;
+ background:var(--gold);animation:gpsPulse 1.2s ease-in-out infinite}
+.gpsErr{color:#ffd9d2}
+.gpsNow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 11px;margin-top:15px;
+ padding:13px 14px;border-radius:18px;border:1px solid rgba(245,196,67,.55);
+ background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.gpsNow b{flex:1;min-width:150px;font-size:17.5px;line-height:1.35;color:#fff}
+.gpsNow small{font-weight:800;color:#cfe8c9;white-space:nowrap}
+.gpsLive{display:inline-flex;align-items:center;gap:7px;flex:none;padding:5px 12px;
+ border-radius:999px;background:linear-gradient(100deg,#ffe9a8,var(--gold));
+ color:#07351b;font-size:12px;font-weight:900;letter-spacing:.09em}
+.gpsLive i{width:8px;height:8px;border-radius:50%;background:#d92d20;
+ animation:gpsPulse 1.4s ease-in-out infinite}
+.gpsProg{height:11px;border-radius:99px;margin-top:14px;overflow:hidden;
+ background:rgba(255,255,255,.16);border:1px solid rgba(255,233,168,.4)}
+.gpsProg i{display:block;height:100%;border-radius:99px;min-width:3%;
+ background:linear-gradient(90deg,#55c27a,var(--gold),#ffe9a8);
+ box-shadow:0 0 14px rgba(245,196,67,.65);transition:width .7s ease}
+.gpsProgLab{display:flex;justify-content:space-between;margin-top:6px;
+ font-size:12.5px;font-weight:850;color:#cfe8c9}
+.gpsStats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.gpsStats>div{border:1px solid rgba(245,196,67,.42);border-radius:17px;padding:12px 13px;
+ background:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);min-width:0}
+.gpsStats small{display:block;font-size:12px;font-weight:850;letter-spacing:.03em;color:#cfe8c9}
+.gpsStats b{display:block;margin-top:3px;font-size:17px;line-height:1.3;color:#fff;
+ overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.gpsStats span{display:block;margin-top:2px;font-size:13px;font-weight:750;color:#ffe9a8}
+.gpsAdvice{margin:13px 0 0;padding:13px 15px;border-radius:17px;font-weight:800;
+ line-height:1.65;color:#07351b;background:linear-gradient(120deg,#eaf6e2,#fff3cf);
+ border:1px solid rgba(255,233,168,.8);box-shadow:0 16px 30px -20px rgba(0,0,0,.75)}
+.gpsAdvice.warn{background:linear-gradient(120deg,#ffe9a8,#ffd27a)}
+.gpsAdvice.bad{color:#fff;background:linear-gradient(120deg,#b3261e,#7d1610);
+ border-color:rgba(255,255,255,.45)}
+.gpsToggles{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:15px}
+.gpsTgl{display:flex;align-items:center;gap:9px;font-weight:850;font-size:14.5px;
+ color:#fff8dd;cursor:pointer;min-height:40px}
+.gpsTgl .switch{flex:none}
+.gpsTgl .switch i{background:rgba(255,255,255,.2);
+ border:1px solid rgba(255,233,168,.65)}
+.gpsTgl .switch input:checked+i{
+ background:linear-gradient(100deg,#ffe9a8,var(--gold) 60%,#e3ac1e)}
+.gpsNote{margin:9px 2px 0;font-size:13px;font-weight:650;line-height:1.6;
+ color:rgba(255,248,221,.78)}
+@media(max-width:640px){
+ .gpsCard{padding:16px 14px}
+ .gpsRadar{width:42px;height:42px}
+ .gpsBtn{min-height:56px;font-size:17px}
+ .gpsNow b{font-size:16.5px}
+ .gpsStats{gap:9px}.gpsStats>div{padding:11px}
+ .gpsStats b{font-size:16px}
+ .gpsToggles{gap:6px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .gpsRadar.on i,.gpsRadar.on:after,.gpsWait i,.gpsLive i{animation:none}
+ .gpsProg i{transition:none}}
 </style>
 
 </head>
@@ -582,7 +672,7 @@ var DEFAULTS={
   {id:"dharma",en:"Dharmasagar Lake",bn:"ধর্মসাগর দিঘি",dur:35,travel:20,skipAt:999,enabled:true,fareEn:"≈7–8 km · CNG",fareBn:"প্রায় ৭–৮ কিমি · সিএনজি"}],
  passes:[{id:"demo-tha",demo:true,tag:"",name:"",from:"Dhaka \u00b7 Kamalapur",fromCode:"DAC",to:"Cumilla",toCode:"CUM",dep:"07:45",arr:"10:51",boarding:"07:15",date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"THA",seat:"43\u201344",cls:"S_CHAIR",fare:"Tk 540",fareNote:"2 seats \u00b7 Tk 270 per person",platform:"TBA",note:""},
 {id:"demo-dha",demo:true,tag:"Previous ticket",name:"",from:"Dhaka \u00b7 Kamalapur",fromCode:"DAC",to:"Akhaura",toCode:"AKH",dep:"07:45",arr:"10:05",boarding:"07:15",date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"DHA",seat:"55",cls:"S_CHAIR",fare:"Tk 215",fareNote:"1 seat \u00b7 Dhaka \u2192 Akhaura",platform:"TBA",note:""}],
- travellers:[],payments:[],expenses:[],tripCompleted:false,
+ travellers:[],payments:[],expenses:[],tripCompleted:false,liveLoc:null,
  texts:{noticeBn:"",noticeEn:"",leadBn:"ময়নামতির টানে, কুমিল্লার পথে",leadEn:"Drawn by Mainamati, on the road to Cumilla."},
  prayer:{zuhrBn:"≈ সকাল ১১:৫৫",zuhrEn:"≈ 11:55 AM",asrBn:"≈ বিকেল ৩:৩৫",asrEn:"≈ 3:35 PM",maghribBn:"≈ বিকেল ৫:১৬",maghribEn:"≈ 5:16 PM",
   zuhrPlanBn:"রাণীর প্রাসাদের পর কোটবাড়িতে, খাবারসহ।",zuhrPlanEn:"Kotbari after Rani’s Palace, with lunch.",
@@ -751,6 +841,8 @@ function normCfg(){
  if(!Array.isArray(cfg.payments))cfg.payments=[];
  if(!Array.isArray(cfg.expenses))cfg.expenses=[];
  cfg.tripCompleted=!!cfg.tripCompleted;
+ if(cfg.liveLoc){delete cfg.liveLoc.lat;delete cfg.liveLoc.lng;
+  if(typeof cfg.liveLoc!=="object")cfg.liveLoc=null}
  delete cfg.quickFares; /* expense suggestions removed 2026-12-18 */
  if(!cfg.texts)cfg.texts=clone(DEFAULTS.texts);
  cfg.texts.noticeEn=cfg.texts.noticeBn||""; /* notice: Bangla only, same in both languages */
@@ -1206,6 +1298,437 @@ function stationFill(p,changed){
    function hh(v){return (v<600?"0":"")+Math.floor(v/60)+":"+("0"+(v%60)).slice(-2)}
    p.arr=hh(arr);p.boarding=hh(bo)}}
  render()}
+/* ===== GPS live location (2026-12-18) =====
+   One button in the Train & delay panel: watches this phone's GPS,
+   finds the nearest station/place, estimates train delay from the
+   position along the rail line, auto-sets the delay slider when the
+   estimate is confident (trip day only), and syncs only the derived
+   state (nearest place name + advice, never exact coordinates) to
+   the public site through the same Google Sheet config. */
+var GPS_PLACE_LL={station:[23.4683,91.1768],war:[23.4870,91.1129],rani:[23.4550,91.1240],
+ lunch:[23.4380,91.1380],uni:[23.4280,91.1440],shalban:[23.4262,91.1372],
+ museum:[23.4270,91.1358],nab:[23.4330,91.1340],rupban:[23.4363,91.1295],
+ itakhola:[23.4388,91.1294],asr:[23.4388,91.1294],dharma:[23.4656,91.1793]};
+var GPS_STATIONS=[
+ {id:"kamalapur",bn:"কমলাপুর স্টেশন",en:"Kamalapur Station",lat:23.7319,lng:90.4266,out:465,back:1245},
+ {id:"airport",bn:"বিমানবন্দর স্টেশন",en:"Airport Station",lat:23.8513,lng:90.4078,out:492,back:1218},
+ {id:"tongi",bn:"টঙ্গী",en:"Tongi",lat:23.8917,lng:90.4011,out:502,back:1208},
+ {id:"narsingdi",bn:"নরসিংদী স্টেশন",en:"Narsingdi Station",lat:23.9250,lng:90.7190,out:531,back:1178},
+ {id:"bhairab",bn:"ভৈরব বাজার স্টেশন",en:"Bhairab Bazar Station",lat:24.0517,lng:90.9769,out:556,back:1148},
+ {id:"brahmanbaria",bn:"ব্রাহ্মণবাড়িয়া স্টেশন",en:"Brahmanbaria Station",lat:23.9620,lng:91.1080,out:580,back:1125},
+ {id:"akhaura",bn:"আখাউড়া স্টেশন",en:"Akhaura Station",lat:23.8830,lng:91.2090,out:605,back:1103},
+ {id:"kasba",bn:"কসবা স্টেশন",en:"Kasba Station",lat:23.7480,lng:91.1210,out:621,back:1075},
+ {id:"cumilla",bn:"কুমিল্লা স্টেশন",en:"Cumilla Station",lat:23.4683,lng:91.1768,out:651,back:1049}];
+var gpsWatchId=null,gpsWakeLock=null,gpsLastFix=null,gpsEstHist=[],
+ gpsLastSyncAt=0,gpsLastSyncKey="",gpsSyncBusy=false,gpsNoPw=false;
+var gpsState={status:"off",info:null,err:"",at:0};
+var gpsAuto=true,gpsShare=true;
+try{gpsAuto=localStorage.getItem("cumillaGpsAuto")!=="0";
+ gpsShare=localStorage.getItem("cumillaGpsShare")!=="0"}catch(e){}
+function gpsTxt(bn,en){return lang==="bn"?bn:en}
+function gpsTime(m,fl){var L=fl||lang;m=((Math.round(m)%1440)+1440)%1440;
+ var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?"0"+mm:mm;
+ if(L==="bn"){var part=h<12?"সকাল":h<16?"দুপুর":h<18?"বিকেল":"সন্ধ্যা";
+  return part+" "+bn(h12)+":"+bn(z)}
+ return h12+":"+z+" "+(h>=12?"PM":"AM")}
+function gpsDist(m,fl){var L=fl||lang;
+ if(m==null||!isFinite(m))return "—";
+ function n(v){return L==="bn"?bn(v):String(v)}
+ if(m<1000)return n(Math.round(m/10)*10)+" "+(L==="bn"?"মিটার":"m");
+ var km=Math.round(m/100)/10;
+ return n(km%1===0?km.toFixed(0):km.toFixed(1))+" "+(L==="bn"?"কিমি":"km")}
+function gpsDhakaNow(){try{
+ var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",year:"numeric",
+  month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",
+  hour12:false}).formatToParts(new Date()),o={};
+ p.forEach(function(x){o[x.type]=x.value});
+ return{date:o.year+"-"+o.month+"-"+o.day,
+  min:(+o.hour%24)*60+(+o.minute)+(+o.second)/60}}catch(e){
+ var d=new Date();return{date:"",min:d.getHours()*60+d.getMinutes()}}}
+function gpsCfgMin(v,d){if(!v)return d;var a=String(v).split(":");
+ return (+a[0])*60+(+a[1]||0)}
+function gpsHav(lat1,lng1,lat2,lng2){var R=6371000,
+ dLa=(lat2-lat1)*Math.PI/180,dLn=(lng2-lng1)*Math.PI/180,
+ a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(lat1*Math.PI/180)*
+  Math.cos(lat2*Math.PI/180)*Math.sin(dLn/2)*Math.sin(dLn/2);
+ return 2*R*Math.asin(Math.min(1,Math.sqrt(a)))}
+function gpsRailProject(lat,lng,dir){
+ var outDep=gpsCfgMin(cfg.train.outDep,465),outArr=gpsCfgMin(cfg.train.outArr,651),
+  retDep=gpsCfgMin(cfg.train.retDep,1049),retArr=gpsCfgMin(cfg.train.retArr,1245);
+ var st=GPS_STATIONS.map(function(s){
+  var t=dir==="out"?s.out+(outDep-465):s.back+(retDep-1049);
+  if(dir==="out"&&s.id==="cumilla")t=outArr;
+  if(dir==="back"&&s.id==="kamalapur")t=retArr;
+  return{id:s.id,bn:s.bn,en:s.en,lat:s.lat,lng:s.lng,t:t}});
+ if(dir==="back")st.reverse();
+ var kx=111320*Math.cos(lat*Math.PI/180),ky=110540,best=null;
+ for(var i=0;i<st.length-1;i++){var a=st[i],b=st[i+1],
+  ax=(a.lng-lng)*kx,ay=(a.lat-lat)*ky,bx=(b.lng-lng)*kx,by=(b.lat-lat)*ky,
+  dx=bx-ax,dy=by-ay,len2=dx*dx+dy*dy,
+  f=len2?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/len2)):0,
+  px=ax+dx*f,py=ay+dy*f,d=Math.sqrt(px*px+py*py);
+  if(!best||d<best.distM)best={distM:d,seg:i,frac:f,
+   sched:a.t+(b.t-a.t)*f,from:a,to:b,progress:(i+f)/(st.length-1)}}
+ return best}
+function gpsSchedule(){
+ var arr=gpsCfgMin(cfg.train.outArr,651),delay=+cfg.train.delay||0,
+  t=arr+delay,prev="station",items=[];
+ (cfg.places||[]).forEach(function(p){
+  if(p.enabled===false)return;
+  var x={id:p.id,bn:p.bn,en:p.en,dur:+p.dur||0,travel:+p.travel||0,
+   skipped:delay>=(p.skipAt!=null?+p.skipAt:999)};
+  if(!x.skipped){var tr=x.travel;
+   if(x.id==="lunch"&&prev==="station")tr=30;
+   if(x.id==="shalban"&&prev==="lunch")tr=5;
+   x.start=t+tr;
+   if(x.id==="shalban"||x.id==="museum")x.start=Math.max(x.start,810);
+   if(x.id==="asr")x.start=Math.max(x.start,940);
+   x.end=x.start+x.dur;t=x.end;prev=x.id}
+  items.push(x)});
+ return items}
+function gpsAnalyze(fix){
+ var dn=gpsDhakaNow(),now=dn.min,isTrip=dn.date==="2026-12-24",
+  outDep=gpsCfgMin(cfg.train.outDep,465),outArr=gpsCfgMin(cfg.train.outArr,651),
+  retDep=gpsCfgMin(cfg.train.retDep,1049),retArr=gpsCfgMin(cfg.train.retArr,1245),
+  dead=gpsCfgMin(cfg.train.deadline,1010);
+ var nearPlace=null;
+ (cfg.places||[]).forEach(function(p){var ll=GPS_PLACE_LL[p.id];if(!ll)return;
+  var d=gpsHav(fix.lat,fix.lng,ll[0],ll[1]);
+  if(!nearPlace||d<nearPlace.distM)
+   nearPlace={id:p.id,bn:p.bn,en:p.en,distM:d}});
+ var stCum=GPS_STATIONS[GPS_STATIONS.length-1],
+  dCum=gpsHav(fix.lat,fix.lng,stCum.lat,stCum.lng);
+ if(!nearPlace||dCum<nearPlace.distM)
+  nearPlace={id:"station",bn:stCum.bn,en:stCum.en,distM:dCum};
+ var nearStation=null;
+ GPS_STATIONS.forEach(function(s){
+  var d=gpsHav(fix.lat,fix.lng,s.lat,s.lng);
+  if(!nearStation||d<nearStation.distM)
+   nearStation={id:s.id,bn:s.bn,en:s.en,distM:d}});
+ var railOut=gpsRailProject(fix.lat,fix.lng,"out"),
+  railBack=gpsRailProject(fix.lat,fix.lng,"back");
+ var phase="generic",delayEst=null,etaMin=null,progress=null,
+  adviceBn="",adviceEn="",level="ok",nextBn="",nextEn="";
+ var speedKmh=fix.speedKmh||0;
+ if(now>=outDep-60&&now<=outArr+300&&railOut.distM<=4000&&
+    !(dCum<=700&&now>=outArr&&speedKmh<8)){
+  phase="railOut";progress=railOut.progress;
+  if(now<outDep){
+   var wait=Math.round(outDep-now);
+   adviceBn="প্রভাতী ছাড়তে আর "+bn(wait)+" মিনিট। বিমানবন্দর স্টেশনে সকাল "+bn("8:12")+"-এর আগেই থাকুন।";
+   adviceEn="Provati leaves in "+wait+" min. Be at Airport Station before 8:12 AM.";
+   level=wait<=20?"warn":"ok";
+  }else{
+   delayEst=Math.max(0,Math.min(240,Math.round(now-railOut.sched)));
+   etaMin=outArr+delayEst;
+   var tierBn=delayEst<=30?"পুরো প্ল্যানই হবে — ৯টা জায়গাই।":
+    delayEst<=60?"ওয়ার সিমেট্রি ও রাণী প্রাসাদ বাদ, কুমিল্লা বিশ্ববিদ্যালয় ও লালমাই পাহাড় থেকে শুরু হবে।":
+    delayEst<=90?"সিমেট্রি, রাণী ও বিশ্ববিদ্যালয় বাদ — কোটবাড়ি থেকে মূল জায়গাগুলো।":
+    "শুধু মূল জায়গা: শালবন, জাদুঘর, রূপবান, ইটাখোলা, ধর্মসাগর।";
+   var tierEn=delayEst<=30?"Full plan — all 9 places.":
+    delayEst<=60?"Skip War Cemetery & Rani Palace; start at Comilla University & Lalmai Hill.":
+    delayEst<=90?"Skip Cemetery, Rani & University — core places from Kotbari.":
+    "Core only: Shalban, Museum, Rupban, Itakhola, Dharmasagar.";
+   adviceBn="ট্রেন প্রায় "+bn(delayEst)+" মিনিট দেরিতে — কুমিল্লা পৌঁছানো "+gpsTime(etaMin,"bn")+"। "+tierBn;
+   adviceEn="Train is about "+delayEst+" min late — Cumilla by "+gpsTime(etaMin,"en")+". "+tierEn;
+   level=delayEst<=30?"ok":delayEst<=60?"warn":"bad";
+  }
+  nextBn=railOut.to.bn;nextEn=railOut.to.en;
+ }else if(now>=retDep-60&&now<=retArr+240&&railBack.distM<=4000&&
+    !(dCum<=700&&now<retDep)){
+  phase="railBack";progress=railBack.progress;
+  delayEst=Math.max(0,Math.min(240,Math.round(now-railBack.sched)));
+  etaMin=retArr+delayEst;
+  adviceBn="গোধূলি প্রায় "+bn(delayEst)+" মিনিট দেরিতে — ঢাকা পৌঁছানো "+gpsTime(etaMin,"bn")+"।";
+  adviceEn="Godhuli is about "+delayEst+" min late — Dhaka by "+gpsTime(etaMin,"en")+".";
+  level=delayEst<=30?"ok":"warn";
+  nextBn=railBack.to.bn;nextEn=railBack.to.en;
+ }else if(nearPlace.distM<=15000){
+  phase="tour";
+  var items=gpsSchedule(),kept=items.filter(function(x){return !x.skipped}),
+   cur=null,nxt=null;
+  kept.forEach(function(x){
+   if(x.id===nearPlace.id&&nearPlace.distM<=350)cur=x;
+   if(!nxt&&x.end>now&&(!cur||x.id!==cur.id))nxt=x});
+  if(!cur)kept.forEach(function(x){
+   if(now>=x.start&&now<x.end)cur=x});
+  if(cur){var left=Math.round(cur.end-now);
+   nextBn=nxt?nxt.bn:"";nextEn=nxt?nxt.en:"";
+   if(left<=0){
+    adviceBn=cur.bn+" থেকে এখনই রওনা দিন"+(nxt?" — এরপর "+nxt.bn+"।":"।");
+    adviceEn="Leave "+cur.en+" now"+(nxt?" — next is "+nxt.en+".":".");
+    level="warn";
+   }else{
+    adviceBn=cur.bn+"-এ আর "+bn(left)+" মিনিট থাকতে পারবেন"+
+     (nxt?", তারপর "+nxt.bn+" ("+gpsTime(nxt.start,"bn")+")।":"।");
+    adviceEn="You have "+left+" min left at "+cur.en+
+     (nxt?", then "+nxt.en+" ("+gpsTime(nxt.start,"en")+").":".");
+    level=left<=5?"warn":"ok";
+   }
+  }else if(nxt){
+   nextBn=nxt.bn;nextEn=nxt.en;
+   var ll2=GPS_PLACE_LL[nxt.id],
+    dNext=ll2?gpsHav(fix.lat,fix.lng,ll2[0],ll2[1]):null,
+    etaGo=dNext!=null?now+(dNext*1.3)/(dNext<1000?75:367):null;
+   adviceBn="এরপর "+nxt.bn+" — পরিকল্পনা "+gpsTime(nxt.start,"bn")+
+    (dNext!=null?", এখান থেকে প্রায় "+gpsDist(dNext,"bn"):"")+
+    (etaGo!=null&&etaGo>nxt.start+10?"। একটু দেরি হচ্ছে, তাড়াতাড়ি রওনা দিন।":"।");
+   adviceEn="Next: "+nxt.en+" — planned "+gpsTime(nxt.start,"en")+
+    (dNext!=null?", about "+gpsDist(dNext,"en")+" from here":"")+
+    (etaGo!=null&&etaGo>nxt.start+10?". Running late — head there now.":".");
+   level=etaGo!=null&&etaGo>nxt.start+10?"warn":"ok";
+  }else{
+   adviceBn="আজকের জায়গা শেষ — কুমিল্লা স্টেশনের দিকে যান, গোধূলি "+gpsTime(retDep,"bn")+"।";
+   adviceEn="Places done — head to Cumilla Station, Godhuli at "+gpsTime(retDep,"en")+".";
+  }
+  if(dCum<=700&&now>=outArr&&now<outArr+240){
+   delayEst=Math.max(0,Math.min(240,Math.round(now-outArr)));
+   etaMin=now;
+   adviceBn="কুমিল্লা পৌঁছেছেন — ট্রেন "+bn(delayEst)+" মিনিট দেরি করেছে। "+adviceBn;
+   adviceEn="You have reached Cumilla — train was "+delayEst+" min late. "+adviceEn;
+   if(delayEst>60)level="bad";else if(delayEst>30&&level==="ok")level="warn";
+  }
+  if(now>=dead-75&&now<retDep&&dCum>700){
+   var toDead=Math.round(dead-now);
+   if(toDead<=0){
+    adviceBn="⚠️ ডেডলাইন পার! ধর্মসাগর ছেড়ে এখনই স্টেশনে যান — গোধূলি "+gpsTime(retDep,"bn")+"।";
+    adviceEn="⚠️ Past the deadline! Leave for the station now — Godhuli "+gpsTime(retDep,"en")+".";
+    level="bad";
+   }else{
+    adviceBn+=" ধর্মসাগর ছাড়ার ডেডলাইন "+gpsTime(dead,"bn")+" — বাকি "+bn(toDead)+" মিনিট।";
+    adviceEn+=" Leave-Dharmasagar deadline "+gpsTime(dead,"en")+" — "+toDead+" min left.";
+    if(toDead<=25)level="warn";
+   }
+  }
+  if(dCum<=700&&now>=dead&&now<retDep){
+   adviceBn="স্টেশনে পৌঁছে গেছেন। মাগরিব পড়ে গোধূলির জন্য অপেক্ষা করুন — ছাড়বে "+gpsTime(retDep,"bn")+"।";
+   adviceEn="At the station. Pray Maghrib and wait for Godhuli — departs "+gpsTime(retDep,"en")+".";
+   level="ok";
+  }
+ }else{
+  var near=nearStation.distM<nearPlace.distM?nearStation:nearPlace;
+  adviceBn="সবচেয়ে কাছে "+near.bn+" — "+gpsDist(near.distM,"bn")+" দূরে।";
+  adviceEn="Nearest is "+near.en+" — "+gpsDist(near.distM,"en")+" away.";
+  nextBn=near.bn;nextEn=near.en;
+ }
+ if(phase==="railOut"||phase==="railBack"){
+  /* on the train the headline is the nearest station, not a place */
+  nearPlace={id:nearStation.id,bn:nearStation.bn,en:nearStation.en,
+   distM:nearStation.distM}}
+ if(!isTrip){
+  adviceBn+=" (আজ পরীক্ষা — ভ্রমণের দিন ২৪ ডিসেম্বরে অটো প্ল্যান পুরো চলবে।)";
+  adviceEn+=" (Test today — full auto plan runs on trip day, 24 Dec.)";
+ }
+ return{phase:phase,isTrip:isTrip,placeId:nearPlace.id,
+  placeBn:nearPlace.bn,placeEn:nearPlace.en,distM:Math.round(nearPlace.distM),
+  stationBn:nearStation.bn,stationEn:nearStation.en,
+  stationDistM:Math.round(nearStation.distM),
+  delayEst:delayEst,etaMin:etaMin,progress:progress,
+  adviceBn:adviceBn,adviceEn:adviceEn,level:level,
+  nextBn:nextBn,nextEn:nextEn,nowMin:now}}
+function gpsHeadline(info){
+ var name=lang==="bn"?info.placeBn:info.placeEn;
+ if(info.distM<=250)return gpsTxt("আপনি এখন ","You are at ")+name;
+ if(info.distM<=1000)return name+gpsTxt("-এর কাছেই আছেন"," — you are close");
+ return gpsTxt("সবচেয়ে কাছে ","Nearest: ")+name}
+function gpsBodyHtml(){
+ var s=gpsState,info=s.info,h="";
+ if(s.status==="off"){
+  h+='<p class="gpsHint">'+gpsTxt(
+   "বাটনে চাপ দিলে এই ফোনের GPS দিয়ে দেখে নেওয়া হবে আপনি এখন কোথায়, ট্রেন কত দেরি, আর সেই অনুযায়ী প্ল্যান নিজে থেকেই সাজিয়ে দেওয়া হবে।",
+   "Tap the button and this phone's GPS will work out where you are, how late the train is, and adjust the plan automatically.")+"</p>";
+ }else if(s.status==="wait"){
+  h+='<p class="gpsHint gpsWait"><i></i>'+gpsTxt(
+   "GPS খুঁজছে… খোলা জায়গায় থাকলে তাড়াতাড়ি পাবে।",
+   "Finding GPS… open sky helps.")+"</p>";
+ }else if(s.status==="err"){
+  h+='<p class="gpsHint gpsErr">⚠ '+esc(s.err)+"</p>";
+ }
+ if(info&&(s.status==="on"||s.status==="err")){
+  var ago=Math.max(0,Math.round((Date.now()-s.at)/1000));
+  h+='<div class="gpsNow"><span class="gpsLive"><i></i>LIVE</span>'
+   +"<b>"+esc(gpsHeadline(info))+"</b>"
+   +"<small>"+gpsDist(info.distM)+" · "
+   +(ago<5?gpsTxt("এইমাত্র", "just now")
+     :num(ago)+" "+gpsTxt("সেকেন্ড আগে","sec ago"))+"</small></div>";
+  if(info.progress!=null){
+   h+='<div class="gpsProg" aria-hidden="true"><i style="width:'
+    +Math.round(info.progress*100)+'%"></i></div>'
+    +'<div class="gpsProgLab"><span>'
+    +(info.phase==="railBack"?gpsTxt("কুমিল্লা","Cumilla"):gpsTxt("ঢাকা","Dhaka"))
+    +"</span><span>"+num(Math.round(info.progress*100))+"%</span><span>"
+    +(info.phase==="railBack"?gpsTxt("ঢাকা","Dhaka"):gpsTxt("কুমিল্লা","Cumilla"))
+    +"</span></div>";
+  }
+  h+='<div class="gpsStats">'
+   +'<div><small>'+gpsTxt("কাছের স্টেশন","Nearest station")+"</small><b>"
+   +esc(lang==="bn"?info.stationBn:info.stationEn)+"</b><span>"
+   +gpsDist(info.stationDistM)+"</span></div>"
+   +'<div><small>'+gpsTxt("আনুমানিক দেরি","Est. delay")+"</small><b>"
+   +(info.delayEst==null?"—":info.delayEst===0?gpsTxt("সময়মতো","On time")
+     :num(info.delayEst)+" "+gpsTxt("মিনিট","min"))+"</b><span>"
+   +(info.etaMin!=null?gpsTxt("পৌঁছানো ","ETA ")+gpsTime(info.etaMin):"")
+   +"</span></div>"
+   +'<div><small>'+gpsTxt("গতি","Speed")+"</small><b>"
+   +num(Math.round(gpsLastFix?gpsLastFix.speedKmh||0:0))+" "
+   +gpsTxt("কিমি/ঘণ্টা","km/h")+"</b><span></span></div>"
+   +'<div><small>'+gpsTxt("GPS নির্ভুলতা","GPS accuracy")+"</small><b>±"
+   +num(Math.round(gpsLastFix?gpsLastFix.acc||0:0))+" "
+   +gpsTxt("মিটার","m")+"</b><span></span></div>"
+   +"</div>";
+  h+='<p class="gpsAdvice '+info.level+'">'
+   +esc(lang==="bn"?info.adviceBn:info.adviceEn)+"</p>";
+ }
+ h+='<div class="gpsToggles">'
+  +'<label class="gpsTgl"><span class="switch"><input type="checkbox" id="gpsAuto"'
+  +(gpsAuto?" checked":"")+'><i></i></span>'
+  +gpsTxt("দেরি নিজে থেকে বসান","Auto-set delay")+"</label>"
+  +'<label class="gpsTgl"><span class="switch"><input type="checkbox" id="gpsShare"'
+  +(gpsShare?" checked":"")+'><i></i></span>'
+  +gpsTxt("সবার সাইটে দেখান","Show on public site")+"</label></div>"
+  +'<p class="gpsNote">'+gpsTxt(
+   "সঠিক GPS কারো কাছে যাবে না — শুধু কাছের জায়গার নাম আর পরামর্শটা সবার সাইটে যাবে। স্ক্রিন চালু রাখলে লাইভ থাকবে।",
+   "Exact GPS is never shared — only the nearest place name and advice go to the public site. Keep the screen on to stay live.")
+  +(gpsNoPw?" "+gpsTxt(
+   "পাসওয়ার্ড দেওয়া হয়নি, তাই এখন শুধু এই ফোনেই দেখাচ্ছে।",
+   "No password given, so this is showing on this phone only."):"")
+  +"</p>";
+ return h}
+function gpsHtml(){
+ var on=gpsState.status==="on"||gpsState.status==="wait";
+ return '<section class="card gpsCard"><div class="gpsHead">'
+  +'<span class="gpsRadar'+(on?" on":"")+'" aria-hidden="true"><i></i></span>'
+  +"<h3>"+gpsTxt("আমি এখন কোথায়?","Where am I now?")+"</h3></div>"
+  +'<button type="button" id="gpsBtn" class="gpsBtn'+(on?" stop":"")+'">'
+  +(on?"■ "+gpsTxt("বন্ধ করুন","Stop")
+      :"📍 "+gpsTxt("আমার লোকেশন দেখুন","See my location"))
+  +"</button>"
+  +'<div id="gpsBody">'+gpsBodyHtml()+"</div></section>"}
+function paintGps(){
+ var b=document.getElementById("gpsBody");
+ if(b)b.innerHTML=gpsBodyHtml();
+ var btn=document.getElementById("gpsBtn");
+ if(btn){var on=gpsState.status==="on"||gpsState.status==="wait";
+  btn.className="gpsBtn"+(on?" stop":"");
+  btn.textContent=on?"■ "+gpsTxt("বন্ধ করুন","Stop")
+   :"📍 "+gpsTxt("আমার লোকেশন দেখুন","See my location")}}
+function gpsMaybeAutoDelay(info){
+ if(!gpsAuto||!info.isTrip||info.delayEst==null)return false;
+ if(info.phase!=="railOut"&&info.phase!=="tour")return false;
+ if(info.phase==="tour"&&info.placeId!=="station")return false;
+ if(!gpsLastFix||gpsLastFix.acc>150)return false;
+ gpsEstHist.push(info.delayEst);
+ if(gpsEstHist.length>3)gpsEstHist.shift();
+ var stable=gpsEstHist.length>=2&&
+  Math.abs(gpsEstHist[gpsEstHist.length-1]-
+           gpsEstHist[gpsEstHist.length-2])<=10;
+ if(!stable)return false;
+ if(Math.abs((+cfg.train.delay||0)-info.delayEst)<3)return false;
+ cfg.train.delay=info.delayEst;markDirty();
+ var r=document.getElementById("delayRange");
+ if(r)r.value=Math.min(180,info.delayEst);
+ var dv=document.getElementById("delayVal");
+ if(dv)dv.textContent=info.delayEst?num(info.delayEst)+" "+t().min:t().onTime;
+ toast(gpsTxt("📍 GPS অনুযায়ী দেরি বসানো হয়েছে: ","📍 Delay auto-set from GPS: ")
+  +num(info.delayEst)+" "+gpsTxt("মিনিট","min"));
+ return true}
+function gpsAutoSave(force){
+ if(gpsSyncBusy)return;
+ if(!(window.CumillaSync&&CumillaSync.enabled))return;
+ var pw="";try{pw=sessionStorage.getItem("cumillaAdminPw")||""}catch(e){}
+ if(!pw){gpsNoPw=true;return}
+ var ae=document.activeElement;
+ if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&
+    ae.type!=="checkbox"&&ae.type!=="range")return;
+ if(JSON.stringify(cfg).length>44000)return;
+ gpsSyncBusy=true;cfg.savedAt=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify(cfg));
+  localStorage.setItem("cumillaLiveDay",
+   JSON.stringify({delay:+cfg.train.delay||0,at:Date.now()}))}catch(e){}
+ CumillaSync.saveConfig(cfg,pw).then(function(r){
+  gpsSyncBusy=false;
+  if(r&&r.ok){isDirty=false;paintDirty();gpsLastSyncAt=Date.now()}
+  else if(r&&r.error==="bad-password"){
+   try{sessionStorage.removeItem("cumillaAdminPw")}catch(e){}
+   gpsNoPw=true;paintGps();
+   toast(t().syncBadPw)}
+ }).catch(function(){gpsSyncBusy=false})}
+function gpsPublish(info,delayChanged){
+ if(!gpsShare&&!delayChanged)return;
+ if(gpsShare){
+  cfg.liveLoc={on:true,at:Date.now(),phase:info.phase,
+   placeBn:info.placeBn,placeEn:info.placeEn,distM:info.distM,
+   delayEst:info.delayEst,etaMin:info.etaMin,level:info.level,
+   adviceBn:info.adviceBn,adviceEn:info.adviceEn,
+   nextBn:info.nextBn,nextEn:info.nextEn};
+ }
+ var key=info.phase+"|"+info.placeId+"|"+
+  (info.delayEst==null?"":Math.floor(info.delayEst/15))+"|"+info.level;
+ var due=delayChanged||key!==gpsLastSyncKey||
+  Date.now()-gpsLastSyncAt>180000;
+ if(due){gpsLastSyncKey=key;gpsAutoSave(delayChanged)}}
+function gpsOnFix(pos){
+ var c=pos.coords,now=Date.now(),speedKmh=0;
+ if(c.speed!=null&&isFinite(c.speed)&&c.speed>=0)speedKmh=c.speed*3.6;
+ else if(gpsLastFix&&now>gpsLastFix.at){
+  var d=gpsHav(gpsLastFix.lat,gpsLastFix.lng,c.latitude,c.longitude);
+  speedKmh=d/((now-gpsLastFix.at)/1000)*3.6;
+  if(speedKmh>140)speedKmh=gpsLastFix.speedKmh||0}
+ gpsLastFix={lat:c.latitude,lng:c.longitude,acc:c.accuracy||999,
+  speedKmh:speedKmh,at:now};
+ var info=gpsAnalyze(gpsLastFix);
+ gpsState={status:"on",info:info,err:"",at:now};
+ var changed=gpsMaybeAutoDelay(info);
+ gpsPublish(info,changed);
+ paintGps()}
+function gpsOnErr(err){
+ var msg=err&&err.code===1?gpsTxt(
+   "লোকেশনের অনুমতি দেওয়া হয়নি। ব্রাউজারের সেটিংস থেকে এই সাইটের লোকেশন চালু করে আবার চাপুন।",
+   "Location permission denied. Allow location for this site in browser settings, then tap again.")
+  :err&&err.code===3?gpsTxt(
+   "GPS পেতে দেরি হচ্ছে — খোলা আকাশের নিচে গিয়ে আবার চেষ্টা করুন।",
+   "GPS is taking long — try again under open sky.")
+  :gpsTxt("লোকেশন পাওয়া যাচ্ছে না। ফোনের লোকেশন (GPS) চালু আছে কিনা দেখুন।",
+   "Location unavailable. Check that phone GPS is on.");
+ if(gpsState.info){gpsState.status="err";gpsState.err=msg}
+ else{gpsState={status:"err",info:null,err:msg,at:Date.now()};
+  if(gpsWatchId!=null&&navigator.geolocation)
+   navigator.geolocation.clearWatch(gpsWatchId);
+  gpsWatchId=null}
+ paintGps()}
+function gpsStart(){
+ if(!navigator.geolocation){
+  gpsState={status:"err",info:null,at:Date.now(),err:gpsTxt(
+   "এই ব্রাউজারে লোকেশন নেই। Chrome দিয়ে খুলুন।",
+   "This browser has no location. Open in Chrome.")};
+  paintGps();return}
+ if((gpsShare||gpsAuto)&&window.CumillaSync&&CumillaSync.enabled){
+  var pw="";try{pw=sessionStorage.getItem("cumillaAdminPw")||""}catch(e){}
+  if(!pw){
+   pw=prompt(gpsTxt(
+    "সবার সাইটে পাঠাতে অ্যাডমিন পাসওয়ার্ড দিন (না দিলে শুধু এই ফোনে দেখাবে):",
+    "Admin password to share with everyone (skip = this phone only):"))||"";
+   if(pw){try{sessionStorage.setItem("cumillaAdminPw",pw)}catch(e){}
+    gpsNoPw=false}
+   else gpsNoPw=true;
+  }else gpsNoPw=false;
+ }
+ gpsState={status:"wait",info:gpsState.info,err:"",at:Date.now()};
+ gpsEstHist=[];paintGps();
+ try{if(navigator.wakeLock&&navigator.wakeLock.request)
+  navigator.wakeLock.request("screen").then(function(w){
+   gpsWakeLock=w}).catch(function(){})}catch(e){}
+ gpsWatchId=navigator.geolocation.watchPosition(gpsOnFix,gpsOnErr,
+  {enableHighAccuracy:true,maximumAge:5000,timeout:30000})}
+function gpsStop(){
+ if(gpsWatchId!=null&&navigator.geolocation)
+  navigator.geolocation.clearWatch(gpsWatchId);
+ gpsWatchId=null;
+ if(gpsWakeLock){try{gpsWakeLock.release()}catch(e){}gpsWakeLock=null}
+ gpsState={status:"off",info:null,err:"",at:Date.now()};
+ if(cfg.liveLoc&&cfg.liveLoc.on){
+  cfg.liveLoc={on:false,at:Date.now()};markDirty();gpsAutoSave(true)}
+ paintGps()}
 function render(){
  document.documentElement.lang=lang;
  document.getElementById("lBN").classList.toggle("on",lang==="bn");
@@ -1234,7 +1757,8 @@ function render(){
    +'</div></section>'
    +'<section class="card"><h3>'+x.delayT+'</h3>'
    +'<div class="rangeRow"><input type="range" id="delayRange" min="0" max="180" step="1" value="'+cfg.train.delay+'">'
-   +'<span class="delayVal" id="delayVal"></span></div></section>';
+   +'<span class="delayVal" id="delayVal"></span></div></section>'
+   +gpsHtml();
  }else if(tab===3){
   normCfg();
   h='<section class="card"><h3>'+x.placesT+'</h3>'
@@ -1394,6 +1918,14 @@ document.getElementById("panels").addEventListener("submit",function(e){
  markDirty();render()});
 var photoTargetKey=null;
 document.getElementById("panels").addEventListener("change",function(e){
+ if(e.target.id==="gpsAuto"||e.target.id==="gpsShare"){
+  if(e.target.id==="gpsAuto")gpsAuto=e.target.checked;
+  else gpsShare=e.target.checked;
+  try{localStorage.setItem("cumillaGpsAuto",gpsAuto?"1":"0");
+   localStorage.setItem("cumillaGpsShare",gpsShare?"1":"0")}catch(err){}
+  if(!gpsShare&&cfg.liveLoc&&cfg.liveLoc.on){
+   cfg.liveLoc={on:false,at:Date.now()};markDirty();gpsAutoSave(true)}
+  return}
  if(e.target.dataset&&e.target.dataset.memamt!=null){
   if(setMemberPaid(e.target.dataset.memamt,e.target.value)){render();toast(t().memPaidOk)}
   else render();
@@ -1449,6 +1981,10 @@ document.getElementById("panels").addEventListener("change",function(e){
   tv.photo=url;markDirty();render();toast(t().photoOk);
  }).catch(function(){toast(t().photoBad)})});
 document.getElementById("panels").addEventListener("click",function(e){
+ if(e.target.closest("#gpsBtn")){
+  if(gpsState.status==="on"||gpsState.status==="wait")gpsStop();
+  else gpsStart();
+  return}
  if(e.target.closest("#travToggle")){
   captureTravDraft(); /* typed name/amount survive closing and reopening */
   travFormOpen=!travFormOpen;render();
