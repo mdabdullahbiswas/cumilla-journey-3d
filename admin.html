@@ -137,6 +137,31 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(24
 .place .pTop b{flex:1;min-width:0}.pTop .sp{display:none}.passBadge{flex:none;padding:3px 12px;border-radius:99px;font-size:11.5px;font-weight:900;letter-spacing:.08em}
 .passBadge.demo{background:linear-gradient(100deg,#c2410c,#e07b2a);color:#fff}
 .passBadge.real{background:linear-gradient(100deg,#0f5a2e,#1b8a47);color:#ffe9a8;border:1px solid rgba(245,196,67,.65)}
+
+.ledSum{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+.ledSum>div{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--surf)}
+.ledSum small{display:block;color:var(--mute);font-weight:700;font-size:12px}
+.ledSum b{font-size:19px}.ledSum b.neg{color:#d64545}.ledSum em{font-size:12px;color:#d64545;font-style:normal}
+.ledRows{list-style:none;margin:0 0 16px;padding:0}
+.ledRows li{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ledAv{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#0f5a2e,#1b8a47);color:#ffe9a8;font-weight:800}
+.ledRows small{display:block;color:var(--mute)}
+.ledChip{font-weight:800;border:1px solid var(--line);border-radius:999px;padding:4px 13px;white-space:nowrap}
+.ledChip.up{background:rgba(27,138,71,.14);color:#177245}.ledChip.dn{background:rgba(245,196,67,.2);color:#8a6400}
+.doneBox{display:flex;gap:16px;align-items:center;justify-content:space-between;border:1.5px dashed color-mix(in srgb,var(--gold) 60%,var(--line));border-radius:18px;padding:16px;margin-top:6px}
+.doneBox.on{border-style:solid;background:rgba(27,138,71,.1)}
+.doneBox small{font-weight:800;color:#177245}
+.switch.big{transform:scale(1.35);margin-right:10px;flex:none}
+.ledForm{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:14px}
+.ledForm .grow{flex:1;min-width:150px}
+.ledRow{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.ledRow.wrap{flex-wrap:wrap}.ledRow input{flex:1;min-width:110px}
+.ledRow .expDel{flex:none}
+.ownChk{display:flex!important;flex-direction:row!important;align-items:center;gap:7px;font-weight:700;padding-bottom:10px}
+.ownChk input{width:20px;height:20px;accent-color:#0f5a2e}
+.expRow.auto{opacity:.85}
+select{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surf);color:inherit;min-height:46px}
+@media(max-width:640px){.ledSum{grid-template-columns:1fr 1fr}.ledForm>*{flex:1 1 42%}.ledForm .expAdd{flex:1 1 100%;min-height:48px}}
 </style>
 </head>
 <body>
@@ -202,12 +227,13 @@ var DEFAULTS={
   {id:"dharma",en:"Dharmasagar Lake",bn:"ধর্মসাগর দিঘি",dur:35,travel:20,skipAt:999,enabled:true,fareEn:"≈7–8 km · CNG",fareBn:"প্রায় ৭–৮ কিমি · সিএনজি"}],
  passes:[{id:"demo-tha",demo:true,tag:"",name:"",from:"Dhaka \u00b7 Kamalapur",fromCode:"DAC",to:"Cumilla",toCode:"CUM",dep:"07:45",arr:"10:51",boarding:"07:15",date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"THA",seat:"43\u201344",cls:"S_CHAIR",fare:"Tk 540",fareNote:"2 seats \u00b7 Tk 270 per person",platform:"TBA",note:""},
 {id:"demo-dha",demo:true,tag:"\u0986\u0997\u09c7\u09b0 \u099f\u09bf\u0995\u09bf\u099f \u00b7 Previous ticket",name:"",from:"Dhaka \u00b7 Kamalapur",fromCode:"DAC",to:"Akhaura",toCode:"AKH",dep:"07:45",arr:"10:05",boarding:"07:15",date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"DHA",seat:"55",cls:"S_CHAIR",fare:"Tk 215",fareNote:"1 seat \u00b7 Dhaka \u2192 Akhaura",platform:"TBA",note:""}],
+ travellers:[],payments:[],expenses:[],tripCompleted:false,
  texts:{noticeBn:"",noticeEn:""}
 };
 var T={
 bn:{title:"অ্যাডমিন প্যানেল",sub:"কুমিল্লা ভ্রমণ · সব কন্ট্রোল এক জায়গায়",heroT:"যা বদলাবেন, মূল সাইটে প্রয়োগ হবে",
 heroS:"সময়, দেরি, জায়গা, ভাড়া, বাজেট — বদলে “সেভ করুন” চাপলেই এই ফোন/ব্রাউজারে সাইট আপডেট হয়ে যাবে।",
-tabs:["🚂 ট্রেন ও দেরি","📍 জায়গা","💰 বাজেট ও ভাড়া","🎫 বোর্ডিং পাস","🧾 খরচ হিসাব","✍️ লেখা","🗂 ডেটা"],
+tabs:["🚂 ট্রেন ও দেরি","📍 জায়গা","💰 বাজেট ও ভাড়া","🎫 বোর্ডিং পাস","👥 যাত্রী ও হিসাব","✍️ লেখা","🗂 ডেটা"],
 stArr:"কুমিল্লা পৌঁছানো",stDelay:"দেরি",stBudget:"বাজেট",stPlaces:"চালু জায়গা",min:"মিনিট",taka:"টাকা",
 trainT:"ট্রেনের সময়",trainS:"কমলাপুর অনুযায়ী সময় রাখুন। বিমানবন্দর থেকে উঠলেও এই সময়ই সাইটে দেখাবে।",
 outDep:"প্রভাতী ছাড়বে (ঢাকা)",outArr:"কুমিল্লা পৌঁছাবে",retDep:"গোধূলি ছাড়বে (কুমিল্লা)",retArr:"ঢাকা পৌঁছাবে",
@@ -226,7 +252,15 @@ passAdd:"＋ নতুন বোর্ডিং পাস যোগ করুন
 passEmpty:"কোনো পাস নেই — মূল সাইটে ডেমো পাস দেখাবে। উপরে প্রথম রিয়েল পাস যোগ করুন।",
 passDelAsk:"এই বোর্ডিং পাসটা মুছে যাবে। নিশ্চিত?",passAdded:"✓ রিয়েল পাস যোগ হয়েছে — ডেমো সরিয়ে দেওয়া হয়েছে, এখন সেভ করুন",
 passAdded2:"✓ নতুন পাস যোগ হয়েছে, এখন সেভ করুন",passMadeReal:"✓ রিয়েল করা হয়েছে, এখন সেভ করুন",
-pf:{tag:"ট্যাগ / লেবেল (ঐচ্ছিক)",name:"যাত্রীর নাম (ঐচ্ছিক)",from:"কোথা থেকে",fromCode:"কোড (যেমন DAC)",to:"কোথায়",toCode:"কোড (যেমন CUM)",dep:"ছাড়ার সময়",arr:"পৌঁছানোর সময়",boarding:"বোর্ডিং সময়",date:"তারিখ",train:"ট্রেনের নাম",trainNo:"ট্রেন নম্বর",coach:"কোচ",seat:"আসন নম্বর",cls:"শ্রেণি",fare:"ভাড়া",fareNote:"ভাড়ার নোট (ঐচ্ছিক)",platform:"প্ল্যাটফর্ম",note:"নোট (ঐচ্ছিক)"},
+pf:{tag:"ট্যাগ / লেবেল (ঐচ্ছিক)",name:"যাত্রীর নাম (ঐচ্ছিক)",from:"কোথা থেকে",fromCode:"কোড (যেমন DAC)",to:"কোথায়",toCode:"কোড (যেমন CUM)",dep:"ছাড়ার সময়",arr:"পৌঁছানোর সময়",boarding:"বোর্ডিং সময়",date:"তারিখ",train:"ট্রেনের নাম",trainNo:"ট্রেন নম্বর",coach:"কোচ (সিলেক্ট করুন)",seat:"আসন (সিলেক্ট / Standing)",cls:"শ্রেণি",fare:"ভাড়া",fareNote:"ভাড়ার নোট (ঐচ্ছিক)",platform:"প্ল্যাটফর্ম",note:"নোট (ঐচ্ছিক)"},
+ledT:"যাত্রী ও হিসাব",ledS:"কে কে যাবেন, কে কখন কত টাকা দিলেন, কোথায় কত খরচ — সব এখানে লিখুন। সেভ করলেই পাবলিক সাইটে লাইভ দেখাবে। বোর্ডিং পাসের ভাড়া নিজে থেকে খরচে যোগ হবে (ডেমো পাস বাদে)। কেউ নিজের পকেট থেকে খরচ করলে “নিজের পকেট” টিক দিন — তাহলে সেটা তার দেওয়া টাকায় যোগ হবে।",
+travT:"কে কে যাবেন",travPh:"যাত্রীর নাম",travAdd:"＋ যাত্রী যোগ করুন",travEmpty:"এখনো কোনো যাত্রী যোগ হয়নি।",
+payT:"টাকা জমা — কে কখন কত দিলেন",payName:"কে দিলেন",payAmt:"টাকা",payWhen:"কখন",payAdd:"＋ জমা যোগ করুন",payEmpty:"এখনো কোনো জমা নেই।",
+exT2:"খরচ — কোথায় কত, কে খরচ করলেন",exTitle:"কীসে খরচ",exBy:"কে খরচ করলেন",exOwn:"নিজের পকেট থেকে",exAdd2:"＋ খরচ যোগ করুন",exEmpty2:"এখনো কোনো খরচ নেই।",
+sumT:"হিসাবের সারাংশ",sumTrav:"যাত্রী",sumColl:"মোট জমা",sumSpent:"মোট খরচ",sumBal:"হাতে আছে",sumShare:"জনপ্রতি ভাগ",sumMinus:"মাইনাস!",
+doneT:"ভ্রমণ সম্পন্ন",doneS:"এটা চালু করলেই পাবলিক সাইটে শেষ হিসাব দেখাবে — কে কত দেবেন আর কে কত ফেরত পাবেন। তার আগে শুধু কে কত দিয়েছেন সেটাই দেখাবে।",
+doneOn:"✓ ভ্রমণ সম্পন্ন — শেষ হিসাব পাবলিকে দেখাচ্ছে",doneOff:"ভ্রমণ এখনো চলছে/হয়নি",
+owes:"দিতে হবে ",refund:"ফেরত পাবেন ",settled:"মেটানো",paidIn:"মোট দিয়েছেন",del:"মুছুন",autoPass:"বোর্ডিং পাস (অটো)",
 noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticePh:"যেমন: কাল সকাল ৭টায় বিমানবন্দর স্টেশনে থাকবে",
 dataT:"ডেটা",dataS:"সেটিংস এই ব্রাউজারেই থাকে। অন্য ফোনে নিতে এক্সপোর্ট করে ফাইলটা পাঠান, সেখানে ইমপোর্ট করুন।",
 exp:"⬇ এক্সপোর্ট (JSON)",imp:"⬆ ইমপোর্ট",reset:"↺ আগের মতো করুন",saved:"✓ সেভ হয়েছে — মূল সাইটে প্রয়োগ",dirty:"● সেভ বাকি",clean:"✓ সেভ করা আছে",
@@ -240,7 +274,7 @@ syncFail:"⚠ এই ফোনে সেভ হয়েছে, কিন্ত�
 syncOff:"পাসওয়ার্ড দেওয়া হয়নি — শুধু এই ফোনে সেভ হয়েছে",pulled:"☁ Sheet থেকে সর্বশেষ সেটিংস এসেছে"},
 en:{title:"Admin Panel",sub:"Cumilla trip · everything in one place",heroT:"Changes apply to the main site",
 heroS:"Times, delay, places, fares, budget — edit and press Save; the site updates on this phone/browser.",
-tabs:["🚂 Train & delay","📍 Places","💰 Budget & fares","🎫 Boarding passes","🧾 Expenses","✍️ Texts","🗂 Data"],
+tabs:["🚂 Train & delay","📍 Places","💰 Budget & fares","🎫 Boarding passes","👥 Travellers & accounts","✍️ Texts","🗂 Data"],
 stArr:"Arrive Cumilla",stDelay:"Delay",stBudget:"Budget",stPlaces:"Places on",min:"min",taka:"Tk",
 trainT:"Train times",trainS:"Keep Kamalapur times, even though you board at Airport station.",
 outDep:"Provati departs (Dhaka)",outArr:"Arrives Cumilla",retDep:"Godhuli departs (Cumilla)",retArr:"Arrives Dhaka",
@@ -259,7 +293,15 @@ passAdd:"＋ Add a new boarding pass",passDel:"Delete",passDup:"Copy",passReal:"
 passEmpty:"No passes — the main site shows the demo pass. Add your first real pass above.",
 passDelAsk:"This boarding pass will be deleted. Sure?",passAdded:"✓ Real pass added — demo removed, now press Save",
 passAdded2:"✓ New pass added, now press Save",passMadeReal:"✓ Made real, now press Save",
-pf:{tag:"Tag / label (optional)",name:"Passenger name (optional)",from:"From",fromCode:"Code (e.g. DAC)",to:"To",toCode:"Code (e.g. CUM)",dep:"Departure time",arr:"Arrival time",boarding:"Boarding time",date:"Date",train:"Train name",trainNo:"Train number",coach:"Coach",seat:"Seat number",cls:"Class",fare:"Fare",fareNote:"Fare note (optional)",platform:"Platform",note:"Note (optional)"},
+pf:{tag:"Tag / label (optional)",name:"Passenger name (optional)",from:"From",fromCode:"Code (e.g. DAC)",to:"To",toCode:"Code (e.g. CUM)",dep:"Departure time",arr:"Arrival time",boarding:"Boarding time",date:"Date",train:"Train name",trainNo:"Train number",coach:"Coach (select)",seat:"Seat (select / Standing)",cls:"Class",fare:"Fare",fareNote:"Fare note (optional)",platform:"Platform",note:"Note (optional)"},
+ledT:"Travellers & accounts",ledS:"Who is going, who paid when and how much, and where money was spent — write it here. Save and it shows live on the public site. Boarding pass fares add to expenses automatically (demo passes excluded). If someone paid from their own pocket, tick “Own pocket” so it counts as their contribution.",
+travT:"Who is going",travPh:"Traveller name",travAdd:"＋ Add traveller",travEmpty:"No travellers added yet.",
+payT:"Payments — who paid when",payName:"Who paid",payAmt:"Amount ৳",payWhen:"When",payAdd:"＋ Add payment",payEmpty:"No payments yet.",
+exT2:"Expenses — what, how much, who paid",exTitle:"What for",exBy:"Who paid it",exOwn:"From own pocket",exAdd2:"＋ Add expense",exEmpty2:"No expenses yet.",
+sumT:"Summary",sumTrav:"Travellers",sumColl:"Collected",sumSpent:"Spent",sumBal:"Balance",sumShare:"Share each",sumMinus:"Minus!",
+doneT:"Trip completed",doneS:"Turn this on and the public site shows the final settlement — who owes and who gets a refund. Before that it only shows who paid how much.",
+doneOn:"✓ Trip completed — final settlement is public",doneOff:"Trip not completed yet",
+owes:"Owes ",refund:"Gets back ",settled:"Settled",paidIn:"Paid in total",del:"Delete",autoPass:"Boarding pass (auto)",
 noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticePh:"e.g. Be at Airport station by 7 AM",
 dataT:"Data",dataS:"Settings live in this browser. Export to move them to another phone, then import there.",
 exp:"⬇ Export (JSON)",imp:"⬆ Import",reset:"↺ Reset to defaults",saved:"✓ Saved — applied to main site",dirty:"● Unsaved changes",clean:"✓ Saved",
@@ -285,7 +327,7 @@ function toast(m){var el=document.getElementById("toast");el.textContent=m;el.cl
 function markDirty(){isDirty=true;paintDirty()}
 function paintDirty(){var d=document.getElementById("dirty");
  d.textContent=isDirty?t().dirty:t().clean;d.classList.toggle("ok",!isDirty)}
-function stats(){
+function stats(){normCfg();
  document.getElementById("stArr").textContent=num(cfg.train.outArr);
  document.getElementById("stDelay").textContent=cfg.train.delay?num(cfg.train.delay)+" "+t().min:t().onTime;
  document.getElementById("stBudget").textContent=num(cfg.budgetTotal)+" "+t().taka;
@@ -293,30 +335,134 @@ function stats(){
 function field(label,path,type,val,extra){
  return '<label><span>'+label+'</span><input type="'+type+'" data-path="'+path+'" value="'+esc(val)+'" '+(extra||"")+'></label>'}
 
-/* expenses — private, admin only; same localStorage key/data as before */
-var EKEY="cumillaExpenses",expenses=[];
-try{expenses=JSON.parse(localStorage.getItem(EKEY)||"[]");if(!Array.isArray(expenses))expenses=[]}catch(e){expenses=[]}
-expenses=expenses.filter(function(x){return x&&x.name&&+x.amt>0}).map(function(x){return{name:String(x.name),amt:Math.round(+x.amt)}});
-function saveExp(){try{localStorage.setItem(EKEY,JSON.stringify(expenses))}catch(e){}}
-function money(n){return lang==="bn"?bn(n)+" টাকা":"৳"+n}
-function addExp(name,amt){name=String(name||"").trim();amt=Math.round(+amt);
- if(!name||!amt||amt<1)return false;expenses.push({name:name,amt:amt});saveExp();render();return true}
-function expHtml(x){
- var budget=+cfg.budgetTotal||900;
- var total=expenses.reduce(function(s2,y){return s2+y.amt},0);
- var quick=(cfg.quickFares||[]).map(function(q){return[lang==="bn"?(q.bn||q.en):(q.en||q.bn),+q.amt||0]});
- return '<section class="card"><span class="expLock">'+x.expLock+'</span><h3>'+x.expT+'</h3><p class="hint">'+x.expS+'</p>'
- +'<form class="expForm" id="exForm"><label class="grow"><span>'+x.expNameL+'</span><input type="text" id="exName" maxlength="40" autocomplete="off" placeholder="'+esc(x.expNamePh)+'"></label>'
- +'<label class="expAmt"><span>'+x.expAmtL+'</span><input type="number" id="exAmt" min="1" max="100000" inputmode="numeric"></label>'
- +'<button type="submit" class="expAdd">'+x.expAdd+'</button></form>'
- +'<div class="expQuick">'+quick.map(function(q,i){return '<button type="button" class="expQ" data-exq="'+i+'">'+esc(q[0])+" · "+money(q[1])+"</button>"}).join("")+"</div>"
- +(expenses.length?'<ul class="expList">'+expenses.map(function(y,i){
-   return '<li class="expRow"><b>'+esc(y.name)+'</b><span>'+money(y.amt)+'</span><button type="button" class="expDel" data-exdel="'+i+'" aria-label="'+x.expDel+'">✕</button></li>'}).join("")+"</ul>"
-  :'<p class="expEmpty">'+x.expEmpty+"</p>")
- +'<div class="expSum"><div><small>'+x.expSpent+'</small><b>'+money(total)+'</b></div>'
- +'<div><small>'+x.expLeft+" ("+money(budget)+')</small><b>'+money(Math.max(0,budget-total))+"</b></div></div>"
- +'<div class="expProg" aria-hidden="true"><i class="'+(total>budget?"over":"")+'" style="width:'+Math.min(100,budget?total/budget*100:0)+'%"></i></div>'
- +'<p class="expMsg" aria-live="polite">'+(total>budget?x.expOver(total-budget):x.expOk(budget-total))+"</p></section>"}
+
+var expenses=[];try{expenses=JSON.parse(localStorage.getItem("cumillaExpenses")||"[]");if(!Array.isArray(expenses))expenses=[]}catch(e){expenses=[]}
+expenses=expenses.filter(function(x){return x&&x.name&&+x.amt>0});
+/* ===== travellers, payments, expenses — synced in cfg, public live ===== */
+var STATIONS=[
+["Dhaka · Kamalapur","DAC",0],["Dhaka Airport","DAA",27],["Tongi","TGI",35],["Joydebpur","JYP",55],
+["Narsingdi","NSD",85],["Bhairab Bazar","BHB",111],["Brahmanbaria","BBA",135],["Akhaura","AKH",160],
+["Kasba","KSB",176],["Cumilla","CUM",206],["Laksam","LKM",236],["Feni","FEN",276],["Chattogram","CTG",356],
+["Cox's Bazar","CXB",596],["Narayanganj","NGJ",40],["Mymensingh","MYM",182],["Jamalpur","JMP",242],
+["Tangail","TGL",140],["Kishoreganj","KSG",225],["Netrokona","NTK",255],["Sylhet","SYL",420],
+["Srimangal","SRM",330],["Shaistaganj","SHG",300],["Chandpur","CDP",200],["Noakhali","NKL",300],
+["Rajshahi","RAJ",330],["Ishwardi","ISH",270],["Khulna","KHL",420],["Jashore","JSR",360],
+["Kushtia","KUS",300],["Rangpur","RNP",420],["Dinajpur","DNJ",480],["Bogura","BGR",300],
+["Sirajganj","SRJ",210],["Pabna","PAB",300]];
+var COACHES=["ক","খ","গ","ঘ","ঙ","চ","ছ","জ","ঝ","ঞ","ট","ঠ","ড","ঢ","ণ","ত","থ","দ","ধ","ন","প","ফ","ব","ভ","ম","য","র","ল","শ","ষ","স","হ",
+"KA","KHA","GA","GHA","UMA","CHA","CHHA","JA","JHA","TA","THA","DA","DHA","NA","PA","PHA","BA","BHA","MA","JA2","RA","LA","SHA","SA","HA",
+"SNA","SCA","AC","F"];
+function uid(){return "x"+Date.now().toString(36)+Math.floor(Math.random()*999)}
+function amtOf(v){var n=Number(String(v==null?"":v).replace(/[^\d.]/g,""));return isFinite(n)?n:0}
+function normCfg(){
+ if(!Array.isArray(cfg.travellers))cfg.travellers=[];
+ cfg.travellers=cfg.travellers.map(function(x){return typeof x==="string"?{id:uid(),name:x}:x}).filter(function(x){return x&&x.name});
+ if(!Array.isArray(cfg.payments))cfg.payments=[];
+ if(!Array.isArray(cfg.expenses))cfg.expenses=[];
+ cfg.tripCompleted=!!cfg.tripCompleted;
+ /* migrate old private expense list once, so nothing is lost */
+ if(!cfg.expenses.length&&typeof expenses!=="undefined"&&expenses.length){
+  cfg.expenses=expenses.map(function(y){return{id:uid(),title:y.name,amt:y.amt,by:"",at:new Date().toISOString().slice(0,16),own:false}})}
+}
+function passExpenses(){
+ return (Array.isArray(cfg.passes)?cfg.passes:[]).filter(function(p){return p&&!p.demo&&amtOf(p.fare)>0})
+  .map(function(p){return{title:null,pass:p,amt:amtOf(p.fare),by:p.name||"",at:p.date||"",own:false,auto:true}})}
+function ledgerCalc(){
+ normCfg();
+ var trav=cfg.travellers.map(function(x){return x.name});
+ var pays=cfg.payments.filter(function(x){return amtOf(x.amt)>0});
+ var exps=cfg.expenses.filter(function(x){return amtOf(x.amt)>0}).concat(passExpenses());
+ var names=trav.slice();
+ pays.concat(exps).forEach(function(x){var nm=x.name||x.by;if(nm&&names.indexOf(nm)<0)names.push(nm)});
+ var collected=pays.reduce(function(s,x){return s+amtOf(x.amt)},0);
+ var fundExp=exps.filter(function(x){return !x.own}).reduce(function(s,x){return s+amtOf(x.amt)},0);
+ var totalExp=exps.reduce(function(s,x){return s+amtOf(x.amt)},0);
+ var n=Math.max(1,trav.length||names.length||1),share=totalExp/n;
+ var rows=names.map(function(nm){
+  var dep=pays.filter(function(x){return x.name===nm}).reduce(function(s,x){return s+amtOf(x.amt)},0);
+  var own=exps.filter(function(x){return x.own&&x.by===nm}).reduce(function(s,x){return s+amtOf(x.amt)},0);
+  return{name:nm,dep:dep,own:own,paid:dep+own,net:dep+own-share}});
+ return{trav:trav,pays:pays,exps:exps,collected:collected,totalExp:totalExp,
+  balance:collected-fundExp,share:share,rows:rows}}
+function money(n){var v=Math.round(Math.abs(n));return (n<0?"−":"")+(lang==="bn"?bn(v)+" টাকা":"৳"+v)}
+function travDatalist(){
+ return '<datalist id="travNames">'+cfg.travellers.map(function(x){
+  return '<option value="'+esc(x.name)+'">'}).join("")+'</datalist>'}
+function nowLocal(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+ return d.toISOString().slice(0,16)}
+function ledgerHtml(x){
+ normCfg();var c=ledgerCalc();
+ var h=travDatalist()+'<section class="card"><h3>'+x.ledT+'</h3><p class="hint">'+x.ledS+'</p>'
+ /* summary */
+ +'<div class="ledSum">'
+ +'<div><small>👥 '+x.sumTrav+'</small><b>'+num(c.trav.length)+'</b></div>'
+ +'<div><small>'+x.sumColl+'</small><b>'+money(c.collected)+'</b></div>'
+ +'<div><small>'+x.sumSpent+'</small><b>'+money(c.totalExp)+'</b></div>'
+ +'<div><small>'+x.sumBal+'</small><b class="'+(c.balance<0?"neg":"")+'">'+money(c.balance)
+ +(c.balance<0?' <em>'+x.sumMinus+'</em>':'')+'</b></div>'
+ +'<div><small>'+x.sumShare+'</small><b>'+money(c.share)+'</b></div></div>'
+ /* who paid / settlement preview */
+ +(c.rows.length?'<ul class="ledRows">'+c.rows.map(function(r){
+   var chip=cfg.tripCompleted
+    ?'<span class="ledChip '+(r.net>.5?"up":r.net<-.5?"dn":"")+'">'
+      +(r.net>.5?x.refund+money(r.net):r.net<-.5?x.owes+money(-r.net):x.settled)+'</span>'
+    :'<span class="ledChip">'+money(r.paid)+'</span>';
+   return '<li><span class="ledAv">'+esc(Array.from(r.name)[0]||"")+'</span><div><b>'+esc(r.name)
+    +'</b><small>'+x.paidIn+' '+money(r.paid)+'</small></div>'+chip+'</li>'}).join("")+'</ul>':"")
+ /* completed toggle */
+ +'<div class="doneBox'+(cfg.tripCompleted?" on":"")+'"><div><b>'+x.doneT+'</b><p class="hint" style="margin:4px 0 0">'+x.doneS+'</p>'
+ +'<small>'+(cfg.tripCompleted?x.doneOn:x.doneOff)+'</small></div>'
+ +'<span class="switch big"><input type="checkbox" id="tripDone" '+(cfg.tripCompleted?"checked":"")+'><i></i></span></div>'
+ +'</section>'
+ /* travellers */
+ +'<section class="card"><h3>'+x.travT+' ('+num(c.trav.length)+')</h3>'
+ +'<form class="ledForm" id="travForm"><label class="grow"><span>'+x.travPh+'</span>'
+ +'<input type="text" id="travName" maxlength="40" autocomplete="off" placeholder="'+esc(x.travPh)+'"></label>'
+ +'<button type="submit" class="expAdd">'+x.travAdd+'</button></form>'
+ +(cfg.travellers.length?cfg.travellers.map(function(tv,i){
+   return '<div class="ledRow"><span class="num">'+num(i+1)+'</span>'
+   +'<input data-trav="'+i+'" data-k="name" value="'+esc(tv.name)+'" aria-label="'+esc(x.travPh)+'">'
+   +'<button type="button" class="expDel" data-travdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
+  :'<p class="expEmpty">'+x.travEmpty+'</p>')
+ +'</section>'
+ /* payments */
+ +'<section class="card"><h3>'+x.payT+'</h3>'
+ +'<form class="ledForm wrap" id="payForm">'
+ +'<label class="grow"><span>'+x.payName+'</span><input type="text" id="payName" list="travNames" maxlength="40" autocomplete="off"></label>'
+ +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="payAmt" min="1" inputmode="numeric"></label>'
+ +'<label><span>'+x.payWhen+'</span><input type="datetime-local" id="payAt" value="'+nowLocal()+'"></label>'
+ +'<button type="submit" class="expAdd">'+x.payAdd+'</button></form>'
+ +(cfg.payments.length?cfg.payments.map(function(py,i){
+   return '<div class="ledRow wrap"><input data-pay="'+i+'" data-k="name" list="travNames" value="'+esc(py.name||"")+'" aria-label="'+esc(x.payName)+'">'
+   +'<input type="number" min="0" data-pay="'+i+'" data-k="amt" value="'+(py.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
+   +'<input type="datetime-local" data-pay="'+i+'" data-k="at" value="'+esc(String(py.at||"").slice(0,16))+'" aria-label="'+esc(x.payWhen)+'">'
+   +'<button type="button" class="expDel" data-paydel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
+  :'<p class="expEmpty">'+x.payEmpty+'</p>')
+ +'</section>'
+ /* expenses */
+ +'<section class="card"><h3>'+x.exT2+'</h3>'
+ +'<form class="ledForm wrap" id="expForm2">'
+ +'<label class="grow"><span>'+x.exTitle+'</span><input type="text" id="exTitle" maxlength="50" autocomplete="off" placeholder="'+esc(x.expNamePh)+'"></label>'
+ +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="exAmt2" min="1" inputmode="numeric"></label>'
+ +'<label class="grow"><span>'+x.exBy+'</span><input type="text" id="exBy" list="travNames" maxlength="40" autocomplete="off"></label>'
+ +'<label><span>'+x.payWhen+'</span><input type="datetime-local" id="exAt" value="'+nowLocal()+'"></label>'
+ +'<label class="ownChk"><input type="checkbox" id="exOwn"><span>'+x.exOwn+'</span></label>'
+ +'<button type="submit" class="expAdd">'+x.exAdd2+'</button></form>'
+ +'<div class="expQuick">'+(cfg.quickFares||[]).map(function(q,i){
+   return '<button type="button" class="expQ" data-exq="'+i+'">'+esc(lang==="bn"?(q.bn||q.en):(q.en||q.bn))+" · "+money(q.amt)+"</button>"}).join("")+"</div>"
+ +(passExpenses().length?'<ul class="expList">'+passExpenses().map(function(pe){
+   return '<li class="expRow auto"><b>🎫 '+x.autoPass+' · '+esc((pe.pass.fromCode||"")+" → "+(pe.pass.toCode||""))
+   +'</b><span>'+money(pe.amt)+'</span></li>'}).join("")+'</ul>':"")
+ +(cfg.expenses.length?cfg.expenses.map(function(ex,i){
+   return '<div class="ledRow wrap"><input data-exp2="'+i+'" data-k="title" value="'+esc(ex.title||ex.name||"")+'" aria-label="'+esc(x.exTitle)+'">'
+   +'<input type="number" min="0" data-exp2="'+i+'" data-k="amt" value="'+(ex.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
+   +'<input data-exp2="'+i+'" data-k="by" list="travNames" value="'+esc(ex.by||"")+'" aria-label="'+esc(x.exBy)+'">'
+   +'<input type="datetime-local" data-exp2="'+i+'" data-k="at" value="'+esc(String(ex.at||"").slice(0,16))+'" aria-label="'+esc(x.payWhen)+'">'
+   +'<label class="ownChk"><input type="checkbox" data-exp2="'+i+'" data-k="own" '+(ex.own?"checked":"")+'><span>'+x.exOwn+'</span></label>'
+   +'<button type="button" class="expDel" data-expdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
+  :'<p class="expEmpty">'+x.exEmpty2+'</p>')
+ +'</section>';
+ return h}
 
 /* boarding passes — synced in cfg.passes; demo until first real is added */
 function passHtml(x){
@@ -332,9 +478,26 @@ function passHtml(x){
     +'<span class="passBadge '+(p.demo?"demo":"real")+'">'+(p.demo?x.passDemo:x.passRealB)+'</span><span class="sp"></span>'
     +'<button type="button" class="mini" data-passmove="-1" data-i="'+i+'" '+(i===0?"disabled":"")+' aria-label="Up">↑</button>'
     +'<button type="button" class="mini" data-passmove="1" data-i="'+i+'" '+(i===cfg.passes.length-1?"disabled":"")+' aria-label="Down">↓</button></div>'
+    +travDatalist()
+    +'<datalist id="coachList">'+COACHES.map(function(c){return '<option value="'+esc(c)+'">'}).join("")+'</datalist>'
+    +'<datalist id="seatList"><option value="Standing"><option value="স্ট্যান্ডিং">'
+    +Array.from({length:60},function(_,n){return '<option value="'+(n+1)+'">'}).join("")+'</datalist>'
+    +'<datalist id="clsList">'+["S_CHAIR","SNIGDHA","AC_S","AC_B","F_SEAT","F_BERTH","SHOVAN","SULOV","Standing"].map(function(c){return '<option value="'+c+'">'}).join("")+'</datalist>'
     +'<div class="grid">'+F.map(function(f){
-      return '<label><span>'+x.pf[f[0]]+'</span><input type="'+f[1]+'" data-pass="'+i+'" data-k="'+f[0]+'" value="'+esc(p[f[0]]||"")+'"></label>'}).join("")
-    +'</div><div class="btnRow" style="margin-top:14px">'
+      var k=f[0];
+      if(k==="from"||k==="to"){
+       var cur=p[k]||"",known=STATIONS.some(function(s){return s[0]===cur});
+       return '<label><span>'+x.pf[k]+'</span><select data-pass="'+i+'" data-k="'+k+'" data-station="1">'
+        +(known?"":'<option value="'+esc(cur)+'" selected>'+esc(cur||"—")+'</option>')
+        +STATIONS.map(function(s){return '<option value="'+esc(s[0])+'"'+(s[0]===cur?" selected":"")+'>'
+          +esc(s[0])+" ("+s[1]+")</option>"}).join("")+'</select></label>'}
+      var list=k==="name"?' list="travNames"':k==="coach"?' list="coachList"':k==="seat"?' list="seatList"':k==="cls"?' list="clsList"':"";
+      return '<label><span>'+x.pf[k]+'</span><input type="'+f[1]+'"'+list+' data-pass="'+i+'" data-k="'+k+'" value="'+esc(p[k]||"")+'"></label>'}).join("")
+    +'</div><p class="hint" style="margin-top:10px">'
+    +(lang==="bn"?"স্টেশন বাছলেই কোড, পৌঁছানোর সময় আর বোর্ডিং সময় নিজে বসে যাবে। কোচে ক খ গ ঘ… / THA DHA, আসনে নম্বর বা Standing বাছুন। ভাড়া লিখলেই সেটা খরচে অটো যোগ হবে।"
+                :"Picking a station fills the code, arrival and boarding times automatically. Coach: ক খ গ ঘ… / THA DHA. Seat: a number or Standing. The fare counts as an expense automatically.")
+    +'</p>'
+    +'<div class="btnRow" style="margin-top:14px">'
     +(p.demo?'<button type="button" class="btn btnP" data-passreal="'+i+'">'+x.passReal+'</button>':"")
     +'<button type="button" class="btn btnG" data-passdup="'+i+'">'+x.passDup+'</button>'
     +'<button type="button" class="btn btnRed" data-passdel="'+i+'">'+x.passDel+'</button>'
@@ -348,6 +511,17 @@ function newPass(){
   date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"",seat:"",
   cls:"S_CHAIR",fare:"",fareNote:"",platform:"TBA",note:""}}
 
+function stationFill(p,changed){
+ function find(name){for(var i=0;i<STATIONS.length;i++)if(STATIONS[i][0]===name)return STATIONS[i];return null}
+ var f=find(p.from),t2=find(p.to);
+ if(f)p.fromCode=f[1];if(t2)p.toCode=t2[1];
+ if(f&&t2&&p.dep){
+  var dur=Math.abs(t2[2]-f[2]);if(dur===0)dur=30;
+  var m=String(p.dep).match(/^(\d+):(\d+)/);
+  if(m){var dep=+m[1]*60+ +m[2],arr=(dep+dur)%1440,bo=(dep-30+1440)%1440;
+   function hh(v){return (v<600?"0":"")+Math.floor(v/60)+":"+("0"+(v%60)).slice(-2)}
+   p.arr=hh(arr);p.boarding=hh(bo)}}
+ render()}
 function render(){
  document.documentElement.lang=lang;
  document.getElementById("lBN").classList.toggle("on",lang==="bn");
@@ -416,7 +590,7 @@ function render(){
  }else if(tab===3){
   h=passHtml(x);
  }else if(tab===4){
-  h=expHtml(x);
+  h=ledgerHtml(x);
  }else if(tab===5){
   h='<section class="card"><h3>'+x.textsT+'</h3><p class="hint">'+x.textsS+"</p>"
    +'<label><span>'+x.noticeBn+'</span><textarea data-path="texts.noticeBn" placeholder="'+esc(x.noticePh)+'">'+esc(cfg.texts.noticeBn)+"</textarea></label>"
@@ -445,24 +619,53 @@ document.getElementById("panels").addEventListener("input",function(e){
   if(dv&&el.dataset.path==="train.delay"){dv.textContent=cfg.train.delay?num(cfg.train.delay)+" "+t().min:t().onTime;
    var r=document.getElementById("delayRange");if(r)r.value=Math.min(180,cfg.train.delay)}
   return}
- var groups=[["place",cfg.places],["item",cfg.budgetItems],["quick",cfg.quickFares],["pass",cfg.passes||[]]];
+ if(el.id==="tripDone"){cfg.tripCompleted=el.checked;markDirty();render();return}
+ normCfg();
+ var groups=[["place",cfg.places],["item",cfg.budgetItems],["quick",cfg.quickFares],["pass",cfg.passes||[]],["trav",cfg.travellers],["pay",cfg.payments],["exp2",cfg.expenses]];
  for(var g=0;g<groups.length;g++){var key=groups[g][0];
   if(el.dataset[key]!=null){var obj=groups[g][1][+el.dataset[key]],k=el.dataset.k;
    obj[k]=el.type==="checkbox"?el.checked:el.type==="number"?Math.max(0,+el.value||0):el.value;
+   if(key==="pass"&&(k==="from"||k==="to")){stationFill(obj,k)}
+   if(key==="pass"&&k==="dep"){stationFill(obj,"dep")}
    markDirty();stats();
+   if(key==="trav"||key==="pay"||key==="exp2")return;
    if(key==="place"&&k==="enabled")render();
    if(key==="item"&&k==="amt")render();
    return}}
 });
 document.getElementById("panels").addEventListener("submit",function(e){
- if(e.target.id!=="exForm")return;e.preventDefault();
- var n=document.getElementById("exName"),a=document.getElementById("exAmt");
- if(addExp(n.value,a.value)){var n2=document.getElementById("exName");if(n2)n2.focus()}});
+ var id=e.target.id;if(id!=="travForm"&&id!=="payForm"&&id!=="expForm2")return;e.preventDefault();normCfg();
+ if(id==="travForm"){var tn=document.getElementById("travName").value.trim();if(!tn)return;
+  if(!cfg.travellers.some(function(x){return x.name===tn}))cfg.travellers.push({id:uid(),name:tn});
+  markDirty();render();var f=document.getElementById("travName");if(f)f.focus();return}
+ if(id==="payForm"){var pn=document.getElementById("payName").value.trim(),
+   pa=+document.getElementById("payAmt").value||0,pt=document.getElementById("payAt").value;
+  if(!pn||pa<1)return;
+  cfg.payments.push({id:uid(),name:pn,amt:Math.round(pa),at:pt||nowLocal()});
+  if(!cfg.travellers.some(function(x){return x.name===pn}))cfg.travellers.push({id:uid(),name:pn});
+  markDirty();render();return}
+ var et=document.getElementById("exTitle").value.trim(),
+  ea=+document.getElementById("exAmt2").value||0,
+  eb=document.getElementById("exBy").value.trim(),
+  eat=document.getElementById("exAt").value,
+  eo=document.getElementById("exOwn").checked;
+ if(!et||ea<1)return;
+ cfg.expenses.push({id:uid(),title:et,amt:Math.round(ea),by:eb,at:eat||nowLocal(),own:eo});
+ if(eb&&!cfg.travellers.some(function(x){return x.name===eb}))cfg.travellers.push({id:uid(),name:eb});
+ markDirty();render()});
 document.getElementById("panels").addEventListener("click",function(e){
  var q=e.target.closest("[data-exq]");
- if(q){var f=(cfg.quickFares||[])[+q.dataset.exq];if(f)addExp(lang==="bn"?(f.bn||f.en):(f.en||f.bn),f.amt);return}
- var d=e.target.closest("[data-exdel]");
- if(d){expenses.splice(+d.dataset.exdel,1);saveExp();render();return}
+ if(q){var f=(cfg.quickFares||[])[+q.dataset.exq];
+  if(f){var ti=document.getElementById("exTitle"),ai=document.getElementById("exAmt2");
+   if(ti)ti.value=lang==="bn"?(f.bn||f.en):(f.en||f.bn);if(ai)ai.value=f.amt;
+   var by=document.getElementById("exBy");if(by)by.focus()}return}
+ normCfg();
+ var td=e.target.closest("[data-travdel]");
+ if(td){cfg.travellers.splice(+td.dataset.travdel,1);markDirty();render();return}
+ var pd2=e.target.closest("[data-paydel]");
+ if(pd2){cfg.payments.splice(+pd2.dataset.paydel,1);markDirty();render();return}
+ var ed=e.target.closest("[data-expdel]");
+ if(ed){cfg.expenses.splice(+ed.dataset.expdel,1);markDirty();render();return}
 
  if(e.target.closest("[data-passadd]")){
   if(!Array.isArray(cfg.passes))cfg.passes=[];

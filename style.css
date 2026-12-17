@@ -1848,3 +1848,32 @@ html[lang=bn] .al-stub-f dt{font-size:9px}
 @media(max-width:720px){.pass .al-fields small{display:none}}
 
 @media(max-width:720px){.pass .al-fields>div:nth-child(8) small{display:none}}
+
+/* ===== ledger / accounts + boarding share ===== */
+.bgx-sum4{grid-template-columns:repeat(4,1fr)}
+.bgx-sum4>div{padding:22px 20px 18px}
+.bgx-sum4 b{font-size:clamp(24px,4.4vw,36px)}
+.bgx-minus{color:#e07a6a;font-weight:700}
+.bgx-empty{padding:22px 30px;color:var(--mute);font-size:16px}
+.bgx-trav{display:flex;flex-wrap:wrap;gap:8px;padding:16px 30px 4px}
+.bgx-tchip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--hair);background:rgba(245,196,67,.08);font-weight:700}
+.bgx-tchip i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#0f5a2e,#1b8a47);color:#ffe9a8;font-style:normal}
+.bgx-share{padding:6px 30px 0;font-size:17px}
+.bgx-n2{padding:4px 30px 18px;color:var(--mute);font-size:14.5px}
+.bgx-exp li span small{display:block;color:var(--mute);font-size:13px}
+.bpShare{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(15,90,46,.35);background:linear-gradient(100deg,#0f5a2e,#1b8a47);color:#ffe9a8;font:inherit;font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px;transition:transform .15s,box-shadow .15s}
+.bpShare:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(15,90,46,.8)}
+.bpShare:active{transform:scale(.97)}
+.bpLbBar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+.bpShareBig{margin:0;padding:10px 22px;font-size:15px;min-height:44px}
+.bpToast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:#0a3d22;color:#ffe9a8;font-weight:700;padding:12px 22px;border-radius:999px;box-shadow:0 18px 40px -14px rgba(0,0,0,.55);opacity:0;transition:.25s;z-index:9999;pointer-events:none}
+.bpToast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){
+ .bgx-sum4{grid-template-columns:1fr 1fr}
+ .bgx-sum4>div{padding:16px 18px 14px;border-top:1px solid var(--hair2)}
+ .bgx-trav,.bgx-share,.bgx-n2,.bgx-empty{padding-left:22px;padding-right:22px}
+ .bpShare{padding:6px 11px;font-size:12.5px}
+}
+.bpPax>div:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bpShare{flex:none}
+.bpTag+.bpShare,.bpDemoBadge+.bpShare{margin-left:0}
