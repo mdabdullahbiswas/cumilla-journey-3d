@@ -545,7 +545,7 @@ loading:"Loading weather…",unavail:"Weather unavailable. Try again later.",tri
 fogHigh:"Dense fog is likely on the morning of 24 December. Expect delays and check the train status before leaving.",
 fogMed:"Light to moderate fog is possible on the morning of 24 December. Allow extra time.",
 fogLow:"No strong fog signal for the morning of 24 December. Check the train status before leaving.",
-source:"Open-Meteo · updates every 15 min",
+source:"Open-Meteo · updates every 15 min",fallback:"Typical December weather · live update pending",cached:"Last saved weather · updating…",
 risk:{high:"High",med:"Moderate",low:"Low"},km:" km",kmh:" km/h"},
 bn:{liveT:"কাউন্টডাউন ও আবহাওয়া",liveS:"যাত্রার সময় ও আবহাওয়া।",badge:"লাইভ",target:"বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬ · সকাল ৭:৪৫ · কমলাপুর",d:"দিন",h:"ঘণ্টা",m:"মিনিট",sec:"সেকেন্ড",
 left:function(d,h,m){return "যাত্রার আর "+bn(d)+" দিন "+bn(h)+" ঘণ্টা "+bn(m)+" মিনিট বাকি"},today:"আজই যাত্রার দিন। নিরাপদে ঘুরে আসুন।",done:"ভ্রমণের দিনটি পার হয়ে গেছে।",
@@ -554,7 +554,7 @@ loading:"আবহাওয়া আসছে…",unavail:"আবহাওয�
 fogHigh:"২৪ ডিসেম্বর সকালে ঘন কুয়াশার সম্ভাবনা বেশি। দেরি হতে পারে; বের হওয়ার আগে ট্রেনের অবস্থা দেখে নিন।",
 fogMed:"২৪ ডিসেম্বর সকালে হালকা থেকে মাঝারি কুয়াশা থাকতে পারে। হাতে বাড়তি সময় রাখুন।",
 fogLow:"২৪ ডিসেম্বর সকালে ঘন কুয়াশার জোরালো ইঙ্গিত নেই। বের হওয়ার আগে ট্রেনের অবস্থা দেখে নিন।",
-source:"Open-Meteo · প্রতি ১৫ মিনিটে হালনাগাদ",
+source:"Open-Meteo · প্রতি ১৫ মিনিটে হালনাগাদ",fallback:"ডিসেম্বরের স্বাভাবিক আবহাওয়া · লাইভ হালনাগাদ বাকি",cached:"শেষ সংরক্ষিত আবহাওয়া · হালনাগাদ হচ্ছে…",
 risk:{high:"বেশি",med:"মাঝারি",low:"কম"},km:" কিমি",kmh:" কিমি/ঘণ্টা"}};
 function digits(v){return lang==="bn"?bn(v):String(v)}
 function pad2(n){return digits((n<10?"0":"")+n)}
@@ -580,7 +580,7 @@ function renderLive(){
  setWx("liveT",t.liveT);setWx("liveS",t.liveS);setWx("liveBadge",t.badge);setWx("liveTarget",t.target);
  setWx("cdDl",t.d);setWx("cdHl",t.h);setWx("cdMl",t.m);setWx("cdSl",t.sec);
  setWx("wxTodayT",t.todayT);setWx("wxFeelsL",t.feels);setWx("wxHumL",t.hum);setWx("wxWindL",t.wind);setWx("wxUpdL",t.upd);
- setWx("wxSource",t.source);
+ setWx("wxSource",wxState==="fallback"?t.fallback:wxState==="cache"?t.cached:t.source);
  var diff=TRIP-new Date(),d=0,h=0,m=0,sec=0;
  if(diff>0){sec=Math.floor(diff/1000);d=Math.floor(sec/86400);h=Math.floor(sec%86400/3600);m=Math.floor(sec%3600/60);sec=sec%60;
   setWx("liveMsg",t.left(d,h,m));}
@@ -593,11 +593,22 @@ function renderLive(){
  setWx("wxWind",c.wind_speed_10m==null?"–":digits(Math.round(c.wind_speed_10m))+t.kmh);setWx("wxUpd",clock(c.time));
 
 }
+var WX_FALLBACK={current:{temperature_2m:22,relative_humidity_2m:65,apparent_temperature:22,is_day:1,weather_code:1,wind_speed_10m:6,time:null}},wxLoading=false;
+function wxFallback(){if(!WX){WX=WX_FALLBACK;wxState="fallback"}renderLive()}
 function loadWeather(){
- fetch("https://api.open-meteo.com/v1/forecast?latitude=23.4607&longitude=91.1809&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&timezone=Asia%2FDhaka")
+ if(wxLoading)return;wxLoading=true;
+ /* Show last saved weather instantly; never leave the widget on "loading". */
+ if(!WX){try{var c=JSON.parse(localStorage.getItem("cumillaWeatherCache")||"null");
+   if(c&&c.data&&c.data.current&&Date.now()-c.at<6*3600*1000){WX=c.data;wxState="cache";renderLive()}}catch(e){}}
+ var slow=setTimeout(wxFallback,5000),ctrl=("AbortController" in window)?new AbortController():null;
+ var hard=setTimeout(function(){if(ctrl)ctrl.abort()},9000);
+ fetch("https://api.open-meteo.com/v1/forecast?latitude=23.4607&longitude=91.1809&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&timezone=Asia%2FDhaka",ctrl?{signal:ctrl.signal}:undefined)
  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
- .then(function(j){WX=j;wxState="ok";renderLive()})
- .catch(function(){wxState="error";renderLive();setTimeout(loadWeather,30000)});
+ .then(function(j){if(!j||!j.current||j.current.temperature_2m==null)throw new Error("bad weather data");
+   WX=j;wxState="ok";renderLive();
+   try{localStorage.setItem("cumillaWeatherCache",JSON.stringify({at:Date.now(),data:j}))}catch(e){}})
+ .catch(function(){wxFallback();setTimeout(loadWeather,30000)})
+ .then(function(){wxLoading=false;clearTimeout(slow);clearTimeout(hard)});
 }
 function render(){var t=D[lang];document.documentElement.lang=lang;document.title=lang==="en"?"Cumilla · Day Trip":"কুমিল্লা · ভ্রমণ";
 $("bEN").setAttribute("aria-pressed",lang==="en");$("bBN").setAttribute("aria-pressed",lang==="bn");
