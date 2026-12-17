@@ -13,7 +13,7 @@
 :root{--bg:#f2f8ea;--surf:#fffdf4;--ink:#0d2f1a;--mute:#4d6a56;--line:#d6e4c9;--g:#0f5a2e;--g2:#1b8a47;--gold:#f5c443;--sky:#9fd6f2;--red:#b3261e;--sh:0 22px 44px -26px rgba(15,90,46,.45)}
 html[data-theme=dark]{--bg:#07150c;--surf:#0e2415;--ink:#eaf6e2;--mute:#9dbba6;--line:#1c3a26;--g:#55c27a;--g2:#2ea35c;--sh:0 24px 48px -24px #000}
 body{margin:0;background:radial-gradient(900px 420px at 85% -80px,rgba(159,214,242,.5),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(245,196,67,.22),transparent 55%),var(--bg);color:var(--ink);font-family:"Hind Siliguri","Bricolage Grotesque",system-ui,sans-serif;padding:0 14px 110px}
-.wrap{max-width:880px;margin:0 auto}
+.wrap{max-width:880px;margin:16px auto 0}
 header{position:sticky;top:0;z-index:20;margin:0 -14px;padding:12px 14px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .hrow{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#0a3d22,#1b8a47);color:var(--gold);display:grid;place-items:center;font-size:21px;box-shadow:var(--sh);flex:none}
@@ -24,14 +24,6 @@ h1{font-family:"Cormorant Garamond","Hind Siliguri",serif;font-size:clamp(24px,5
 .pill button{border:0;background:transparent;color:var(--mute);font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}
 .pill button.on{background:linear-gradient(100deg,#0f5a2e,#1b8a47);color:#fff}
 .iconBtn{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;font-size:17px}
-.hero{margin:22px 0 16px;padding:22px;border-radius:26px;color:#fff;background:linear-gradient(120deg,#072b17,#0f5a2e 55%,#1b8a47);box-shadow:var(--sh);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-50px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,67,.55),transparent 65%)}
-.hero h2{margin:0 0 6px;font-size:clamp(20px,4.5vw,28px);position:relative;z-index:1}
-.hero p{margin:0;opacity:.92;font-weight:600;position:relative;z-index:1;max-width:620px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;position:relative;z-index:1}
-.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 12px}
-.stat small{display:block;opacity:.85;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
-.stat b{font-size:17px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;border:1px solid var(--line);background:var(--surf);color:var(--mute);font:inherit;font-weight:700;padding:10px 16px;border-radius:999px;cursor:pointer}
@@ -99,7 +91,7 @@ input[type=range]{accent-color:var(--g2);padding:0;border:0;background:transpare
 .expMsg{font-weight:800;margin:12px 0 0}.expLock{display:inline-block;background:color-mix(in srgb,var(--gold) 22%,transparent);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:800;margin-bottom:10px}
 @media(max-width:640px){.expAmt{width:110px}.expSum b{font-size:22px}}
 [hidden]{display:none!important}
-@media(max-width:640px){h1{font-size:21px;white-space:nowrap}.sub{display:none}.logo{width:38px;height:38px}.pill button{padding:7px 10px}.iconBtn{width:36px;height:36px;flex:none}.grid,.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.rowItem{grid-template-columns:1fr 1fr}.rowItem input:last-child{grid-column:1/-1}.card{padding:16px}.hero{padding:18px}}
+@media(max-width:640px){h1{font-size:21px;white-space:nowrap}.sub{display:none}.logo{width:38px;height:38px}.pill button{padding:7px 10px}.iconBtn{width:36px;height:36px;flex:none}.grid,.grid3{grid-template-columns:1fr}.rowItem{grid-template-columns:1fr 1fr}.rowItem input:last-child{grid-column:1/-1}.card{padding:16px}}
 
 /* premium redesign */
 body{background:radial-gradient(1000px 520px at 90% -120px,rgba(159,214,242,.65),transparent 62%),radial-gradient(820px 520px at -15% 12%,rgba(245,196,67,.28),transparent 58%),radial-gradient(700px 500px at 110% 55%,rgba(27,138,71,.16),transparent 60%),var(--bg)}
@@ -109,12 +101,6 @@ header h1{color:#fff8dd;letter-spacing:.01em}header .sub{color:rgba(255,248,221,
 header .pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);backdrop-filter:blur(10px)}
 header .pill button{color:rgba(255,255,255,.82)}header .pill button.on{background:linear-gradient(100deg,#ffe9a8,var(--gold));color:#07351b;box-shadow:0 8px 18px -10px rgba(0,0,0,.7)}
 header .iconBtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff8dd}
-.hero{border-radius:30px;padding:26px;background:linear-gradient(125deg,#052412,#0a3d22 42%,#12713c 78%,#1b8a47);border:1px solid rgba(245,196,67,.55);box-shadow:0 30px 60px -30px rgba(7,43,23,.9),inset 0 1px 0 rgba(255,255,255,.22)}
-.hero:before{content:"✦";position:absolute;right:22px;top:14px;color:rgba(245,196,67,.85);font-size:22px;animation:admSpin 9s linear infinite;z-index:1}
-.hero:after{background:radial-gradient(circle,rgba(245,196,67,.62),rgba(159,214,242,.18) 45%,transparent 68%)}
-.hero h2{font-family:"Cormorant Garamond","Hind Siliguri",serif;font-size:clamp(25px,5vw,36px);color:#fff8dd;line-height:1.15}
-.stat{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border-color:rgba(245,196,67,.38);border-radius:18px;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-.stat b{color:#ffe9a8}
 .tabs{position:sticky;top:67px;z-index:15;margin:0 -4px;padding:10px 4px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px);border-radius:0 0 22px 22px}
 .tab{padding:11px 17px;border-color:color-mix(in srgb,var(--gold) 42%,var(--line));background:linear-gradient(180deg,var(--surf),color-mix(in srgb,var(--surf) 88%,var(--gold)));box-shadow:0 10px 22px -18px rgba(15,90,46,.65);transition:.2s}
 .tab:hover{transform:translateY(-1px)}.tab.on{background:linear-gradient(100deg,#072b17,#0f5a2e 55%,#1b8a47);color:#ffe9a8;border-color:rgba(245,196,67,.7);box-shadow:0 16px 30px -16px rgba(7,43,23,.85)}
@@ -132,8 +118,8 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(24
 .delayVal{background:linear-gradient(100deg,#ffe9a8,var(--gold));color:#07351b}
 @keyframes admIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes admSpin{to{transform:rotate(360deg)}}
-@media(max-width:640px){.tabs{top:63px}.hero{padding:20px;border-radius:24px}.card{padding:17px;border-radius:22px}.bar .dirty{display:none}}
-@media(prefers-reduced-motion:reduce){.card,.hero:before{animation:none}.tab{transition:none}}
+@media(max-width:640px){.tabs{top:63px}.card{padding:17px;border-radius:22px}.bar .dirty{display:none}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.tab{transition:none}}
 .place .pTop b{flex:1;min-width:0}.pTop .sp{display:none}.passBadge{flex:none;padding:3px 12px;border-radius:99px;font-size:11.5px;font-weight:900;letter-spacing:.08em}
 .passBadge.demo{background:linear-gradient(100deg,#c2410c,#e07b2a);color:#fff}
 .passBadge.real{background:linear-gradient(100deg,#0f5a2e,#1b8a47);color:#ffe9a8;border:1px solid rgba(245,196,67,.65)}
@@ -177,13 +163,6 @@ select{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);bo
  h1{font-size:18.5px}
  .pill button{min-height:44px;padding:8px 11px;font-size:14.5px}
  .iconBtn{width:44px;height:44px}
- .hero{margin:12px 0 10px;padding:15px 16px;border-radius:22px}
- .hero h2{font-size:20px;margin-bottom:4px}
- .hero p{font-size:13.5px;line-height:1.5}
- .stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px}
- .stat{padding:8px 7px;border-radius:13px}
- .stat small{font-size:9.5px;line-height:1.3;min-height:25px}
- .stat b{font-size:13.5px;white-space:nowrap}
  .tabs{top:60px;margin:0 -2px;padding:8px 2px;gap:7px;scroll-snap-type:x proximity;
   -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
  .tab{min-height:48px;padding:10px 15px;font-size:15px;scroll-snap-align:center}
@@ -242,7 +221,7 @@ select{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);bo
  .toast{bottom:calc(92px + env(safe-area-inset-bottom));width:max-content}
  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(245,196,67,.85);outline-offset:2px}
 }
-@media(max-width:360px){h1{font-size:16.5px}.pill button{padding:8px 8px}.stat b{font-size:12.5px}.bar .dirty{display:none}}
+@media(max-width:360px){h1{font-size:16.5px}.pill button{padding:8px 8px}.bar .dirty{display:none}}
 
 /* tabs in top header menu (2026-12-17): always visible, premium tray */
 html{scroll-padding-top:142px}
@@ -261,7 +240,6 @@ header .tab.on{color:#07351b;background:linear-gradient(100deg,#ffe9a8,var(--gol
  border-color:rgba(255,255,255,.75);box-shadow:0 12px 24px -14px rgba(0,0,0,.85),inset 0 1px 0 #fff8dd}
 header .tab:focus-visible{outline:3px solid rgba(245,196,67,.9);outline-offset:2px}
 header .tab:first-child{margin-left:auto}header .tab:last-child{margin-right:auto}
-.hero{margin-top:16px}
 @media(max-width:640px){
  html{scroll-padding-top:126px}
  header{padding:7px 10px}
@@ -270,7 +248,6 @@ header .tab:first-child{margin-left:auto}header .tab:last-child{margin-right:aut
  header .tabs{margin-top:7px;padding:5px;gap:7px;border-radius:999px;
   -webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);mask-image:linear-gradient(90deg,#000 93%,transparent)}
  header .tab{min-height:44px;padding:9px 14px;font-size:14.5px}
- .hero{margin-top:12px}
 }
 </style>
 </head>
@@ -286,14 +263,6 @@ header .tab:first-child{margin-left:auto}header .tab:last-child{margin-right:aut
 </header>
 
 <div class="wrap">
-<section class="hero">
-<div class="stats">
-<div class="stat"><small id="stArrL">কুমিল্লা পৌঁছানো</small><b id="stArr">—</b></div>
-<div class="stat"><small id="stDelayL">দেরি</small><b id="stDelay">—</b></div>
-<div class="stat"><small id="stBudgetL">বাজেট</small><b id="stBudget">—</b></div>
-<div class="stat"><small id="stPlacesL">চালু জায়গা</small><b id="stPlaces">—</b></div>
-</div></section>
-
 <main id="panels"></main>
 </div>
 
@@ -348,16 +317,15 @@ var DEFAULTS={
 var T={
 bn:{title:"অ্যাডমিন প্যানেল",sub:"কুমিল্লা ভ্রমণ",
 
-tabs:["📣 নোটিশ ও হিরো","🎫 বোর্ডিং পাস","🚂 ট্রেন ও দেরি","📍 যাত্রাপথ","🕌 নামাজ ও প্যাকিং","👥 ভ্রমণের হিসাব","🗂 ডেটা"],
-stArr:"কুমিল্লা পৌঁছানো",stDelay:"দেরি",stBudget:"বাজেট",stPlaces:"চালু জায়গা",min:"মিনিট",taka:"টাকা",
+tabs:["📣 নোটিশ","🎫 বোর্ডিং পাস","🚂 ট্রেন ও দেরি","📍 যাত্রাপথ","🕌 নামাজ ও প্যাকিং","👥 ভ্রমণের হিসাব","🗂 ডেটা"],
+min:"মিনিট",taka:"টাকা",
 trainT:"ট্রেনের সময়",
 outDep:"প্রভাতী ছাড়বে (ঢাকা)",outArr:"কুমিল্লা পৌঁছাবে",retDep:"গোধূলি ছাড়বে (কুমিল্লা)",retArr:"ঢাকা পৌঁছাবে",
 deadline:"ধর্মসাগর ছাড়ার ডেডলাইন",delayT:"দেরি (মিনিট)",
 onTime:"সময়মতো",placesT:"যাত্রাপথ",
 nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"থাকার সময় (মিনিট)",travel:"যেতে সময় (মিনিট)",skipAt:"দেরিতে বাদ (মিনিট)",
-fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"রুট ও পিনের রঙ",internal:"ভেতরের স্টপ",prayerT:"নামাজের সময়",packT:"প্যাকিং",leadBn:"হিরো সাবটাইটেল (বাংলা)",leadEn:"Hero subtitle (EN)",routeT:"রুট ও মানচিত্র",
-budgetT:"হিরো",
-total:"জনপ্রতি বাজেট (টাকা)",items:"বাজেটের ভাগ",quick:"দ্রুত খরচ বাটন",sum:"ভাগগুলোর যোগফল",
+fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"রুট ও পিনের রঙ",internal:"ভেতরের স্টপ",prayerT:"নামাজের সময়",packT:"প্যাকিং",routeT:"রুট ও মানচিত্র",
+items:"বাজেটের ভাগ",quick:"দ্রুত খরচ বাটন",sum:"ভাগগুলোর যোগফল",
 expT:"খরচ হিসাব",
 expNameL:"খরচের নাম",expAmtL:"টাকা",expAdd:"＋ যোগ করুন",expDel:"মুছুন",expEmpty:"কোনো খরচ নেই।",
 expSpent:"খরচ হয়েছে",expLeft:"বাজেটের বাকি",expOver:function(n){return "⚠ বাজেটের চেয়ে "+bn(n)+" টাকা বেশি!"},expOk:function(n){return bn(n)+" টাকা বাকি — বাজেটের মধ্যে আছে।"},
@@ -376,7 +344,7 @@ sumT:"হিসাবের সারাংশ",sumTrav:"যাত্রী",sum
 doneT:"ভ্রমণ সম্পন্ন",
 doneOn:"✓ শেষ হিসাব পাবলিকে দেখাচ্ছে",doneOff:"শেষ হিসাব এখনো দেখাচ্ছে না",
 owes:"দিতে হবে ",refund:"ফেরত পাবেন ",settled:"মেটানো",paidIn:"মোট দিয়েছেন",del:"মুছুন",autoPass:"বোর্ডিং পাস (অটো)",
-noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",
+noticeBn:"নোটিশ",
 dataT:"ডেটা",
 exp:"⬇ এক্সপোর্ট (JSON)",imp:"⬆ ইমপোর্ট",reset:"↺ আগের মতো করুন",saved:"✓ সেভ হয়েছে",dirty:"● সেভ বাকি",clean:"✓ সেভ করা আছে",
 view:"সাইট দেখুন ↗",save:"✓ সেভ করুন",resetAsk:"সব সেটিংস আগের মতো হয়ে যাবে। নিশ্চিত?",importOk:"✓ ইমপোর্ট হয়েছে — সেভ করুন",importBad:"ফাইলটা ঠিক নেই",
@@ -389,16 +357,15 @@ syncFail:"⚠ Sheet-এ সেভ হয়নি — আবার সেভ ক
 syncOff:"শুধু এই ফোনে সেভ হয়েছে",pulled:"☁ সর্বশেষ সেটিংস লোড হয়েছে"},
 en:{title:"Admin Panel",sub:"Cumilla Trip",
 
-tabs:["📣 Notice & hero","🎫 Boarding passes","🚂 Train & delay","📍 Journey","🕌 Prayer & packing","👥 Trip accounts","🗂 Data"],
-stArr:"Arrive Cumilla",stDelay:"Delay",stBudget:"Budget",stPlaces:"Places on",min:"min",taka:"Tk",
+tabs:["📣 Notice","🎫 Boarding passes","🚂 Train & delay","📍 Journey","🕌 Prayer & packing","👥 Trip accounts","🗂 Data"],
+min:"min",taka:"Tk",
 trainT:"Train times",
 outDep:"Provati departs (Dhaka)",outArr:"Arrives Cumilla",retDep:"Godhuli departs (Cumilla)",retArr:"Arrives Dhaka",
 deadline:"Leave Dharmasagar deadline",delayT:"Delay (minutes)",
 onTime:"On time",placesT:"Journey",
 nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"Stay (minutes)",travel:"Travel (minutes)",skipAt:"Skip when late (min)",
-fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"Route & pin colour",internal:"Internal stop",prayerT:"Prayer times",packT:"Packing",leadBn:"Hero subtitle (BN)",leadEn:"Hero subtitle (EN)",routeT:"Route & map",
-budgetT:"Hero",
-total:"Budget per person (Tk)",items:"Budget breakdown",quick:"Quick expense buttons",sum:"Breakdown total",
+fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"Route & pin colour",internal:"Internal stop",prayerT:"Prayer times",packT:"Packing",routeT:"Route & map",
+items:"Budget breakdown",quick:"Quick expense buttons",sum:"Breakdown total",
 expT:"Expense tracker",
 expNameL:"Expense name",expAmtL:"Amount ৳",expAdd:"＋ Add",expDel:"Delete",expEmpty:"No expenses.",
 expSpent:"Spent",expLeft:"Left of budget",expOver:function(n){return "⚠ ৳"+n+" over budget!"},expOk:function(n){return "৳"+n+" left — within budget."},
@@ -417,7 +384,7 @@ sumT:"Summary",sumTrav:"Travellers",sumColl:"Collected",sumSpent:"Spent",sumBal:
 doneT:"Trip completed",
 doneOn:"✓ Final settlement is public",doneOff:"Final settlement not shown yet",
 owes:"Owes ",refund:"Gets back ",settled:"Settled",paidIn:"Paid in total",del:"Delete",autoPass:"Boarding pass (auto)",
-noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",
+noticeBn:"Notice",
 dataT:"Data",
 exp:"⬇ Export (JSON)",imp:"⬆ Import",reset:"↺ Reset to defaults",saved:"✓ Saved",dirty:"● Unsaved changes",clean:"✓ Saved",
 view:"View site ↗",save:"✓ Save",resetAsk:"Reset all settings to defaults?",importOk:"✓ Imported — press Save",importBad:"That file is not valid",
@@ -442,11 +409,6 @@ function toast(m){var el=document.getElementById("toast");el.textContent=m;el.cl
 function markDirty(){isDirty=true;paintDirty()}
 function paintDirty(){var d=document.getElementById("dirty");
  d.textContent=isDirty?t().dirty:t().clean;d.classList.toggle("ok",!isDirty)}
-function stats(){normCfg();
- document.getElementById("stArr").textContent=num(cfg.train.outArr);
- document.getElementById("stDelay").textContent=cfg.train.delay?num(cfg.train.delay)+" "+t().min:t().onTime;
- document.getElementById("stBudget").textContent=num(cfg.budgetTotal)+" "+t().taka;
- document.getElementById("stPlaces").textContent=num(cfg.places.filter(function(p){return p.enabled&&p.id!=="lunch"&&p.id!=="asr"}).length)+"/"+num(cfg.places.filter(function(p){return p.id!=="lunch"&&p.id!=="asr"}).length)}
 function field(label,path,type,val,extra){
  return '<label><span>'+label+'</span><input type="'+type+'" data-path="'+path+'" value="'+esc(val)+'" '+(extra||"")+'></label>'}
 
@@ -488,6 +450,7 @@ function normCfg(){
  if(!Array.isArray(cfg.expenses))cfg.expenses=[];
  cfg.tripCompleted=!!cfg.tripCompleted;
  if(!cfg.texts)cfg.texts=clone(DEFAULTS.texts);
+ cfg.texts.noticeEn=cfg.texts.noticeBn||""; /* notice: Bangla only, same in both languages */
  if(!cfg.prayer)cfg.prayer=clone(DEFAULTS.prayer);
  if(cfg.packingBn==null)cfg.packingBn=DEFAULTS.packingBn;
  if(cfg.packingEn==null)cfg.packingEn=DEFAULTS.packingEn;
@@ -502,7 +465,7 @@ function cleanName(v){return String(v==null?"":v).trim()}
 /* ===== auto BN <-> EN: type in one language, the other fills itself =====
    Names are transliterated locally; other text uses the free translation
    API in translate.js with a dictionary fallback. Both versions are stored
-   in cfg (noticeBn/noticeEn, bn/en, nameBn/nameEn, titleBn/titleEn, ...),
+   in cfg (bn/en, nameBn/nameEn, titleBn/titleEn, ...; notice is Bangla only),
    so the public site and the always-English boarding pass never guess. */
 var I18N=window.CumillaI18n||null;
 var manualFields=(typeof WeakMap!=="undefined")?new WeakMap():null;
@@ -570,7 +533,6 @@ function fillSingle(obj,base,kind){
  return setVariants(obj,base,orig,kind)}
 function fillAllTranslations(){
  normCfg();var jobs=[];
- if(cfg.texts)jobs.push(fillPair(cfg.texts,"noticeBn","noticeEn","text"));
  (cfg.places||[]).forEach(function(pl){
   jobs.push(fillPair(pl,"bn","en","place"));
   ["fare","routeFare","entry","how","warn","desc","hist"].forEach(function(b){jobs.push(fillPair(pl,b+"Bn",b+"En","text"))})});
@@ -797,10 +759,6 @@ function render(){
  var x=t();
  document.getElementById("hTitle").textContent=x.title;
  document.getElementById("hSub").textContent=x.sub;
- document.getElementById("stArrL").textContent=x.stArr;
- document.getElementById("stDelayL").textContent=x.stDelay;
- document.getElementById("stBudgetL").textContent=x.stBudget;
- document.getElementById("stPlacesL").textContent=x.stPlaces;
  document.getElementById("viewBtn").textContent=x.view;
  document.getElementById("saveBtn").textContent=x.save;
  document.getElementById("tabs").innerHTML=x.tabs.map(function(s,i){
@@ -811,13 +769,7 @@ function render(){
  var P=document.getElementById("panels"),h="";
  if(tab===0){
   h='<section class="card"><h3>'+x.textsT+'</h3>'
-   +'<label><span>'+x.noticeBn+'</span><textarea data-path="texts.noticeBn">'+esc(cfg.texts.noticeBn)+"</textarea></label>"
-   +'<label style="margin-top:14px"><span>'+x.noticeEn+'</span><textarea data-path="texts.noticeEn">'+esc(cfg.texts.noticeEn)+"</textarea></label></section>"
-   +'<section class="card"><h3>'+x.budgetT+'</h3><div class="grid">'
-   +field(x.total,"budgetTotal","number",cfg.budgetTotal,'min="0" max="100000" inputmode="numeric"')
-   +field(x.leadBn,"texts.leadBn","text",cfg.texts.leadBn||"")
-   +field(x.leadEn,"texts.leadEn","text",cfg.texts.leadEn||"")
-   +"</div></section>";
+   +'<label><textarea aria-label="'+x.noticeBn+'" data-path="texts.noticeBn">'+esc(cfg.texts.noticeBn)+"</textarea></label></section>";
  }else if(tab===1){
   h=passHtml(x);
  }else if(tab===2){
@@ -890,7 +842,7 @@ function render(){
  P.innerHTML=h;
  var dv=document.getElementById("delayVal");
  if(dv)dv.textContent=cfg.train.delay?num(cfg.train.delay)+" "+x.min:x.onTime;
- stats();paintDirty();
+ normCfg();paintDirty();
 }
 function setPath(path,val){var a=path.split("."),o=cfg;
  for(var i=0;i<a.length-1;i++)o=o[a[i]];
@@ -900,13 +852,8 @@ document.getElementById("panels").addEventListener("input",function(e){
  if(el.id==="delayRange"){cfg.train.delay=+el.value;markDirty();render();return}
  if(el.dataset.path){var v=el.value;
   if(el.type==="number")v=Math.max(0,+v||0);
-  setPath(el.dataset.path,v);markDirty();stats();
-  if(el.dataset.path==="texts.noticeBn"||el.dataset.path==="texts.noticeEn"){
-   var nk=el.dataset.path.split(".")[1];
-   if(v.trim())markManual(cfg.texts,nk);else clearManual(cfg.texts,nk);
-   if(!v.trim())clearManual(cfg.texts,nk==="noticeBn"?"noticeEn":"noticeBn");
-   pairInput("notice",cfg.texts,"noticeBn","noticeEn","text",nk,el,
-    '[data-path="texts.'+(nk==="noticeBn"?"noticeEn":"noticeBn")+'"]')}
+  setPath(el.dataset.path,v);markDirty();normCfg();
+  if(el.dataset.path==="texts.noticeBn")cfg.texts.noticeEn=v; /* Bangla only */
   var dv=document.getElementById("delayVal");
   if(dv&&el.dataset.path==="train.delay"){dv.textContent=cfg.train.delay?num(cfg.train.delay)+" "+t().min:t().onTime;
    var r=document.getElementById("delayRange");if(r)r.value=Math.min(180,cfg.train.delay)}
@@ -942,7 +889,7 @@ document.getElementById("panels").addEventListener("input",function(e){
     scheduleVariants("expT"+idx,obj,"title",el.value,"text");
    else if(key==="exp2"&&k==="by")
     scheduleVariants("expBy"+idx,obj,"by",el.value,"name");
-   markDirty();stats();
+   markDirty();normCfg();
    if(key==="trav"||key==="pay"||key==="exp2")return;
    if(key==="place"&&k==="enabled")render();
    if(key==="item"&&k==="amt")render();
