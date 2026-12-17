@@ -167,6 +167,82 @@ input.autoBusy,textarea.autoBusy{opacity:.55;border-color:var(--gold)}
 .autoNote{display:inline-block;background:color-mix(in srgb,var(--gold) 20%,transparent);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:99px;padding:3px 11px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:middle}
 select{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surf);color:inherit;min-height:46px}
 @media(max-width:640px){.ledSum{grid-template-columns:1fr 1fr}.ledForm>*{flex:1 1 42%}.ledForm .expAdd{flex:1 1 100%;min-height:48px}}
+
+/* phone control (2026-12-17): thumb-first layout, no logic change */
+@media(max-width:640px){
+ html{scroll-padding-top:132px}
+ body{padding:0 10px calc(104px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+ header{margin:0 -10px;padding:8px 10px}
+ .hrow{gap:8px}.logo{width:36px;height:36px;border-radius:12px;font-size:18px}
+ h1{font-size:18.5px}
+ .pill button{min-height:44px;padding:8px 11px;font-size:14.5px}
+ .iconBtn{width:44px;height:44px}
+ .hero{margin:12px 0 10px;padding:15px 16px;border-radius:22px}
+ .hero h2{font-size:20px;margin-bottom:4px}
+ .hero p{font-size:13.5px;line-height:1.5}
+ .stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px}
+ .stat{padding:8px 7px;border-radius:13px}
+ .stat small{font-size:9.5px;line-height:1.3;min-height:25px}
+ .stat b{font-size:13.5px;white-space:nowrap}
+ .tabs{top:60px;margin:0 -2px;padding:8px 2px;gap:7px;scroll-snap-type:x proximity;
+  -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+ .tab{min-height:48px;padding:10px 15px;font-size:15px;scroll-snap-align:center}
+ .card{padding:16px 14px;border-radius:20px;margin-bottom:12px}
+ .card h3{font-size:19px}.card .hint{font-size:13.5px;line-height:1.55;margin-bottom:13px}
+ .grid{grid-template-columns:1fr 1fr;gap:11px 10px}
+ .place .grid:has(>label:nth-child(8))>label:nth-child(2),
+ .place .grid:has(>label:nth-child(8))>label:nth-child(3),
+ .place .grid:has(>label:nth-child(8))>label:nth-child(5),
+ .place .grid:has(>label:nth-child(8))>label:nth-child(11),
+ .place .grid:has(>label:nth-child(8))>label:nth-child(19){grid-column:1/-1}
+ .place .grid:not(:has(>label:nth-child(8)))>label:nth-child(1),
+ .place .grid:not(:has(>label:nth-child(8)))>label:nth-child(2),
+ .place .grid:not(:has(>label:nth-child(8)))>label:nth-child(6),
+ .place .grid:not(:has(>label:nth-child(8)))>label:nth-child(7){grid-column:1/-1}
+ label{font-size:13px}label span{margin-bottom:5px}
+ input,textarea,select{font-size:16px;min-height:52px;padding:12px 13px;border-radius:14px;min-width:0}
+ textarea{min-height:88px}
+ .place{padding:13px 12px;border-radius:18px;margin-bottom:11px}
+ .pTop{flex-wrap:wrap;gap:8px}.pTop b{flex:1 1 42%;font-size:15.5px;line-height:1.3}
+ .mini{width:44px;height:44px;border-radius:13px;font-size:17px}
+ .switch{width:56px;height:34px}.switch i:after{width:26px;height:26px}
+ .switch input:checked+i:after{transform:translateX(22px)}
+ .rowItem{grid-template-columns:1fr 96px;gap:9px}
+ .rowItem input:nth-child(2){grid-column:1/-1;order:3}
+ .rowItem input:last-child{grid-column:auto}
+ .btn{min-height:52px;padding:13px 16px;font-size:15.5px}
+ .btnRow{gap:9px}.btnRow .btn{flex:1 1 42%}
+ .rangeRow{gap:10px}input[type=range]{min-height:44px;flex:1}
+ .delayVal{min-width:86px;padding:12px 8px}
+ .expForm .grow{flex:1 1 100%}.expAmt{width:auto}
+ .expAdd{min-height:52px;width:100%}
+ .expQ{min-height:48px;padding:10px 15px}
+ .expRow{padding:10px 12px;gap:10px}.expDel{width:44px;height:44px}
+ .expSum{gap:10px}.expSum div{padding:12px}
+ .ledSum{gap:8px;margin:12px 0}
+ .ledSum>div{padding:10px 12px}.ledSum b{font-size:17px}
+ .ledSum>div:last-child{grid-column:1/-1}
+ .ledRows li{grid-template-columns:38px 1fr auto;gap:10px}
+ .ledChip{padding:6px 11px;font-size:13.5px}
+ .doneBox{padding:14px;gap:12px}
+ .ledForm{gap:10px}.ledForm .grow{flex:1 1 100%}
+ .ledForm label{flex:1 1 44%}.ledForm .expAmt{flex:0 1 36%}
+ .ledForm .expAdd{flex:1 1 100%}
+ .ledRow{gap:8px}.ledRow input{min-width:0}
+ .ledRow.wrap input{flex:1 1 44%}
+ .ledRow.wrap input:first-child{flex:1 1 100%}
+ .ownChk{min-height:52px;padding-bottom:0}
+ .ownChk input{width:26px;height:26px;flex:none}
+ .travAuto{flex-wrap:wrap}
+ .bar{padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+ .barIn{gap:8px}
+ .bar .dirty{display:block;font-size:11.5px;line-height:1.25;white-space:normal;max-width:58px;text-align:center}
+ .bar .btnG{min-height:52px;padding:12px 13px;display:inline-flex;align-items:center}
+ .bar .btnP{min-height:56px;font-size:16.5px;border-radius:17px}
+ .toast{bottom:calc(92px + env(safe-area-inset-bottom));width:max-content}
+ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(245,196,67,.85);outline-offset:2px}
+}
+@media(max-width:360px){h1{font-size:16.5px}.pill button{padding:8px 8px}.stat b{font-size:12.5px}.bar .dirty{display:none}}
 </style>
 </head>
 <body>
@@ -691,6 +767,9 @@ function render(){
  document.getElementById("footNote").textContent=(window.CumillaSync&&CumillaSync.enabled)?x.footSync:x.foot;
  document.getElementById("tabs").innerHTML=x.tabs.map(function(s,i){
   return '<button type="button" class="tab'+(i===tab?" on":"")+'" data-tab="'+i+'">'+s+"</button>"}).join("");
+ if(window.__admTab!==tab){window.__admTab=tab;
+  var at=document.querySelector('#tabs .tab.on');
+  if(at)at.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}
  var P=document.getElementById("panels"),h="";
  if(tab===0){
   h='<section class="card"><h3>'+x.trainT+'</h3><p class="hint">'+x.trainS+'</p><div class="grid">'
@@ -902,7 +981,8 @@ document.getElementById("importFile").addEventListener("change",function(e){
  e.target.value=""});
 document.getElementById("tabs").addEventListener("click",function(e){
  var b=e.target.closest("[data-tab]");if(!b)return;tab=+b.dataset.tab;render();
- window.scrollTo({top:0,behavior:"smooth"})});
+ var tb=document.getElementById("tabs");
+ window.scrollTo({top:Math.max(0,tb.offsetTop-62),behavior:"smooth"})});
 function setLang(l){lang=l;try{localStorage.setItem("cumilla-lang",l)}catch(e){}render()}
 document.getElementById("lBN").onclick=function(){setLang("bn")};
 document.getElementById("lEN").onclick=function(){setLang("en")};
