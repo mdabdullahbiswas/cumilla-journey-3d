@@ -223,7 +223,7 @@ var DEFAULTS={
   {id:"war",en:"Mainamati War Cemetery",bn:"ময়নামতি ওয়ার সিমেট্রি",dur:30,travel:29,skipAt:31,enabled:true,fareEn:"≈9 km · CNG",fareBn:"প্রায় ৯ কিমি · সিএনজি"},
   {id:"rani",en:"Rani Mainamati's Palace",bn:"রাণী ময়নামতির প্রাসাদ",dur:25,travel:10,skipAt:31,enabled:true,fareEn:"≈1.2–3 km · auto",fareBn:"প্রায় ১.২–৩ কিমি · অটো"},
   {id:"lunch",en:"Dhuhr & lunch · Kotbari",bn:"যোহর ও খাবার · কোটবাড়ি",dur:30,travel:25,skipAt:999,enabled:true,fareEn:"≈8 km · CNG",fareBn:"প্রায় ৮ কিমি · সিএনজি"},
-  {id:"uni",en:"Cumilla University + Lalmai",bn:"কুমিল্লা বিশ্ববিদ্যালয় + লালমাই",dur:15,travel:5,skipAt:61,enabled:true,fareEn:"short hop · auto",fareBn:"কাছেই · অটো"},
+  {id:"uni",en:"Comilla University & Lalmai Hill",bn:"কুমিল্লা বিশ্ববিদ্যালয় ও লালমাই পাহাড়",dur:15,travel:5,skipAt:61,enabled:true,fareEn:"short hop · auto",fareBn:"কাছেই · অটো"},
   {id:"shalban",en:"Shalban Vihara",bn:"শালবন বিহার",dur:30,travel:10,skipAt:999,enabled:true,fareEn:"≈2 km · auto",fareBn:"প্রায় ২ কিমি · অটো"},
   {id:"museum",en:"Mainamati Museum",bn:"ময়নামতি জাদুঘর",dur:20,travel:5,skipAt:999,enabled:true,fareEn:"walk",fareBn:"হেঁটে"},
   {id:"nab",en:"Nab Shalban Vihara",bn:"নব শালবন বিহার",dur:15,travel:5,skipAt:91,enabled:true,fareEn:"walk · under 1 km",fareBn:"হেঁটে · ১ কিমির মধ্যে"},
@@ -361,6 +361,7 @@ var COACHES=["ক","খ","গ","ঘ","ঙ","চ","ছ","জ","ঝ","ঞ","ট","
 function uid(){return "x"+Date.now().toString(36)+Math.floor(Math.random()*999)}
 function amtOf(v){var n=Number(String(v==null?"":v).replace(/[^\d.]/g,""));return isFinite(n)?n:0}
 function normCfg(){
+ (cfg.places||[]).forEach(function(p){if(p&&p.id==="uni"){if(/University.*Lalmai|University$/.test(p.en||""))p.en="Comilla University & Lalmai Hill";if(/বিশ্ববিদ্যালয়/.test(p.bn||""))p.bn="কুমিল্লা বিশ্ববিদ্যালয় ও লালমাই পাহাড়"}});
  if(!Array.isArray(cfg.travellers))cfg.travellers=[];
  cfg.travellers=cfg.travellers.map(function(x){return typeof x==="string"?{id:uid(),name:x}:x}).filter(function(x){return x&&x.name});
  if(!Array.isArray(cfg.payments))cfg.payments=[];
