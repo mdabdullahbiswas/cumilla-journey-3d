@@ -329,7 +329,110 @@ header .tabs.open .tab:hover{transform:none}
 .placeTools{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .placeTools>span:first-child{flex:1;color:var(--mute);font-weight:800;font-size:13px}
 .placeTools .switch{flex:none}
+
+/* travellers & accounts: premium redesign + member photos (2026-12-18) */
+.ledCard{position:relative;overflow:hidden}
+.ledCard:before{content:"";position:absolute;inset:0 0 auto;height:4px;
+ background:linear-gradient(90deg,#0f5a2e,#1b8a47 32%,var(--gold) 58%,#ffe9a8 70%,#1b8a47)}
+.ledHead{display:flex;align-items:center;gap:11px;margin:2px 0 16px}
+.ledHead h3{margin:0;flex:1;min-width:0}
+.ledHead h3:before{display:none}
+.ledHeadIco{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:20px;
+ background:linear-gradient(145deg,#0a3d22,#1b8a47);border:1px solid rgba(245,196,67,.65);
+ box-shadow:0 12px 24px -14px rgba(10,61,34,.85),inset 0 1px 0 rgba(255,233,168,.4)}
+.ledCount{flex:none;min-width:34px;height:34px;padding:0 10px;border-radius:999px;display:grid;place-items:center;
+ font-weight:900;color:#4a3600;background:linear-gradient(100deg,#ffe9a8,var(--gold));
+ border:1px solid rgba(217,165,31,.7);box-shadow:inset 0 1px 0 #fff8dd}
+.ledHero{background:radial-gradient(520px 220px at 100% -60px,rgba(245,196,67,.28),transparent 65%),
+ linear-gradient(165deg,color-mix(in srgb,var(--surf) 90%,var(--gold)),var(--surf) 58%)}
+.ledSum{grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
+.ledSum>div{position:relative;overflow:hidden;border-radius:18px;padding:14px 14px 12px;
+ border:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));
+ background:linear-gradient(160deg,color-mix(in srgb,var(--surf) 88%,var(--gold)),var(--surf));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 28px -22px rgba(15,90,46,.7)}
+.ledSum>div:after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:99px 99px 0 0;
+ background:linear-gradient(90deg,var(--g2),var(--gold),transparent)}
+.ledSum .ledBal{grid-column:1/-1;border-color:rgba(245,196,67,.7);
+ background:linear-gradient(120deg,#072b17,#0f5a2e 55%,#176b3a);color:#fff8dd;
+ box-shadow:0 20px 38px -20px rgba(7,43,23,.9),inset 0 1px 0 rgba(255,233,168,.4)}
+.ledSum .ledBal small{color:#cfe8c9}
+.ledSum .ledBal b{font-size:30px;color:#ffe9a8}
+.ledSum .ledBal b.neg{color:#ffb3a3}
+.ledSum .ledBal em{color:#ffb3a3}
+.ledRows{display:grid;gap:10px;margin:0 0 14px}
+.ledRows li{grid-template-columns:52px 1fr auto;gap:12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--gold) 34%,var(--line));
+ border-radius:18px;background:linear-gradient(155deg,color-mix(in srgb,var(--surf) 90%,var(--gold)),var(--surf));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 28px -24px rgba(15,90,46,.75)}
+.ledAv{position:relative;overflow:hidden;width:52px;height:52px;flex:none;border:2px solid rgba(245,196,67,.8);
+ box-shadow:0 12px 22px -12px rgba(10,61,34,.85),inset 0 1px 0 rgba(255,233,168,.45);font-size:21px}
+.ledAv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ledAv.big{width:58px;height:58px;font-size:23px}
+.ledAv.sm{width:44px;height:44px;font-size:18px}
+.ledWho{min-width:0}
+.ledWho b{display:block;font-size:16.5px;line-height:1.35;overflow-wrap:anywhere}
+.ledWho small{display:block;color:var(--mute);font-weight:700;margin-top:1px}
+.ledBar{display:block;height:6px;border-radius:99px;margin-top:8px;overflow:hidden;
+ background:color-mix(in srgb,var(--line) 70%,transparent)}
+.ledBar i{display:block;height:100%;border-radius:99px;
+ background:linear-gradient(90deg,#0f5a2e,#1b8a47 55%,var(--gold));box-shadow:0 0 10px rgba(245,196,67,.45)}
+.ledChip{padding:6px 14px;color:#7a5600;border-color:rgba(217,165,31,.6);
+ background:linear-gradient(120deg,rgba(245,196,67,.28),rgba(245,196,67,.1));font-variant-numeric:tabular-nums}
+html[data-theme=dark] .ledChip{color:#ffe9a8}
+.memList{display:grid;gap:10px;margin-top:4px}
+.memRow{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;
+ border:1px solid color-mix(in srgb,var(--gold) 34%,var(--line));
+ background:linear-gradient(155deg,color-mix(in srgb,var(--surf) 90%,var(--gold)),var(--surf));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 28px -24px rgba(15,90,46,.75)}
+.memRow.auto{border-style:dashed}
+.memMain{flex:1;min-width:0;display:grid;gap:8px}
+.memMain input{font-size:16px;font-weight:800}
+.memName{font-size:16.5px;line-height:1.35;overflow-wrap:anywhere;padding:2px 2px 0}
+.memActs{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.memBtn{font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;min-height:40px;padding:8px 14px;border-radius:999px;
+ color:#4a3600;border:1px solid rgba(217,165,31,.7);
+ background:linear-gradient(100deg,#ffe9a8,var(--gold) 65%,#e3ac1e);
+ box-shadow:0 10px 20px -14px rgba(146,104,0,.9),inset 0 1px 0 #fff8dd;transition:.15s}
+.memBtn:active{transform:scale(.96)}
+.memBtn.danger{color:#b3261e;border-color:color-mix(in srgb,#d64545 55%,transparent);
+ background:color-mix(in srgb,#d64545 10%,transparent);box-shadow:none}
+.photoBtn{position:relative;flex:none;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;line-height:0}
+.photoBtn .photoCam{position:absolute;right:-3px;bottom:-3px;width:24px;height:24px;border-radius:50%;
+ display:grid;place-items:center;font-size:12px;line-height:1;
+ background:linear-gradient(145deg,#ffe9a8,var(--gold));border:2px solid var(--surf);
+ box-shadow:0 8px 16px -8px rgba(146,104,0,.9)}
+.photoBtn:active{transform:scale(.95)}
+.photoBtn:focus-visible,.memBtn:focus-visible{outline:3px solid rgba(245,196,67,.9);outline-offset:2px}
+.ledCard .ledForm{padding:14px;border-radius:18px;margin-bottom:12px;
+ border:1px dashed color-mix(in srgb,var(--gold) 55%,var(--line));
+ background:color-mix(in srgb,var(--gold) 7%,transparent)}
+.ledCard .ledRow.wrap{padding:11px 12px;border-radius:18px;margin-bottom:0;
+ border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line));
+ background:linear-gradient(155deg,color-mix(in srgb,var(--surf) 93%,var(--gold)),var(--surf))}
+.ledCard .expList{margin-top:12px;display:grid;gap:10px}
+.ledCard .expRow{margin-top:0;border-radius:18px}
+.ledCard .expQuick{margin:2px 0 12px}
+.doneBox{border-radius:20px;background:linear-gradient(155deg,color-mix(in srgb,var(--surf) 90%,var(--gold)),var(--surf))}
+.doneBox.on{background:linear-gradient(155deg,rgba(27,138,71,.18),rgba(245,196,67,.12))}
+@media(max-width:640px){
+ .ledHead{margin-bottom:13px}.ledHeadIco{width:40px;height:40px}
+ .ledSum{grid-template-columns:1fr 1fr;gap:9px}
+ .ledSum>div{padding:12px}.ledSum b{font-size:17px}
+ .ledSum>div:last-child{grid-column:auto}
+ .ledSum .ledBal{grid-column:1/-1;padding:15px 16px}
+ .ledSum .ledBal b{font-size:28px}
+ .ledRows li{grid-template-columns:48px 1fr auto;gap:10px;padding:11px 12px}
+ .ledAv{width:48px;height:48px}
+ .ledAv.big{width:54px;height:54px}
+ .ledChip{padding:5px 10px;font-size:13px}
+ .memRow{gap:10px;padding:11px}
+ .memBtn{min-height:42px}
+ .ledCard .ledForm{padding:12px}
+ .ledCard .ledRow.wrap{gap:8px}
+ .payRow .ledAv.sm{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){.memBtn,.photoBtn{transition:none}}
 </style>
+
 </head>
 <body>
 <header><div class="hrow">
@@ -420,6 +523,7 @@ pf:{tag:"ট্যাগ",name:"যাত্রীর নাম",from:"কোথ
 ledT:"যাত্রী ও হিসাব",
 travT:"যাত্রী",travPh:"যাত্রীর নাম",travAdd:"＋ যোগ করুন",travEmpty:"কোনো যাত্রী নেই।",travFromPass:"🎫 বোর্ডিং পাস থেকে",travFromPay:"টাকা জমা থেকে",travFromExp:"খরচ থেকে",
 payT:"টাকা জমা",payName:"কে দিলেন",payAmt:"টাকা",payWhen:"কখন",payAdd:"＋ যোগ করুন",payEmpty:"কোনো জমা নেই।",
+photoAdd:"📷 ছবি",photoChange:"📷 বদলান",photoDel:"ছবি মুছুন",photoBad:"⚠ এই ছবিটা নেওয়া যায়নি",photoOk:"✓ ছবি যোগ হয়েছে — সেভ করুন",photoTooBig:"⚠ ডেটা বেশি বড় — ছবি কমিয়ে আবার সেভ করুন",
 exT2:"খরচ",exTitle:"কীসে খরচ",exOwn:"নিজের পকেট থেকে",exAdd2:"＋ যোগ করুন",exEmpty2:"কোনো খরচ নেই।",
 sumT:"হিসাবের সারাংশ",sumTrav:"যাত্রী",sumColl:"মোট জমা",sumSpent:"মোট খরচ",sumBal:"হাতে আছে",sumShare:"জনপ্রতি ভাগ",sumMinus:"মাইনাস!",
 doneT:"ভ্রমণ সম্পন্ন",
@@ -460,6 +564,7 @@ pf:{tag:"Tag",name:"Passenger name",from:"From",fromCode:"Code",to:"To",toCode:"
 ledT:"Travellers & accounts",
 travT:"Travellers",travPh:"Traveller name",travAdd:"＋ Add",travEmpty:"No travellers.",travFromPass:"🎫 From boarding pass",travFromPay:"From payment",travFromExp:"From expense",
 payT:"Payments",payName:"Who paid",payAmt:"Amount ৳",payWhen:"When",payAdd:"＋ Add",payEmpty:"No payments.",
+photoAdd:"📷 Photo",photoChange:"📷 Change",photoDel:"Remove photo",photoBad:"⚠ That photo could not be used",photoOk:"✓ Photo added — press Save",photoTooBig:"⚠ Data too large — remove a photo and save again",
 exT2:"Expenses",exTitle:"What for",exOwn:"From own pocket",exAdd2:"＋ Add",exEmpty2:"No expenses.",
 sumT:"Summary",sumTrav:"Travellers",sumColl:"Collected",sumSpent:"Spent",sumBal:"Balance",sumShare:"Share each",sumMinus:"Minus!",
 doneT:"Trip completed",
@@ -531,6 +636,7 @@ function normCfg(){
  (cfg.places||[]).forEach(function(p){if(p&&p.id==="uni"){if(/University.*Lalmai|University$/.test(p.en||""))p.en="Comilla University & Lalmai Hill";if(/বিশ্ববিদ্যালয়/.test(p.bn||""))p.bn="কুমিল্লা বিশ্ববিদ্যালয় ও লালমাই পাহাড়"}});
  if(!Array.isArray(cfg.travellers))cfg.travellers=[];
  cfg.travellers=cfg.travellers.map(function(x){return typeof x==="string"?{id:uid(),name:x}:x}).filter(function(x){return x&&x.name});
+ cfg.travellers.forEach(function(x){if(!validPhoto(x.photo))delete x.photo});
  if(!Array.isArray(cfg.payments))cfg.payments=[];
  if(!Array.isArray(cfg.expenses))cfg.expenses=[];
  cfg.tripCompleted=!!cfg.tripCompleted;
@@ -676,6 +782,49 @@ function personKey(obj,base){
  if(I18N)return I18N.keyOf(obj[base],obj[base+"Bn"],obj[base+"En"]);
  return String(obj[base+"En"]||obj[base]||"").toLowerCase().trim()}
 
+/* Member photo: stored on the traveller as a tiny data URL (<= ~4.2k chars
+   after compression) so the whole config still fits the Google Sheet sync
+   cell. Anything bigger/invalid is dropped in normCfg. */
+function validPhoto(v){return typeof v==="string"&&v.length<=16000&&
+ /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(v)}
+function avatarHtml(photo,name,cls){
+ var nm=String(name||"").trim();
+ return '<span class="'+(cls||"ledAv")+'">'
+  +(validPhoto(photo)?'<img src="'+photo+'" alt="" loading="lazy" decoding="async">'
+    :esc(Array.from(nm)[0]||"👤"))+'</span>'}
+function memberPhoto(key){
+ var hit=null;
+ (cfg.travellers||[]).forEach(function(tv){
+  if(!hit&&validPhoto(tv.photo)&&personKey(tv,"name")===key)hit=tv.photo});
+ return hit}
+function compressPhoto(file){
+ /* centre-crop square, shrink until the data URL is sync-sized */
+ var MAX=4200;
+ function draw(src,w,h){
+  var side=Math.min(w,h),sx=(w-side)/2,sy=(h-side)/2;
+  var sizes=[128,112,96,80,64],best=null;
+  for(var i=0;i<sizes.length;i++){
+   var c=document.createElement("canvas");c.width=c.height=sizes[i];
+   var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,sizes[i],sizes[i]);
+   g.drawImage(src,sx,sy,side,side,0,0,sizes[i],sizes[i]);
+   var qs=[.72,.6,.48,.38];
+   for(var q=0;q<qs.length;q++){
+    var url=c.toDataURL("image/webp",qs[q]);
+    if(url.indexOf("data:image/webp")!==0)url=c.toDataURL("image/jpeg",qs[q]);
+    if(!best||url.length<best.length)best=url;
+    if(url.length<=MAX)return url}}
+  return best}
+ if(window.createImageBitmap){
+  return createImageBitmap(file,{imageOrientation:"from-image"})
+   .catch(function(){return createImageBitmap(file)})
+   .then(function(bm){var u=draw(bm,bm.width,bm.height);if(bm.close)bm.close();return u})}
+ return new Promise(function(res,rej){
+  var url=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){var u;try{u=draw(im,im.naturalWidth,im.naturalHeight)}catch(e){u=null}
+   URL.revokeObjectURL(url);u?res(u):rej(new Error("draw"))};
+  im.onerror=function(){URL.revokeObjectURL(url);rej(new Error("load"))};
+  im.src=url})}
+
 /* Every traveller name, wherever it was written: the traveller list itself,
    a real boarding pass, a payment, or an expense. Display/count only —
    derived names are never written back into cfg.travellers. */
@@ -686,7 +835,9 @@ function allTravellers(){
   var nm=cleanName(obj&&obj[base]);if(!nm)return;
   var k=personKey(obj,base)||nm.toLowerCase();
   if(!seen[k]){seen[k]={key:k,name:nm,nameBn:obj[base+"Bn"],nameEn:obj[base+"En"],
+    photo:validPhoto(obj.photo)?obj.photo:null,
     sources:[],explicit:!src};out.push(seen[k])}
+  if(!seen[k].photo&&validPhoto(obj.photo))seen[k].photo=obj.photo;
   if(!seen[k].nameBn&&obj[base+"Bn"])seen[k].nameBn=obj[base+"Bn"];
   if(!seen[k].nameEn&&obj[base+"En"])seen[k].nameEn=obj[base+"En"];
   if(!src)seen[k].explicit=true;
@@ -710,7 +861,8 @@ function ledgerCalc(){
  var rows=all.map(function(person){
   var dep=pays.filter(function(x){return personKey(x,"name")===person.key}).reduce(function(s,x){return s+amtOf(x.amt)},0);
   var own=exps.filter(function(x){return x.own&&personKey(x,"by")===person.key}).reduce(function(s,x){return s+amtOf(x.amt)},0);
-  return{name:person.name,nameBn:person.nameBn,nameEn:person.nameEn,
+  return{key:person.key,photo:person.photo||memberPhoto(person.key),
+   name:person.name,nameBn:person.nameBn,nameEn:person.nameEn,
    dep:dep,own:own,paid:dep+own,net:dep+own-share}});
  return{trav:trav,all:all,pays:pays,exps:exps,collected:collected,totalExp:totalExp,
   balance:collected-fundExp,share:share,rows:rows}}
@@ -725,14 +877,24 @@ function nowLocal(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOf
  return d.toISOString().slice(0,16)}
 function ledgerHtml(x){
  normCfg();var c=ledgerCalc();
- var h=travDatalist()+'<section class="card"><h3>'+x.ledT+'</h3>'
+ function head(icon,title,count){
+  return '<div class="ledHead"><span class="ledHeadIco">'+icon+'</span><h3>'+title+'</h3>'
+   +(count!=null?'<span class="ledCount">'+num(count)+'</span>':"")+'</div>'}
+ function photoBtn(key,photo,name){
+  return '<button type="button" class="photoBtn'+(photo?" has":"")+'" data-photo="'+esc(key)
+   +'" aria-label="'+esc((photo?x.photoChange:x.photoAdd)+" · "+name)+'">'
+   +avatarHtml(photo,name,"ledAv big")
+   +'<span class="photoCam" aria-hidden="true">📷</span></button>'}
+ var h=travDatalist()
+ +'<input type="file" id="photoFile" accept="image/*" hidden>'
  /* summary */
+ +'<section class="card ledCard ledHero">'+head("👥",x.ledT,c.trav.length)
  +'<div class="ledSum">'
+ +'<div class="ledBal"><small>'+x.sumBal+'</small><b class="'+(c.balance<0?"neg":"")+'">'+money(c.balance)
+ +(c.balance<0?' <em>'+x.sumMinus+'</em>':"")+'</b></div>'
  +'<div><small>👥 '+x.sumTrav+'</small><b>'+num(c.trav.length)+'</b></div>'
  +'<div><small>'+x.sumColl+'</small><b>'+money(c.collected)+'</b></div>'
  +'<div><small>'+x.sumSpent+'</small><b>'+money(c.totalExp)+'</b></div>'
- +'<div><small>'+x.sumBal+'</small><b class="'+(c.balance<0?"neg":"")+'">'+money(c.balance)
- +(c.balance<0?' <em>'+x.sumMinus+'</em>':'')+'</b></div>'
  +'<div><small>'+x.sumShare+'</small><b>'+money(c.share)+'</b></div></div>'
  /* who paid / settlement preview */
  +(c.rows.length?'<ul class="ledRows">'+c.rows.map(function(r){
@@ -741,46 +903,64 @@ function ledgerHtml(x){
       +(r.net>.5?x.refund+money(r.net):r.net<-.5?x.owes+money(-r.net):x.settled)+'</span>'
     :'<span class="ledChip">'+money(r.paid)+'</span>';
    var rname=dispName(r,"name");
-   return '<li><span class="ledAv">'+esc(Array.from(rname)[0]||"")+'</span><div><b>'+esc(rname)
-    +'</b><small>'+x.paidIn+' '+money(r.paid)+'</small></div>'+chip+'</li>'}).join("")+'</ul>':"")
+   var w=c.share>0?Math.min(100,Math.round(r.paid/c.share*100)):(r.paid>0?100:0);
+   return '<li>'+avatarHtml(r.photo,rname)
+    +'<div class="ledWho"><b>'+esc(rname)+'</b><small>'+x.paidIn+' '+money(r.paid)+'</small>'
+    +'<span class="ledBar" aria-hidden="true"><i style="width:'+w+'%"></i></span></div>'
+    +chip+'</li>'}).join("")+'</ul>':"")
  /* completed toggle */
  +'<div class="doneBox'+(cfg.tripCompleted?" on":"")+'"><div><b>'+x.doneT+'</b>'
  +'<small>'+(cfg.tripCompleted?x.doneOn:x.doneOff)+'</small></div>'
  +'<span class="switch big"><input type="checkbox" id="tripDone" '+(cfg.tripCompleted?"checked":"")+'><i></i></span></div>'
  +'</section>'
  /* travellers */
- +'<section class="card"><h3>'+x.travT+' ('+num(c.trav.length)+')</h3>'
+ +'<section class="card ledCard">'+head("🧑‍🤝‍🧑",x.travT,c.trav.length)
  +'<form class="ledForm" id="travForm"><label class="grow"><span>'+x.travPh+'</span>'
  +'<input type="text" id="travName" maxlength="40" autocomplete="off"></label>'
  +'<button type="submit" class="expAdd">'+x.travAdd+'</button></form>'
  +((c.all.length||cfg.travellers.length)
-   ?cfg.travellers.map(function(tv,i){
-     return '<div class="ledRow"><span class="num">'+num(i+1)+'</span>'
-     +'<input data-trav="'+i+'" data-k="name" value="'+esc(tv.name)+'" aria-label="'+esc(x.travPh)+'">'
-     +'<button type="button" class="expDel" data-travdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
+   ?'<div class="memList">'
+    +cfg.travellers.map(function(tv,i){
+      var key=personKey(tv,"name"),nm=dispName(tv,"name");
+      return '<div class="memRow">'+photoBtn(key,tv.photo,nm)
+      +'<div class="memMain"><input data-trav="'+i+'" data-k="name" value="'+esc(tv.name)
+      +'" aria-label="'+esc(x.travPh)+'">'
+      +'<div class="memActs"><button type="button" class="memBtn" data-photo="'+esc(key)+'">'
+      +(tv.photo?x.photoChange:x.photoAdd)+'</button>'
+      +(tv.photo?'<button type="button" class="memBtn danger" data-photodel="'+i+'">✕ '
+        +x.photoDel+'</button>':"")
+      +'</div></div>'
+      +'<button type="button" class="expDel" data-travdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
     +c.all.filter(function(tv){return !tv.explicit})
-     .map(function(tv,i){
-      var src=tv.sources.map(function(k){
-       return k==="pass"?x.travFromPass:k==="pay"?x.travFromPay:x.travFromExp}).join(" · ");
-      return '<div class="ledRow travAuto"><span class="num">'
-       +num(c.all.filter(function(y){return y.explicit}).length+i+1)+'</span><b>'+esc(dispName(tv,"name"))+'</b>'
-       +'<span class="travSrc">'+esc(src)+'</span></div>'}).join("")
+     .map(function(tv){
+       var src=tv.sources.map(function(k){
+        return k==="pass"?x.travFromPass:k==="pay"?x.travFromPay:x.travFromExp}).join(" · ");
+       var nm=dispName(tv,"name");
+       return '<div class="memRow auto">'+photoBtn(tv.key,tv.photo,nm)
+        +'<div class="memMain"><b class="memName">'+esc(nm)+'</b>'
+        +'<div class="memActs"><span class="travSrc">'+esc(src)+'</span>'
+        +'<button type="button" class="memBtn" data-photo="'+esc(tv.key)+'">'
+        +(tv.photo?x.photoChange:x.photoAdd)+'</button></div></div></div>'}).join("")
+    +'</div>'
    :'<p class="expEmpty">'+x.travEmpty+'</p>')
  +'</section>'
  /* payments */
- +'<section class="card"><h3>'+x.payT+'</h3>'
+ +'<section class="card ledCard">'+head("💰",x.payT,cfg.payments.length)
  +'<form class="ledForm wrap" id="payForm">'
  +'<label class="grow"><span>'+x.payName+'</span><input type="text" id="payName" list="travNames" maxlength="40" autocomplete="off"></label>'
  +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="payAmt" min="1" inputmode="numeric"></label>'
  +'<button type="submit" class="expAdd">'+x.payAdd+'</button></form>'
- +(cfg.payments.length?cfg.payments.map(function(py,i){
-   return '<div class="ledRow wrap"><input data-pay="'+i+'" data-k="name" list="travNames" value="'+esc(py.name||"")+'" aria-label="'+esc(x.payName)+'">'
-   +'<input type="number" min="0" data-pay="'+i+'" data-k="amt" value="'+(py.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
-   +'<button type="button" class="expDel" data-paydel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
+ +(cfg.payments.length?'<div class="memList">'+cfg.payments.map(function(py,i){
+   var nm=dispName(py,"name");
+   return '<div class="ledRow wrap payRow">'
+   +avatarHtml(memberPhoto(personKey(py,"name")),nm,"ledAv sm")
+   +'<input data-pay="'+i+'" data-k="name" list="travNames" value="'+esc(py.name||"")+'" aria-label="'+esc(x.payName)+'">'
+   +'<input type="number" min="0" inputmode="numeric" data-pay="'+i+'" data-k="amt" value="'+(py.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
+   +'<button type="button" class="expDel" data-paydel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")+'</div>'
   :'<p class="expEmpty">'+x.payEmpty+'</p>')
  +'</section>'
  /* expenses */
- +'<section class="card"><h3>'+x.exT2+'</h3>'
+ +'<section class="card ledCard">'+head("🧾",x.exT2,c.exps.length)
  +'<form class="ledForm wrap" id="expForm2">'
  +'<label class="grow"><span>'+x.exTitle+'</span><input type="text" id="exTitle" maxlength="50" autocomplete="off"></label>'
  +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="exAmt2" min="1" inputmode="numeric"></label>'
@@ -791,14 +971,15 @@ function ledgerHtml(x){
  +(passExpenses().length?'<ul class="expList">'+passExpenses().map(function(pe){
    return '<li class="expRow auto"><b>🎫 '+x.autoPass+' · '+esc((pe.pass.fromCode||"")+" → "+(pe.pass.toCode||""))
    +'</b><span>'+money(pe.amt)+'</span></li>'}).join("")+'</ul>':"")
- +(cfg.expenses.length?cfg.expenses.map(function(ex,i){
+ +(cfg.expenses.length?'<div class="memList expRows">'+cfg.expenses.map(function(ex,i){
    return '<div class="ledRow wrap"><input data-exp2="'+i+'" data-k="title" value="'+esc(ex.title||ex.name||"")+'" aria-label="'+esc(x.exTitle)+'">'
-   +'<input type="number" min="0" data-exp2="'+i+'" data-k="amt" value="'+(ex.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
+   +'<input type="number" min="0" inputmode="numeric" data-exp2="'+i+'" data-k="amt" value="'+(ex.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
    +'<label class="ownChk"><input type="checkbox" data-exp2="'+i+'" data-k="own" '+(ex.own?"checked":"")+'><span>'+x.exOwn+'</span></label>'
-   +'<button type="button" class="expDel" data-expdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
+   +'<button type="button" class="expDel" data-expdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")+'</div>'
   :(passExpenses().length?"":'<p class="expEmpty">'+x.exEmpty2+'</p>'))
  +'</section>';
  return h}
+
 
 /* boarding passes — synced in cfg.passes; demo until first real is added */
 function passHtml(x){
@@ -1059,7 +1240,33 @@ document.getElementById("panels").addEventListener("submit",function(e){
  else{scheduleVariants("expNew"+ex.id,ex,"title",et,"text")}
  cfg.expenses.push(ex);
  markDirty();render()});
+var photoTargetKey=null;
+document.getElementById("panels").addEventListener("change",function(e){
+ if(e.target.id!=="photoFile")return;
+ var f=e.target.files&&e.target.files[0];e.target.value="";
+ if(!f||!photoTargetKey)return;
+ var key=photoTargetKey;photoTargetKey=null;
+ if(!/^image\//.test(f.type||"")){toast(t().photoBad);return}
+ compressPhoto(f).then(function(url){
+  if(!validPhoto(url))throw new Error("bad");
+  normCfg();
+  var tv=null;
+  cfg.travellers.forEach(function(x){if(!tv&&personKey(x,"name")===key)tv=x});
+  if(!tv){ /* derived member (pass/payment) becomes a real traveller */
+   var person=null;
+   allTravellers().forEach(function(x){if(x.key===key)person=x});
+   if(!person)throw new Error("gone");
+   tv={id:uid(),name:person.name,nameBn:person.nameBn,nameEn:person.nameEn};
+   cfg.travellers.push(tv)}
+  tv.photo=url;markDirty();render();toast(t().photoOk);
+ }).catch(function(){toast(t().photoBad)})});
 document.getElementById("panels").addEventListener("click",function(e){
+ var pb=e.target.closest("[data-photo]");
+ if(pb){photoTargetKey=pb.dataset.photo;
+  var pf=document.getElementById("photoFile");if(pf)pf.click();return}
+ var pdel=e.target.closest("[data-photodel]");
+ if(pdel){var ptv=cfg.travellers[+pdel.dataset.photodel];
+  if(ptv){delete ptv.photo;markDirty();render()}return}
  var q=e.target.closest("[data-exq]");
  if(q){var f=(cfg.quickFares||[])[+q.dataset.exq];
   if(f){var ti=document.getElementById("exTitle"),ai=document.getElementById("exAmt2");
@@ -1153,6 +1360,9 @@ document.getElementById("saveBtn").onclick=function(){
  toast(lang==="bn"?"⏳ বাংলা/ইংরেজি মিলিয়ে সেভ হচ্ছে…":"⏳ Matching Bengali/English, then saving…");
  fillAllTranslations().catch(function(){}).then(function(){doSave()})};
 function doSave(){
+ /* the Sheet sync cell holds ~45k chars; never send a config that
+    would be rejected there (photos are compressed to fit) */
+ if(JSON.stringify(cfg).length>44000){toast(t().photoTooBig);return}
  cfg.savedAt=Date.now();
  try{localStorage.setItem(KEY,JSON.stringify(cfg));
   localStorage.setItem("cumillaLiveDay",JSON.stringify({delay:+cfg.train.delay||0,at:Date.now()}));
