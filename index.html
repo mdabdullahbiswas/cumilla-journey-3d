@@ -156,8 +156,8 @@ document.getElementById("dlyWrap").innerHTML=t.tiers.map(function(x,i){return '<
 draw();document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(draw,0)});})();
 </script>
 <script>
-(function(){var T={en:{t:"Your trains, one place",s:"Times, live tracking and the backup plan — together.",tabs:["\u25f7 Times","\u25cf Live tracking","\u26a0 If late"]},
-bn:{t:"ট্রেনের সব তথ্য এক জায়গায়",s:"সময়সূচি, লাইভ ট্র্যাকিং আর বিকল্প প্ল্যান — একসাথে।",tabs:["\u25f7 সময়সূচি","\u25cf লাইভ ট্র্যাকিং","\u26a0 দেরি হলে"]}};
+(function(){var T={en:{t:"Your trains, one place",s:"",tabs:["\u25f7 Times","\u25cf Live tracking","\u26a0 If late"]},
+bn:{t:"ট্রেনের সব তথ্য এক জায়গায়",s:"",tabs:["\u25f7 সময়সূচি","\u25cf লাইভ ট্র্যাকিং","\u26a0 দেরি হলে"]}};
 var tabs=[].slice.call(document.querySelectorAll(".hubTab"));
 function labels(){var t=T[document.documentElement.lang==="bn"?"bn":"en"];
 document.getElementById("hubT").textContent=t.t;document.getElementById("hubS").textContent=t.s;
@@ -218,12 +218,12 @@ _cfg.places.forEach(function(o){var x=_by[o.id];if(!x)return;
 PLACES.forEach(function(x){if(x.id!=="station"&&x.id!=="return"&&_mid.indexOf(x)<0)_mid.push(x)});
 PLACES=_head.concat(_mid,_tail)}
 var T={
-en:{ldT:"Live Day Mode",ldS:"Live only on Thursday 24 December 2026 — on the day, see where you should be now and what comes next.",live:"LIVE · 24 DEC",prev:"🔒 LIVE ON 24 DEC",doneBadge:"✓ TRIP COMPLETED",clock:"Clock",lockMsg:"🔒 Live Day Mode turns on only on Thursday 24 December 2026. Until then this is a preview of the planned times — no place is live yet.",lockSub:"Train departs Kamalapur 7:45 AM · board at Airport station 8:12 AM",doneMsg:"✓ Trip completed — Thursday 24 December 2026. Alhamdulillah, the Cumilla day trip is finished. Safe journey home.",cdUnits:["Days","Hours","Minutes"],cdLabel:"until the train departs",planPreview:"Planned times for 24 December",tier:function(d,a){return d===0?"On time — full plan, all 9 places. Arrive Cumilla "+a+".":"Delay "+d+" min — arrive Cumilla "+a+". Schedule shifted, skipped places greyed."},
+en:{ldT:"Live Day Mode",ldS:"",live:"LIVE · 24 DEC",prev:"🔒 LIVE ON 24 DEC",doneBadge:"✓ TRIP COMPLETED",clock:"Clock",lockMsg:"🔒 Live Day Mode turns on only on Thursday 24 December 2026. Until then this is a preview of the planned times — no place is live yet.",lockSub:"Train departs Kamalapur 7:45 AM · board at Airport station 8:12 AM",doneMsg:"✓ Trip completed — Thursday 24 December 2026. Alhamdulillah, the Cumilla day trip is finished. Safe journey home.",cdUnits:["Days","Hours","Minutes"],cdLabel:"until the train departs",planPreview:"Planned times for 24 December",tier:function(d,a){return d===0?"On time — full plan, all 9 places. Arrive Cumilla "+a+".":"Delay "+d+" min — arrive Cumilla "+a+". Schedule shifted, skipped places greyed."},
 nowT:"You should be at",nextT:"Next",travel:"On the way / waiting",before:"Not started yet",after:"Day finished — safe journey home",none:"—",leaveIn:function(m){return m<=0?"Leave now!":"Leave in "+m+" min"},startsIn:function(m){return "Starts in "+m+" min"},dead:"⏰ Fixed deadline: leave Dharmasagar by 4:50 PM · Maghrib 5:16 at station · Godhuli 5:29 PM. This never moves.",
-skip:"Skipped",mapT:"Route on the map",mapS:"Every place pinned in order. Tap a pin for its name and time.",mapNote:"Pins are approximate. Straight line shows order, not the road. Tap a number below to jump to that pin."},
-bn:{ldT:"লাইভ ডে মোড",ldS:"শুধু বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬-এ লাইভ — সেদিন এখন কোথায় থাকার কথা আর এরপর কী, দেখুন।",live:"লাইভ · ২৪ ডিসেম্বর",prev:"🔒 ২৪ ডিসেম্বর লাইভ হবে",doneBadge:"✓ ভ্রমণ সম্পন্ন",clock:"ঘড়ি",lockMsg:"🔒 লাইভ ডে মোড শুধু বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬-এ চালু হবে। তার আগে এটা পরিকল্পিত সময়ের প্রিভিউ — এখন কোনো জায়গা লাইভ নয়।",lockSub:"ট্রেন কমলাপুর থেকে সকাল ৭:৪৫ · বিমানবন্দর স্টেশন থেকে উঠুন সকাল ৮:১২",doneMsg:"✓ ভ্রমণ সম্পন্ন — বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬। আলহামদুলিল্লাহ, কুমিল্লা ভ্রমণ শেষ। নিরাপদে বাড়ি ফিরুন।",cdUnits:["দিন","ঘণ্টা","মিনিট"],cdLabel:"ট্রেন ছাড়তে বাকি",planPreview:"২৪ ডিসেম্বরের পরিকল্পিত সময়",tier:function(d,a){return d===0?"সময়মতো — পুরো প্ল্যান, ৯টা জায়গাই। কুমিল্লা পৌঁছানো "+a+"।":"দেরি "+bn(d)+" মিনিট — কুমিল্লা পৌঁছানো "+a+"। সময় সরে গেছে, বাদ জায়গা ধূসর।"},
+skip:"Skipped",mapT:"Route on the map",mapS:"",mapNote:"Pins are approximate. Straight line shows order, not the road. Tap a number below to jump to that pin."},
+bn:{ldT:"লাইভ ডে মোড",ldS:"",live:"লাইভ · ২৪ ডিসেম্বর",prev:"🔒 ২৪ ডিসেম্বর লাইভ হবে",doneBadge:"✓ ভ্রমণ সম্পন্ন",clock:"ঘড়ি",lockMsg:"🔒 লাইভ ডে মোড শুধু বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬-এ চালু হবে। তার আগে এটা পরিকল্পিত সময়ের প্রিভিউ — এখন কোনো জায়গা লাইভ নয়।",lockSub:"ট্রেন কমলাপুর থেকে সকাল ৭:৪৫ · বিমানবন্দর স্টেশন থেকে উঠুন সকাল ৮:১২",doneMsg:"✓ ভ্রমণ সম্পন্ন — বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬। আলহামদুলিল্লাহ, কুমিল্লা ভ্রমণ শেষ। নিরাপদে বাড়ি ফিরুন।",cdUnits:["দিন","ঘণ্টা","মিনিট"],cdLabel:"ট্রেন ছাড়তে বাকি",planPreview:"২৪ ডিসেম্বরের পরিকল্পিত সময়",tier:function(d,a){return d===0?"সময়মতো — পুরো প্ল্যান, ৯টা জায়গাই। কুমিল্লা পৌঁছানো "+a+"।":"দেরি "+bn(d)+" মিনিট — কুমিল্লা পৌঁছানো "+a+"। সময় সরে গেছে, বাদ জায়গা ধূসর।"},
 nowT:"এখন থাকার কথা",nextT:"এরপর",travel:"পথে / অপেক্ষা",before:"এখনো শুরু হয়নি",after:"দিন শেষ — নিরাপদে বাড়ি ফিরুন",none:"—",leaveIn:function(m){return m<=0?"এখনই রওনা দিন!":"রওনা দিতে বাকি "+bn(m)+" মিনিট"},startsIn:function(m){return "শুরু হতে বাকি "+bn(m)+" মিনিট"},dead:"⏰ নির্দিষ্ট ডেডলাইন: বিকেল ৪:৫০-এ ধর্মসাগর ছাড়ুন · মাগরিব ৫:১৬ স্টেশনে · গোধূলি বিকেল ৫:২৯। এটা কখনো পিছবে না।",
-skip:"বাদ",mapT:"মানচিত্রে রুট",mapS:"সব জায়গা ক্রম অনুযায়ী পিন করা। পিনে চাপ দিলে নাম ও সময় দেখাবে।",mapNote:"পিন আনুমানিক জায়গায়। সরল রেখা শুধু ক্রম বোঝায়, রাস্তা নয়। নিচের নম্বরে চাপ দিলে সেই পিনে যাবে।",
+skip:"বাদ",mapT:"মানচিত্রে রুট",mapS:"",mapNote:"পিন আনুমানিক জায়গায়। সরল রেখা শুধু ক্রম বোঝায়, রাস্তা নয়। নিচের নম্বরে চাপ দিলে সেই পিনে যাবে।",
 }};
 function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
 function lang(){return document.documentElement.lang==="bn"?"bn":"en"}
@@ -370,18 +370,18 @@ if(stopsEl&&window.MutationObserver)new MutationObserver(function(){applyGrey()}
 
 <script>
 (function(){var P=document.getElementById("ptP");if(!P)return;
-var T={en:{h:"Prayer times",sub:"Approximate times for 24 Dec 2026 (Asr by the Hanafi count). Confirm jamaat times locally.",v:"Asr 3:40 PM after Itakhola, before Dharmasagar.",
+var T={en:{h:"Prayer times",sub:"Approximate times for 24 Dec 2026 (Asr by the Hanafi count). Confirm jamaat times locally.",v:"",
 pin:["Zuhr Kotbari","Asr 3:40","Train 5:29"],leg:["Zuhr 11:55 AM to 3:35 PM","Asr 3:35 to 5:16 PM","Maghrib from 5:16 PM"],
 cols:[{n:"Zuhr",t:"≈ 11:55 AM",w:"until Asr begins, ≈ 3:35 PM",p:"<b>Plan: </b>At Kotbari after Rani’s Palace, with lunch (museum break 1:00–1:30 PM)."},
 {n:"Asr",tag:"Before the train",hot:1,t:"≈ 3:35 PM",w:"until sunset, ≈ 5:15 PM",p:"<b>Plan: </b>3:40 PM after Itakhola Mura, then Dharmasagar 4:15–4:50 PM. ⚠️ Leave by 4:50 PM."},
 {n:"Maghrib",t:"≈ 5:16 PM",w:"starts at sunset",p:"<b>Plan: </b>5:16 PM at Cumilla station. Make wudu beforehand."}],
-n:"Estimated; actual times may differ by a few minutes."},
-bn:{h:"নামাজের সময়",sub:"২৪ ডিসেম্বর ২০২৬-এর আনুমানিক সময় (আসর হানাফি মতে)। জামাতের সময় স্থানীয়ভাবে মিলিয়ে নিন।",v:"আসর বিকেল ৩:৪০, ইটাখোলার পর, ধর্মসাগরের আগে।",
+n:""},
+bn:{h:"নামাজের সময়",sub:"২৪ ডিসেম্বর ২০২৬-এর আনুমানিক সময় (আসর হানাফি মতে)। জামাতের সময় স্থানীয়ভাবে মিলিয়ে নিন।",v:"",
 pin:["যোহর কোটবাড়ি","আসর ৩:৪০","ট্রেন ৫:২৯"],leg:["যোহর ১১:৫৫ থেকে ৩:৩৫","আসর ৩:৩৫ থেকে ৫:১৬","মাগরিব ৫:১৬ থেকে"],
 cols:[{n:"যোহর",t:"≈ সকাল ১১:৫৫",w:"আসর শুরু পর্যন্ত, ≈ বিকেল ৩:৩৫",p:"<b>পরিকল্পনা: </b>রাণীর প্রাসাদের পর কোটবাড়িতে, খাবারসহ (জাদুঘর বিরতি ১:০০–১:৩০)।"},
 {n:"আসর",tag:"ট্রেনের আগে",hot:1,t:"≈ বিকেল ৩:৩৫",w:"সূর্যাস্ত পর্যন্ত, ≈ বিকেল ৫:১৫",p:"<b>পরিকল্পনা: </b>বিকেল ৩:৪০, ইটাখোলার পর। তারপর ধর্মসাগর ৪:১৫–৪:৫০। ⚠️ ৪:৫০-এর মধ্যে রওনা।"},
 {n:"মাগরিব",t:"≈ বিকেল ৫:১৬",w:"সূর্যাস্তের সঙ্গে শুরু",p:"<b>পরিকল্পনা: </b>বিকেল ৫:১৬, কুমিল্লা স্টেশনে। আগে ওজু করে নিন।"}],
-n:"আনুমানিক; কয়েক মিনিটের তফাত হতে পারে।"}};
+n:""}};
 var M0=630,SP=450,pc=function(m){return(m-M0)/SP*100};
 var bands=[[715,935,"var(--g2)"],[935,1035,"var(--gold)"],[1035,1080,"var(--br)"]];
 var bar=P.querySelector(".pt-bar"),bd=bar.querySelector(".bands");
@@ -413,14 +413,14 @@ function cleanItems(items){if(!Array.isArray(items)||!items.length)return null;
   .filter(function(x){return x.amt>0&&(x.en||x.bn)});return c.length?c:null}
 var ITEMS=cleanItems(CFG.budgetItems)||DEFAULT_ITEMS.slice();
 var COL=["#0f5a2e","#f5c443","#1b8a47","#9fd6f2","#b4532a","#55c27a"],last="";
-var T={en:{h:"Trip budget & accounts",s:"Per-person planned cost, who is going, who paid and where the money went.",pp:"Fare per person",plan:"Where the fare goes (excl. food)",
+var T={en:{h:"Trip budget & accounts",s:"",pp:"Fare per person",plan:"Where the fare goes (excl. food)",
  travellers:"Travellers",collected:"Total collected",spent:"Total spent",balance:"Balance in hand",minus:"Minus — more spent than collected",
  whoPaid:"Who paid how much",paidIn:"Paid in total",dep:"Deposited",own:"Paid from own pocket",expenses:"Expenses",payments:"Payments received",
  by:"by",fund:"From the fund",autoPass:"Boarding pass fare (auto)",shareEach:"Share each",settlement:"Final settlement — trip completed",
  refund:"Gets back ",owes:"Owes ",settled:"Settled",completed:"✓ Trip completed",notYet:"Accounts are live. Final who-owes / who-gets-back shows when the trip is marked completed.",
  empty:"Travellers, payments and expenses added in the admin panel will show here live for everyone.",
  note:"Budget excludes food. Local fares total about ৳105–190/person shared; ৳180 is kept in the budget. Above each range is a loss — negotiate before boarding."},
-bn:{h:"ভ্রমণের বাজেট ও হিসাব",s:"জনপ্রতি পরিকল্পিত খরচ, কে কে যাচ্ছেন, কে কত দিয়েছেন আর কোথায় কত খরচ।",pp:"জনপ্রতি ভাড়া",plan:"টাকা কোথায় যাবে (খাবার বাদে)",
+bn:{h:"ভ্রমণের বাজেট ও হিসাব",s:"",pp:"জনপ্রতি ভাড়া",plan:"টাকা কোথায় যাবে (খাবার বাদে)",
  travellers:"যাত্রী",collected:"মোট জমা",spent:"মোট খরচ",balance:"হাতে আছে",minus:"মাইনাস — জমার চেয়ে খরচ বেশি",
  whoPaid:"কে কত টাকা দিয়েছেন",paidIn:"মোট দিয়েছেন",dep:"জমা",own:"নিজের পকেট থেকে",expenses:"কোথায় কত খরচ",payments:"কার কাছ থেকে কখন টাকা এসেছে",
  by:"খরচ করেছেন",fund:"ফান্ড থেকে",autoPass:"বোর্ডিং পাসের ভাড়া (অটো)",shareEach:"জনপ্রতি ভাগ",settlement:"শেষ হিসাব — ভ্রমণ সম্পন্ন",
@@ -655,7 +655,7 @@ function money(n){var s=n.toLocaleString("en-US");return lang==="bn"?bn(s)+" ট
 function tbl(r){return '<table class="tt">'+r.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join("")+'</table>'}
 
 var TRIP=new Date("2026-12-24T07:45:00+06:00"),WX=null,wxState="loading";
-var L={en:{liveT:"Countdown & weather",liveS:"Time to departure and weather.",badge:"LIVE",target:"Thu, 24 Dec 2026 · 7:45 AM · Kamalapur",d:"Days",h:"Hours",m:"Minutes",sec:"Seconds",
+var L={en:{liveT:"Countdown & weather",liveS:"",badge:"LIVE",target:"Thu, 24 Dec 2026 · 7:45 AM · Kamalapur",d:"Days",h:"Hours",m:"Minutes",sec:"Seconds",
 today:"Trip day. Safe travels.",done:"This trip has ended.",
 todayT:"Cumilla today",tripT:"Trip day · Thu, 24 Dec",feels:"Feels like",hum:"Humidity",wind:"Wind",upd:"Updated",rain:"Rain chance",fog:"Morning fog risk",vis:"Morning visibility",sun:"Sunrise",
 loading:"Loading weather…",unavail:"Weather unavailable. Try again later.",tripWait:"Forecast available closer to the date.",
@@ -664,7 +664,7 @@ fogMed:"Light to moderate fog is possible on the morning of 24 December. Allow e
 fogLow:"No strong fog signal for the morning of 24 December. Check the train status before leaving.",
 source:"Open-Meteo · updates every 15 min",fallback:"Typical December weather · live update pending",cached:"Last saved weather · updating…",
 risk:{high:"High",med:"Moderate",low:"Low"},km:" km",kmh:" km/h"},
-bn:{liveT:"কাউন্টডাউন ও আবহাওয়া",liveS:"যাত্রার সময় ও আবহাওয়া।",badge:"লাইভ",target:"বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬ · সকাল ৭:৪৫ · কমলাপুর",d:"দিন",h:"ঘণ্টা",m:"মিনিট",sec:"সেকেন্ড",
+bn:{liveT:"কাউন্টডাউন ও আবহাওয়া",liveS:"",badge:"লাইভ",target:"বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬ · সকাল ৭:৪৫ · কমলাপুর",d:"দিন",h:"ঘণ্টা",m:"মিনিট",sec:"সেকেন্ড",
 today:"আজই যাত্রার দিন। নিরাপদে ঘুরে আসুন।",done:"ভ্রমণের দিনটি পার হয়ে গেছে।",
 todayT:"আজ কুমিল্লায়",tripT:"যাত্রার দিন · বৃহস্পতিবার, ২৪ ডিসেম্বর",feels:"অনুভূত তাপমাত্রা",hum:"আর্দ্রতা",wind:"বাতাসের গতি",upd:"হালনাগাদ",rain:"বৃষ্টির সম্ভাবনা",fog:"সকালে কুয়াশার ঝুঁকি",vis:"সকালের দৃশ্যমানতা",sun:"সূর্যোদয়",
 loading:"আবহাওয়া আসছে…",unavail:"আবহাওয়া পাওয়া যাচ্ছে না। পরে আবার দেখুন।",tripWait:"তারিখ কাছে এলে পূর্বাভাস দেখা যাবে।",
