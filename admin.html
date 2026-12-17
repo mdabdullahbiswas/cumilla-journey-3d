@@ -278,6 +278,30 @@ header .tabs.open .tab:hover{transform:none}
 }
 @media(prefers-reduced-motion:reduce){header .tabs.open{animation:none}.menuBtn span{transition:none}}
 
+/* language + theme inside hamburger menu, mobile only (2026-12-18) */
+.menuCtl{display:none}
+@media(max-width:640px){
+ header .pill,header #themeBtn{display:none}
+ header .tabs.open .menuCtl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+ .mcCard{border:1px solid rgba(245,196,67,.55);border-radius:16px;padding:9px 9px 8px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--surf) 88%,var(--gold)),var(--surf) 68%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 24px -18px rgba(0,0,0,.8)}
+ .mcLab{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:.02em;
+  color:var(--mute);margin:0 2px 7px}
+ .mcLab i{font-style:normal;color:#b8860b;font-size:14px;line-height:1}
+ html[data-theme=dark] .mcLab i{color:var(--gold)}
+ .mcSeg{display:flex;gap:3px;padding:3px;border-radius:999px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 78%,var(--surf));
+  box-shadow:inset 0 2px 6px rgba(13,47,26,.12)}
+ .mcSeg button{flex:1;min-width:0;min-height:44px;border:0;border-radius:999px;background:transparent;
+  font:inherit;font-size:14.5px;font-weight:800;color:var(--mute);cursor:pointer;padding:8px 4px;
+  white-space:nowrap;transition:.18s}
+ .mcSeg button.on{color:#07351b;background:linear-gradient(100deg,#ffe9a8,var(--gold) 58%,#e3ac1e);
+  box-shadow:0 10px 20px -12px rgba(146,104,0,.9),inset 0 1px 0 #fff8dd}
+ .mcSeg button:active{transform:scale(.96)}
+ .mcSeg button:focus-visible{outline:3px solid rgba(245,196,67,.9);outline-offset:2px}
+}
+
 /* boarding passes: collapsed summary rows, Edit opens details (2026-12-17) */
 .passCard{padding:0;overflow:hidden}
 .passSum{position:relative;display:flex;align-items:center;gap:11px;padding:13px 14px 13px 18px;
@@ -529,7 +553,7 @@ html[data-theme=dark] .memPaidTxt{color:#ffe9a8}
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
-<script src="sync.js"></script>
+<script src="sync.js?v=c41754ca"></script>
 <script src="translate.js"></script>
 
 <script>
@@ -1123,7 +1147,7 @@ function passHtml(x){
    var seat=p.seat?((p.coach?p.coach+"-":"")+p.seat):"";
    var chips=[p.date?num(p.date):"",p.dep?num(p.dep):"",p.fare||"",p.tag||""].filter(Boolean);
    return '<div class="place passCard'+(open?" open":"")+'">'
-    +'<div class="passSum"><span class="num">'+num(i+1)+'</span>'
+    +'<div class="passSum">'
     +'<div class="passWho"><b>'+esc(who||route)+'</b>'
     +'<small>'+esc(who?route+(seat?" \u00b7 "+seat:""):(seat||p.train||""))+'</small>'
     +'<div class="passChips"><span class="passBadge '+(p.demo?"demo":"real")+'">'+(p.demo?x.passDemo:x.passRealB)+'</span>'
@@ -1192,7 +1216,7 @@ function render(){
  document.getElementById("viewBtn").textContent=x.view;
  document.getElementById("saveBtn").textContent=x.save;
  document.getElementById("tabs").innerHTML=x.tabs.map(function(s,i){
-  return '<button type="button" class="tab'+(i===tab?" on":"")+'" data-tab="'+i+'">'+s+"</button>"}).join("");
+  return '<button type="button" class="tab'+(i===tab?" on":"")+'" data-tab="'+i+'">'+s+"</button>"}).join("")+menuCtlHtml();
  document.getElementById("menuBtn").setAttribute("aria-label",lang==="bn"?"মেনু":"Menu");
  var P=document.getElementById("panels"),h="";
  if(tab===0){
@@ -1222,7 +1246,7 @@ function render(){
     var chips=[num(p.dur||0)+" "+x.min,
      internal?x.internal:(lang==="bn"?(p.entryBn||""):(p.entryEn||""))].filter(Boolean);
     return '<div class="place passCard placeCard'+(open?" open":"")+(p.enabled?"":" off")+'" style="--pc:'+pc+'">'
-     +'<div class="passSum"><span class="num">'+num(i+1)+'</span>'
+     +'<div class="passSum">'
      +'<div class="passWho"><b>'+esc(lang==="bn"?p.bn:p.en)+'</b>'
      +(sub?'<small>'+esc(sub)+'</small>':"")
      +'<div class="passChips">'
@@ -1523,7 +1547,27 @@ document.addEventListener("click",function(e){
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape"&&document.getElementById("tabs").classList.contains("open")){
   setMenu(false);document.getElementById("menuBtn").focus()}});
+function menuCtlHtml(){
+ var dark=document.documentElement.getAttribute("data-theme")==="dark",bn=lang==="bn";
+ function seg(attr,val,label,on){return '<button type="button" data-'+attr+'="'+val+'" class="'+(on?"on":"")+'" aria-pressed="'+(on?"true":"false")+'">'+label+"</button>"}
+ return '<div class="menuCtl">'
+  +'<div class="mcCard"><span class="mcLab"><i>\u25CE</i>'+(bn?"\u09AD\u09BE\u09B7\u09BE":"Language")+'</span>'
+  +'<div class="mcSeg" role="group" aria-label="'+(bn?"\u09AD\u09BE\u09B7\u09BE":"Language")+'">'
+  +seg("mlang","bn","\u09AC\u09BE\u0982\u09B2\u09BE",bn)+seg("mlang","en","EN",!bn)+"</div></div>"
+  +'<div class="mcCard"><span class="mcLab"><i>\u25D0</i>'+(bn?"\u09A5\u09BF\u09AE":"Theme")+'</span>'
+  +'<div class="mcSeg" role="group" aria-label="'+(bn?"\u09A5\u09BF\u09AE":"Theme")+'">'
+  +seg("mtheme","light","\u2600 "+(bn?"\u09B2\u09BE\u0987\u099F":"Light"),!dark)
+  +seg("mtheme","dark","\u263E "+(bn?"\u09A1\u09BE\u09B0\u09CD\u0995":"Dark"),dark)+"</div></div></div>"}
+function setTheme(n){
+ document.documentElement.setAttribute("data-theme",n);
+ try{localStorage.setItem("cumilla-theme",n)}catch(e){}
+ document.querySelectorAll("[data-mtheme]").forEach(function(b){
+  var on=b.dataset.mtheme===n;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")})}
 document.getElementById("tabs").addEventListener("click",function(e){
+ var ml=e.target.closest("[data-mlang]");
+ if(ml){e.stopPropagation();if(ml.dataset.mlang!==lang)setLang(ml.dataset.mlang);return}
+ var mt=e.target.closest("[data-mtheme]");
+ if(mt){e.stopPropagation();setTheme(mt.dataset.mtheme);return}
  var b=e.target.closest("[data-tab]");if(!b)return;tab=+b.dataset.tab;persistTab();setMenu(false);render();
  var hd=document.querySelector("header"),pn=document.getElementById("panels");
  window.scrollTo({top:Math.max(0,pn.getBoundingClientRect().top+window.scrollY-(hd?hd.offsetHeight:0)-10),behavior:"smooth"})});
@@ -1533,8 +1577,7 @@ function setLang(l){lang=l;try{localStorage.setItem("cumilla-lang",l)}catch(e){}
 document.getElementById("lBN").onclick=function(){setLang("bn")};
 document.getElementById("lEN").onclick=function(){setLang("en")};
 document.getElementById("themeBtn").onclick=function(){
- var r=document.documentElement,n=r.getAttribute("data-theme")==="light"?"dark":"light";
- r.setAttribute("data-theme",n);try{localStorage.setItem("cumilla-theme",n)}catch(e){}};
+ setTheme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light")};
 document.getElementById("saveBtn").onclick=function(){
  toast(lang==="bn"?"⏳ বাংলা/ইংরেজি মিলিয়ে সেভ হচ্ছে…":"⏳ Matching Bengali/English, then saving…");
  fillAllTranslations().catch(function(){}).then(function(){doSave()})};
@@ -1563,10 +1606,22 @@ fillSyncVariants();
 window.addEventListener("beforeunload",function(e){if(isDirty){e.preventDefault();e.returnValue=""}});
 render();
 if(window.CumillaSync&&CumillaSync.enabled){
- CumillaSync.watch(function(remote){
-  if(isDirty)return;
+ var syncWaitFp="";
+ CumillaSync.watch(function(remote,fp){
+  /* near-instant sync, but never clobber unsaved edits or a field
+     being typed in: hold the update (next poll retries) and say so
+     once. Menu tab, open cards and scroll survive the re-render. */
+  var ae=document.activeElement;
+  var editing=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&
+   ae.type!=="checkbox"&&ae.type!=="range";
+  if(isDirty||editing){
+   if(syncWaitFp!==fp){syncWaitFp=fp;
+    toast(lang==="bn"?"☁ অন্য ডিভাইস থেকে নতুন আপডেট এসেছে — এডিট শেষ হলেই লাগবে":"☁ New update from another device — applies when you finish editing")}
+   return}
+  syncWaitFp="";
+  var y=window.scrollY;
   cfg=Object.assign(clone(DEFAULTS),remote);fillSyncVariants();
-  CumillaSync.store(cfg);render();toast(t().pulled)})}
+  CumillaSync.store(cfg);render();window.scrollTo(0,y);toast(t().pulled)})}
 </script>
 </body>
 </html>
