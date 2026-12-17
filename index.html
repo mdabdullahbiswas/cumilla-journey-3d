@@ -26,9 +26,10 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bar"><b id="logo"></b><span class="bctl"><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span><button id="bTh" aria-label="Toggle theme"></button></span></div>
+<div class="bar" id="topBar"><a class="brandL" href="#home" aria-label="Home"><b id="logo"></b></a><nav class="mnav" id="mainNav" aria-label="Main menu"><div class="mnavHead"><b data-en="Cumilla Tour" data-bn="কুমিল্লা ট্যুর">Cumilla Tour</b><small data-en="Thu 24 Dec 2026 · Mahanagar Provati 7:45" data-bn="বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬ · মহানগর প্রভাতী ৭:৪৫">Thu 24 Dec 2026</small></div><a class="mnavL" href="#home" data-sec="home"><span class="mnavI" aria-hidden="true">⌂</span><span data-en="Home" data-bn="হোম">Home</span></a><a class="mnavL" href="#journey" data-sec="journey"><span class="mnavI" aria-hidden="true">◆</span><span data-en="Journey" data-bn="ভ্রমণ">Journey</span></a><a class="mnavL" href="#bpSec" data-sec="bpSec"><span class="mnavI" aria-hidden="true">🎫</span><span data-en="Boarding Pass" data-bn="বোর্ডিং পাস">Boarding Pass</span></a><a class="mnavL" href="#trainHub" data-sec="trainHub"><span class="mnavI" aria-hidden="true">🚂</span><span data-en="Trains" data-bn="ট্রেন">Trains</span></a><a class="mnavL" href="#liveDay" data-sec="liveDay"><span class="mnavI" aria-hidden="true">●</span><span data-en="Live Day" data-bn="লাইভ ডে">Live Day</span></a><a class="mnavL" href="#mapSec" data-sec="mapSec"><span class="mnavI" aria-hidden="true">◎</span><span data-en="Map" data-bn="ম্যাপ">Map</span></a><a class="mnavL" href="#bgSec" data-sec="bgSec"><span class="mnavI" aria-hidden="true">৳</span><span data-en="Budget" data-bn="বাজেট">Budget</span></a><a class="mnavL" href="#packing" data-sec="packing"><span class="mnavI" aria-hidden="true">✓</span><span data-en="Packing" data-bn="প্যাকিং">Packing</span></a><a class="mnavL" href="#pray" data-sec="pray"><span class="mnavI" aria-hidden="true">☾</span><span data-en="Prayer" data-bn="নামাজ">Prayer</span></a><a class="mnavL mnavAdmin" href="admin.html"><span class="mnavI" aria-hidden="true">⚙</span><span data-en="Admin" data-bn="অ্যাডমিন">Admin</span></a></nav><span class="bctl"><button id="bMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span><button id="bTh" aria-label="Toggle theme"></button></span></div>
+<div class="mnavScrim" id="navScrim" hidden></div>
 <div id="adminNotice" hidden role="status" aria-label="Notice"><span class="ntLabel"><i aria-hidden="true"></i><b id="ntLabelTxt">NOTICE</b></span><div class="ntView"><div class="ntTrack" id="ntTrack"></div></div></div>
-<header class="hero">
+<header class="hero" id="home">
 <div class="sky" aria-hidden="true"><div class="stars"></div><div class="o glow"></div><div class="o sun"></div><div class="o moon"></div></div>
 <div class="cloud" style="top:14%"></div><div class="cloud"></div>
 <div class="hw"><div><span class="tag" id="tag"></span><h1 id="h1"></h1><p id="lead"></p><div class="chips" id="chips"></div></div><div class="arch" id="harch" role="region" aria-label="Best photos of each place"><div class="hslide on"><img id="himg" src="assets/hero-station.webp" alt="Cumilla Railway Station" width="1000" height="750" fetchpriority="high" decoding="async"></div><div class="hlab" id="hlab"><span class="hnum" id="hnum"></span><b id="hname"></b></div><div class="hdots" id="hdots"></div><div class="hprog" id="hprog"></div></div></div>
@@ -361,7 +362,7 @@ var stopsEl=document.getElementById("stops");
 if(stopsEl&&window.MutationObserver)new MutationObserver(function(){applyGrey()}).observe(stopsEl,{childList:true});
 })();
 </script>
-<section><h2 class="s rv" id="rT"></h2><p class="sub rv" id="rS"></p><div class="jr" id="jr"><div class="eng">🚂</div><div id="stops"></div></div></section>
+<section id="journey"><h2 class="s rv" id="rT"></h2><p class="sub rv" id="rS"></p><div class="jr" id="jr"><div class="eng">🚂</div><div id="stops"></div></div></section>
 <section id="pray"><h2 class="s" id="ptT"></h2><p class="sub" id="ptS"></p><p class="pt-v" id="ptV"></p><div class="pt-panel" id="ptP"><div class="pt-vis"><div class="pt-bar" aria-hidden="true"><div class="bands"></div></div></div><div class="pt-leg" id="ptL"></div><div class="pt-cols" id="ptC"></div></div><small class="pt-n" id="ptN"></small></section>
 
 <script>
@@ -395,7 +396,7 @@ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en)
 })();
 </script>
 <section><h2 class="s rv" id="oT"></h2><div class="strip rv" id="strip"></div></section>
-<section><h2 class="s rv" id="pT"></h2><p class="sub rv" id="pS"></p><ul class="pack" id="pack"></ul></section>
+<section id="packing"><h2 class="s rv" id="pT"></h2><p class="sub rv" id="pS"></p><ul class="pack" id="pack"></ul></section>
 <section id="bgSec"><h2 class="s" id="bgT"></h2><p class="sub" id="bgS"></p><div class="bgx" id="bgP"></div><div class="bgx" id="bgL" style="margin-top:18px"></div></section>
 <script type="application/json" id="bgData">{"items":[{"en":"Train fare, round trip","bn":"ট্রেন ভাড়া (যাওয়া-আসা)","amt":500},{"en":"Online ticket charge","bn":"অনলাইন টিকিট চার্জ","amt":40},{"en":"CNG, auto and rickshaw","bn":"সিএনজি, অটো ও রিকশা","amt":180},{"en":"Entry tickets","bn":"প্রবেশ টিকিট","amt":120},{"en":"Water and miscellaneous","bn":"পানি ও ছোটখাটো","amt":60}],"members":[],"entries":[]}</script>
 
@@ -932,5 +933,38 @@ pkUpd();
 
 
 <script>/*stripDrag*/(function(){var el=document.getElementById("strip");if(!el)return;var down=false,sx=0,sl=0,moved=false;el.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;down=true;moved=false;sx=e.clientX;sl=el.scrollLeft;el.classList.add("drag")});window.addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>3)moved=true;el.scrollLeft=sl-dx},{passive:true});window.addEventListener("pointerup",function(){down=false;el.classList.remove("drag")},{passive:true});el.addEventListener("click",function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)})();</script>
+
+<script>/*premium header menu*/(function(){
+var nav=document.getElementById("mainNav"),btn=document.getElementById("bMenu"),scrim=document.getElementById("navScrim");
+if(!nav||!btn)return;
+var links=[].slice.call(nav.querySelectorAll(".mnavL[data-sec]"));
+function bn(){return document.documentElement.lang==="bn"}
+function labels(){var b=bn();nav.querySelectorAll("[data-en]").forEach(function(e){e.textContent=b?e.dataset.bn:e.dataset.en});
+ btn.setAttribute("aria-label",b?"মেনু":"Menu");nav.setAttribute("aria-label",b?"প্রধান মেনু":"Main menu")}
+function open(v){document.body.classList.toggle("navOpen",v);btn.setAttribute("aria-expanded",v?"true":"false");scrim.hidden=!v;
+ if(v){var a=nav.querySelector(".mnavL.on")||links[0];if(a)a.focus({preventScroll:true})}else btn.focus({preventScroll:true})}
+btn.addEventListener("click",function(){open(!document.body.classList.contains("navOpen"))});
+scrim.addEventListener("click",function(){open(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("navOpen"))open(false)});
+nav.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a"))open(false)});
+/* smooth scroll with fixed-header offset (native smooth, no jank) */
+document.querySelectorAll('#topBar a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){
+ var id=a.getAttribute("href").slice(1),el=document.getElementById(id);if(!el)return;e.preventDefault();
+ var y=id==="home"?0:el.getBoundingClientRect().top+window.scrollY-84;
+ window.scrollTo({top:Math.max(0,y),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ history.replaceState(null,"","#"+id)})});
+/* active section: IntersectionObserver, no scroll listener */
+function setOn(id){links.forEach(function(a){var on=a.dataset.sec===id;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
+setOn("home");
+if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){
+ es.forEach(function(e){if(e.isIntersecting)setOn(e.target.id)})},{rootMargin:"-38% 0px -55% 0px",threshold:0});
+ links.forEach(function(a){var el=document.getElementById(a.dataset.sec);if(el)io.observe(el)})}
+/* language labels follow existing persisted BN/EN switch */
+labels();
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(labels,0)});
+new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+/* close drawer if resized to desktop inline */
+matchMedia("(min-width:1181px)").addEventListener&&matchMedia("(min-width:1181px)").addEventListener("change",function(m){if(m.matches&&document.body.classList.contains("navOpen")){document.body.classList.remove("navOpen");btn.setAttribute("aria-expanded","false");scrim.hidden=true}});
+})();</script>
 </body>
 </html>
