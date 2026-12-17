@@ -74,8 +74,28 @@ input[type=range]{accent-color:var(--g2);padding:0;border:0;background:transpare
 .note{font-size:13px;color:var(--mute);font-weight:600;line-height:1.65}
 .expForm{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.expForm .grow{flex:1;min-width:180px}.expAmt{width:130px}
 .expAdd{font:inherit;font-weight:800;cursor:pointer;border:none;border-radius:14px;padding:13px 22px;min-height:50px;background:linear-gradient(135deg,var(--g2),#0f5a2e);color:#fff8dd;box-shadow:0 12px 22px -12px rgba(15,90,46,.8)}
-.expQuick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .expQ{font:inherit;font-weight:700;cursor:pointer;border:1.5px dashed color-mix(in srgb,var(--gold) 65%,transparent);background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--ink);border-radius:99px;padding:9px 15px;min-height:42px}
+/* expense suggestions: dropdown under the field, not pills below (2026-12-18) */
+.exTitleWrap{position:relative}
+.expDrop{position:absolute;left:0;right:0;top:calc(100% + 7px);z-index:35;display:none;
+ flex-direction:column;gap:2px;padding:6px;border-radius:18px;
+ border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));
+ background:var(--surf);box-shadow:0 26px 50px -22px rgba(6,40,22,.55);
+ max-height:288px;overflow:auto;overscroll-behavior:contain}
+.exTitleWrap.open .expDrop{display:flex;animation:expDropIn .18s ease both}
+@keyframes expDropIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.expDrop .expQ{display:flex;align-items:center;justify-content:space-between;gap:12px;
+ width:100%;text-align:left;border:none;background:transparent;border-radius:13px;
+ padding:11px 13px;min-height:46px}
+.expDrop .expQ b{font-weight:700;overflow-wrap:anywhere}
+.expDrop .expQ span{flex:none;font-weight:800;color:var(--g);
+ background:color-mix(in srgb,var(--gold) 22%,transparent);
+ border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+ border-radius:99px;padding:3px 10px;font-size:13px}
+.expDrop .expQ:hover,.expDrop .expQ:focus-visible{
+ background:color-mix(in srgb,var(--gold) 16%,transparent);outline:none}
+.expDrop .expQ[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.exTitleWrap.open .expDrop{animation:none}}
 .expList{list-style:none;margin:16px 0 0;padding:0}
 .expRow{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:16px;margin-top:8px;background:color-mix(in srgb,var(--surf) 82%,var(--bg))}
 .expRow b{flex:1;min-width:0;overflow-wrap:anywhere}.expRow span{font-weight:800;white-space:nowrap}
@@ -405,7 +425,6 @@ html[data-theme=dark] .ledChip{color:#ffe9a8}
  background:linear-gradient(155deg,color-mix(in srgb,var(--surf) 93%,var(--gold)),var(--surf))}
 .ledCard .expList{margin-top:12px;display:grid;gap:10px}
 .ledCard .expRow{margin-top:0;border-radius:18px}
-.ledCard .expQuick{margin:2px 0 12px}
 .doneBox{border-radius:20px;background:linear-gradient(155deg,color-mix(in srgb,var(--surf) 90%,var(--gold)),var(--surf))}
 .doneBox.on{background:linear-gradient(155deg,rgba(27,138,71,.18),rgba(245,196,67,.12))}
 @media(max-width:640px){
@@ -1056,11 +1075,16 @@ function ledgerHtml(x){
  +'<hr class="ledDivider">'
  +sub("🧾 "+x.exT2,c.exps.length)
  +'<form class="ledForm wrap" id="expForm2">'
- +'<label class="grow"><span>'+x.exTitle+'</span><input type="text" id="exTitle" maxlength="50" autocomplete="off"></label>'
+ +'<label class="grow exTitleWrap" id="exTitleWrap"><span>'+x.exTitle+'</span>'
+ +'<input type="text" id="exTitle" maxlength="50" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="expDrop">'
+ +((cfg.quickFares||[]).length?'<span class="expDrop" id="expDrop" role="listbox">'
+   +(cfg.quickFares||[]).map(function(q,i){
+     return '<button type="button" class="expQ" role="option" data-exq="'+i+'"><b>'
+      +esc(lang==="bn"?(q.bn||q.en):(q.en||q.bn))+'</b><span>'+money(q.amt)+'</span></button>'}).join("")
+   +'</span>':"")
+ +'</label>'
  +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="exAmt2" min="1" inputmode="numeric"></label>'
  +'<button type="submit" class="expAdd">'+x.exAdd2+'</button></form>'
- +'<div class="expQuick">'+(cfg.quickFares||[]).map(function(q,i){
-   return '<button type="button" class="expQ" data-exq="'+i+'">'+esc(lang==="bn"?(q.bn||q.en):(q.en||q.bn))+" · "+money(q.amt)+"</button>"}).join("")+"</div>"
  +(passExpenses().length?'<ul class="expList">'+passExpenses().map(function(pe){
    return '<li class="expRow auto"><b>🎫 '+x.autoPass+' · '+esc((pe.pass.fromCode||"")+" → "+(pe.pass.toCode||""))
    +'</b><span>'+money(pe.amt)+'</span></li>'}).join("")+'</ul>':"")
@@ -1396,7 +1420,31 @@ document.getElementById("panels").addEventListener("change",function(e){
    cfg.travellers.push(tv)}
   tv.photo=url;markDirty();render();toast(t().photoOk);
  }).catch(function(){toast(t().photoBad)})});
+/* expense suggestion dropdown: opens on field focus/click only */
+function setExpDrop(open){
+ var w=document.getElementById("exTitleWrap"),ti=document.getElementById("exTitle");
+ if(!w||!document.getElementById("expDrop"))return;
+ w.classList.toggle("open",!!open);
+ if(ti)ti.setAttribute("aria-expanded",open?"true":"false")}
+function filterExpDrop(){
+ var ti=document.getElementById("exTitle"),drop=document.getElementById("expDrop");
+ if(!ti||!drop)return;
+ var v=ti.value.trim().toLowerCase(),any=false;
+ drop.querySelectorAll("[data-exq]").forEach(function(b){
+  var show=!v||b.textContent.toLowerCase().indexOf(v)>-1;
+  b.hidden=!show;if(show)any=true});
+ setExpDrop(any)}
+document.getElementById("panels").addEventListener("focusin",function(e){
+ if(e.target.id==="exTitle")filterExpDrop()});
+document.getElementById("panels").addEventListener("input",function(e){
+ if(e.target.id==="exTitle")filterExpDrop()});
+document.addEventListener("click",function(e){
+ var w=document.getElementById("exTitleWrap");
+ if(w&&!w.contains(e.target))setExpDrop(false)});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape")setExpDrop(false)});
 document.getElementById("panels").addEventListener("click",function(e){
+ if(e.target.id==="exTitle"){filterExpDrop();return}
  if(e.target.closest("#travPhotoBtn,#travPhotoPickBtn")){
   var tpf=document.getElementById("travPhotoFile");if(tpf)tpf.click();return}
  if(e.target.closest("#travPhotoClear")){
@@ -1413,7 +1461,8 @@ document.getElementById("panels").addEventListener("click",function(e){
   if(f){var ti=document.getElementById("exTitle"),ai=document.getElementById("exAmt2");
    if(ti){ti.value=lang==="bn"?(f.bn||f.en):(f.en||f.bn);
     ti.dataset.titleBn=f.bn||"";ti.dataset.titleEn=f.en||""}
-   if(ai){ai.value=f.amt;ai.focus();ai.select()}}return}
+   if(ai){ai.value=f.amt;ai.focus();ai.select()}
+   setExpDrop(false)}return}
  normCfg();
  var md=e.target.closest("[data-memdel]");
  if(md){if(confirm(t().memDelAsk)){
