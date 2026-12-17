@@ -184,6 +184,7 @@ labels();document.addEventListener("click",function(e){if(e.target.closest&&e.ta
 </div></section>
 <section id="mapSec" data-view="journey" aria-labelledby="mapT"><h2 class="s rv" id="mapT"></h2><p class="sub rv" id="mapS"></p>
 <div class="mapCard rv"><div id="routeMap" role="application" aria-label="Route map"></div>
+<div id="mapFullRoute"></div>
 <p class="mapInfo" id="mapInfo" aria-live="polite"></p><div class="mapLegend" id="mapLegend"></div>
 <p class="mapNote" id="mapNote"></p></div></section>
 <script>
@@ -551,9 +552,18 @@ function gDir(o,d,w){return "https://www.google.com/maps/dir/?api=1&origin="+enc
 function loc(s,prev){var q=MQ[s.i],o=prev?MQ[prev.i]:ST_Q,b=lang==="bn";
  return '<div class="loc"><a class="locb p" href="'+gSearch(q)+'" target="_blank" rel="noopener noreferrer"><span class="pin">'+PIN+'</span><span>'+(b?"গুগল ম্যাপ":"Google Maps")+'</span>'+ARW+'</a><a class="locb s" href="'+gDir(o,q)+'" target="_blank" rel="noopener noreferrer"><span>'+(b?"রুট":"Directions")+'</span>'+ARW+'</a></div>'}
 function locMini(q){return '<a class="locmini" href="'+gSearch(q)+'" target="_blank" rel="noopener noreferrer">'+PIN+'<span>'+(lang==="bn"?"ম্যাপ":"Map")+'</span></a>'}
-function fullRoute(t){var all=t.stops.map(function(x){return MQ[x.i]}).join("|"),b=lang==="bn",el=$("fullRoute");
+/* Full route: station -> 8 waypoints in plan order -> Dharmasagar (destination).
+   Origin and destination must differ, otherwise Google Maps collapses the
+   multi-stop route and shows only a single leg. */
+var FULL_WP=["w","p","u","s","m","n","r","i2"];
+function fullRouteUrl(){return gDir(ST_Q,MQ.d,FULL_WP.map(function(k){return MQ[k]}).join("|"))}
+function fullRoute(t){var b=lang==="bn",url=fullRouteUrl(),el=$("fullRoute");
  if(!el){el=document.createElement("div");el.id="fullRoute";el.className="fullroute";$("strip").parentNode.insertBefore(el,$("strip").nextSibling)}
- el.innerHTML='<div class="frt"><span class="pin">'+PIN+'</span><div><b>'+(b?"পুরো রুট, গুগল ম্যাপে":"Full route on Google Maps")+'</b></div></div><a class="locb p" href="'+gDir(ST_Q,ST_Q,all)+'" target="_blank" rel="noopener noreferrer"><span>'+(b?"খুলুন":"Open")+'</span>'+ARW+'</a>'}
+ var title=b?"গুগল ম্যাপে পুরো রুট খুলুন":"Open full route in Google Maps";
+ var sub=b?"কুমিল্লা স্টেশন থেকে ধর্মসাগর · সব ৯টি জায়গা একসঙ্গে":"Cumilla Station to Dharmasagar · all 9 places together";
+ el.innerHTML='<div class="frt"><span class="pin">'+PIN+'</span><div><b>'+title+'</b><small>'+sub+'</small></div></div><a class="locb p gfull" href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="'+title+'"><span class="pin">'+PIN+'</span><span>'+(b?"পুরো রুট খুলুন":"Open full route")+'</span>'+ARW+'</a>';
+ var mel=$("mapFullRoute");
+ if(mel)mel.innerHTML='<a class="locb p gfull gfull-wide" href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="'+title+'"><span class="pin">'+PIN+'</span><span class="gfull-tx"><b>'+title+'</b><small>'+sub+'</small></span>'+ARW+'</a>'}
 function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
 function money(n){var s=n.toLocaleString("en-US");return lang==="bn"?bn(s)+" টাকা":"৳"+s}
 function tbl(r){return '<table class="tt">'+r.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join("")+'</table>'}
