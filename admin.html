@@ -249,10 +249,44 @@ header .tab:first-child{margin-left:auto}header .tab:last-child{margin-right:aut
   -webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);mask-image:linear-gradient(90deg,#000 93%,transparent)}
  header .tab{min-height:44px;padding:9px 14px;font-size:14.5px}
 }
+
+/* hamburger menu (2026-12-17): 3-line button, vertical menu below */
+html{scroll-padding-top:84px}
+.menuBtn{width:46px;height:46px;flex:none;border-radius:15px;border:1px solid rgba(245,196,67,.65);
+ background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.06));cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 24px -14px rgba(0,0,0,.8);transition:.2s}
+.menuBtn:hover{background:linear-gradient(160deg,rgba(255,233,168,.35),rgba(255,255,255,.08))}
+.menuBtn span{display:block;width:21px;height:2.6px;border-radius:99px;background:#ffe9a8;transition:.28s cubic-bezier(.4,0,.2,1)}
+.menuBtn.open span:nth-child(1){transform:translateY(7.6px) rotate(45deg)}
+.menuBtn.open span:nth-child(2){opacity:0;transform:scaleX(.3)}
+.menuBtn.open span:nth-child(3){transform:translateY(-7.6px) rotate(-45deg)}
+.menuBtn:focus-visible{outline:3px solid rgba(245,196,67,.9);outline-offset:2px}
+header .tabs{display:none}
+header .tabs.open{display:flex;flex-direction:column;align-items:stretch;overflow:visible;
+ max-width:1060px;margin:10px auto 2px;padding:8px;gap:6px;border-radius:22px;
+ background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.06));
+ border:1px solid rgba(245,196,67,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 24px 44px -24px rgba(0,0,0,.85);
+ -webkit-mask-image:none;mask-image:none;animation:menuIn .3s cubic-bezier(.2,.9,.3,1) both}
+@keyframes menuIn{from{opacity:0;transform:translateY(-10px) scale(.99)}to{opacity:1;transform:none}}
+header .tabs.open .tab{width:100%;margin:0;min-height:52px;padding:12px 18px;border-radius:16px;
+ display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:16px}
+header .tabs.open .tab:after{content:"›";font-size:22px;line-height:1;opacity:.55;font-weight:800}
+header .tabs.open .tab.on:after{content:"✓";font-size:17px;opacity:1}
+header .tabs.open .tab:hover{transform:none}
+@media(max-width:640px){
+ html{scroll-padding-top:72px}
+ .logo{display:none}
+ .menuBtn{width:44px;height:44px;border-radius:14px}
+ header .tabs.open{margin-top:8px;padding:7px;border-radius:20px}
+ header .tabs.open .tab{min-height:52px;font-size:15.5px;padding:12px 16px}
+}
+@media(prefers-reduced-motion:reduce){header .tabs.open{animation:none}.menuBtn span{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="hrow">
+<button class="menuBtn" id="menuBtn" type="button" aria-label="মেনু" aria-expanded="false" aria-controls="tabs"><span></span><span></span><span></span></button>
 <div class="logo">⚙</div>
 <div><h1 id="hTitle">অ্যাডমিন প্যানেল</h1><p class="sub" id="hSub">কুমিল্লা ভ্রমণ</p></div>
 <div class="sp"></div>
@@ -324,7 +358,7 @@ outDep:"প্রভাতী ছাড়বে (ঢাকা)",outArr:"কু�
 deadline:"ধর্মসাগর ছাড়ার ডেডলাইন",delayT:"দেরি (মিনিট)",
 onTime:"সময়মতো",placesT:"যাত্রাপথ",
 nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"থাকার সময় (মিনিট)",travel:"যেতে সময় (মিনিট)",skipAt:"দেরিতে বাদ (মিনিট)",
-fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"রুট ও পিনের রঙ",internal:"ভেতরের স্টপ",prayerT:"নামাজের সময়",packT:"প্যাকিং",routeT:"রুট ও মানচিত্র",
+fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"রুট ও পিনের রঙ",internal:"ভেতরের স্টপ",prayerT:"নামাজের সময়",packT:"প্যাকিং",packLine:"প্রতি লাইনে একটি",routeT:"রুট ও মানচিত্র",
 items:"বাজেটের ভাগ",quick:"দ্রুত খরচ বাটন",sum:"ভাগগুলোর যোগফল",
 expT:"খরচ হিসাব",
 expNameL:"খরচের নাম",expAmtL:"টাকা",expAdd:"＋ যোগ করুন",expDel:"মুছুন",expEmpty:"কোনো খরচ নেই।",
@@ -364,7 +398,7 @@ outDep:"Provati departs (Dhaka)",outArr:"Arrives Cumilla",retDep:"Godhuli depart
 deadline:"Leave Dharmasagar deadline",delayT:"Delay (minutes)",
 onTime:"On time",placesT:"Journey",
 nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"Stay (minutes)",travel:"Travel (minutes)",skipAt:"Skip when late (min)",
-fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"Route & pin colour",internal:"Internal stop",prayerT:"Prayer times",packT:"Packing",routeT:"Route & map",
+fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"Route & pin colour",internal:"Internal stop",prayerT:"Prayer times",packT:"Packing",packLine:"Bangla — one per line",routeT:"Route & map",
 items:"Budget breakdown",quick:"Quick expense buttons",sum:"Breakdown total",
 expT:"Expense tracker",
 expNameL:"Expense name",expAmtL:"Amount ৳",expAdd:"＋ Add",expDel:"Delete",expEmpty:"No expenses.",
@@ -531,8 +565,33 @@ function fillSingle(obj,base,kind){
  var bn=obj[base+"Bn"],en=obj[base+"En"];
  if(bn&&en&&I18N.hasBn(bn)&&!I18N.hasBn(en))return Promise.resolve();
  return setVariants(obj,base,orig,kind)}
+function packingSyncEn(v){
+ return v.split(/\r?\n/).map(function(l){return l.trim()?I18N.bothSync(l,"text").en:""}).join("\n")}
+function schedulePacking(v){
+ /* Bangla is the only input; English is derived, never typed. Instant
+    dictionary version first, online translation refines it. Stale
+    results are dropped so fast typing / saving cannot revert the list. */
+ cfg.packingBn=v;
+ if(!v.trim()){cfg.packingEn="";clearTimeout(autoTimers.packing);autoSeq.packing=(autoSeq.packing||0)+1;return}
+ if(I18N)cfg.packingEn=packingSyncEn(v);
+ var seq=(autoSeq.packing=(autoSeq.packing||0)+1);
+ scheduleAuto("packing",function(){
+  if(autoSeq.packing!==seq||cfg.packingBn!==v||!I18N)return;
+  I18N.translate(v,"en","text").then(function(en){
+   if(autoSeq.packing===seq&&cfg.packingBn===v){cfg.packingEn=en;markDirty()}
+  }).catch(function(){
+   if(autoSeq.packing===seq&&cfg.packingBn===v)cfg.packingEn=packingSyncEn(v)})})}
+function fillPacking(){
+ clearTimeout(autoTimers.packing);autoSeq.packing=(autoSeq.packing||0)+1;
+ normCfg();var src=cfg.packingBn||"";
+ if(!src.trim()){cfg.packingEn="";return Promise.resolve()}
+ if(!I18N)return Promise.resolve();
+ return I18N.translate(src,"en","text").then(function(en){
+  if(cfg.packingBn!==src)return fillPacking();
+  cfg.packingEn=en}).catch(function(){
+  if(cfg.packingBn===src)cfg.packingEn=packingSyncEn(src)})}
 function fillAllTranslations(){
- normCfg();var jobs=[];
+ normCfg();var jobs=[fillPacking()];
  (cfg.places||[]).forEach(function(pl){
   jobs.push(fillPair(pl,"bn","en","place"));
   ["fare","routeFare","entry","how","warn","desc","hist"].forEach(function(b){jobs.push(fillPair(pl,b+"Bn",b+"En","text"))})});
@@ -763,9 +822,7 @@ function render(){
  document.getElementById("saveBtn").textContent=x.save;
  document.getElementById("tabs").innerHTML=x.tabs.map(function(s,i){
   return '<button type="button" class="tab'+(i===tab?" on":"")+'" data-tab="'+i+'">'+s+"</button>"}).join("");
- if(window.__admTab!==tab){window.__admTab=tab;
-  var tb2=document.getElementById("tabs"),at=document.querySelector('#tabs .tab.on');
-  if(at&&tb2)tb2.scrollTo({left:Math.max(0,at.offsetLeft-(tb2.clientWidth-at.clientWidth)/2),behavior:"smooth"})}
+ document.getElementById("menuBtn").setAttribute("aria-label",lang==="bn"?"মেনু":"Menu");
  var P=document.getElementById("panels"),h="";
  if(tab===0){
   h='<section class="card"><h3>'+x.textsT+'</h3>'
@@ -827,10 +884,9 @@ function render(){
    +'<label><span>মাগরিব পরিকল্পনা</span><textarea data-path="prayer.maghribPlanBn">'+esc(cfg.prayer.maghribPlanBn)+'</textarea></label>'
    +'<label><span>Maghrib plan</span><textarea data-path="prayer.maghribPlanEn">'+esc(cfg.prayer.maghribPlanEn)+'</textarea></label>'
    +'</div></section>'
-   +'<section class="card"><h3>'+x.packT+'</h3><div class="grid">'
-   +'<label><span>বাংলা — প্রতি লাইনে একটি</span><textarea rows="13" data-path="packingBn">'+esc(cfg.packingBn)+'</textarea></label>'
-   +'<label><span>English — one per line</span><textarea rows="13" data-path="packingEn">'+esc(cfg.packingEn)+'</textarea></label>'
-   +'</div></section>';
+   +'<section class="card"><h3>'+x.packT+'</h3>'
+   +'<label><span>'+x.packLine+'</span><textarea rows="14" data-path="packingBn">'+esc(cfg.packingBn)+'</textarea></label>'
+   +'</section>';
  }else if(tab===5){
   h=ledgerHtml(x);
  }else{
@@ -854,6 +910,7 @@ document.getElementById("panels").addEventListener("input",function(e){
   if(el.type==="number")v=Math.max(0,+v||0);
   setPath(el.dataset.path,v);markDirty();normCfg();
   if(el.dataset.path==="texts.noticeBn")cfg.texts.noticeEn=v; /* Bangla only */
+  if(el.dataset.path==="packingBn")schedulePacking(v); /* Bangla in, English auto */
   var dv=document.getElementById("delayVal");
   if(dv&&el.dataset.path==="train.delay"){dv.textContent=cfg.train.delay?num(cfg.train.delay)+" "+t().min:t().onTime;
    var r=document.getElementById("delayRange");if(r)r.value=Math.min(180,cfg.train.delay)}
@@ -980,8 +1037,20 @@ document.getElementById("importFile").addEventListener("change",function(e){
    markDirty();render();toast(t().importOk)}
   catch(err){toast(t().importBad)}});
  e.target.value=""});
+function setMenu(open){
+ document.getElementById("tabs").classList.toggle("open",open);
+ var mb=document.getElementById("menuBtn");
+ mb.classList.toggle("open",open);mb.setAttribute("aria-expanded",open?"true":"false")}
+document.getElementById("menuBtn").addEventListener("click",function(e){
+ e.stopPropagation();setMenu(!document.getElementById("tabs").classList.contains("open"))});
+document.addEventListener("click",function(e){
+ var hd=document.querySelector("header");
+ if(hd&&!hd.contains(e.target))setMenu(false)});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&document.getElementById("tabs").classList.contains("open")){
+  setMenu(false);document.getElementById("menuBtn").focus()}});
 document.getElementById("tabs").addEventListener("click",function(e){
- var b=e.target.closest("[data-tab]");if(!b)return;tab=+b.dataset.tab;render();
+ var b=e.target.closest("[data-tab]");if(!b)return;tab=+b.dataset.tab;setMenu(false);render();
  var hd=document.querySelector("header"),pn=document.getElementById("panels");
  window.scrollTo({top:Math.max(0,pn.getBoundingClientRect().top+window.scrollY-(hd?hd.offsetHeight:0)-10),behavior:"smooth"})});
 function setLang(l){lang=l;try{localStorage.setItem("cumilla-lang",l)}catch(e){}render()}
