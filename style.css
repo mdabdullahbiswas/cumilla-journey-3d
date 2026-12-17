@@ -1913,3 +1913,27 @@ html[lang=bn] .al-stub-f dt{font-size:9px}
  #stops .sign{font-size:19px}
  #stops .loc .locb{font-size:13px}
 }
+
+/* ===== Notice bar: sticky under header, no background band (2026-12-17) ===== */
+/* Flush full-width ticker attached to the fixed header — the only space it
+   takes is its own height; no cream section behind/around it. It stays
+   pinned while the page scrolls beneath it. */
+:root{--barH:71px}
+@media(max-width:720px){:root{--barH:58px}}
+#topBar{z-index:47}
+#adminNotice{
+ position:sticky;
+ top:calc(env(safe-area-inset-top,0px) + var(--barH));
+ z-index:45;
+ margin:var(--barH) 0 0;
+ height:46px;
+ border-radius:0;border-left:0;border-right:0;border-top:0;
+ box-shadow:0 14px 26px -18px rgba(6,33,15,.55),inset 0 1px 0 color-mix(in srgb,var(--gold) 35%,transparent);
+}
+body:has(#adminNotice:not([hidden])) .hero{padding-top:30px}
+body:has(#adminNotice:not([hidden])) section,
+body:has(#adminNotice:not([hidden])) [id]{scroll-margin-top:calc(var(--barH) + 58px)}
+@media(max-width:640px){
+ #adminNotice{margin:var(--barH) 0 0;height:46px;border-radius:0}
+ body:has(#adminNotice:not([hidden])) .hero{padding-top:26px}
+}
