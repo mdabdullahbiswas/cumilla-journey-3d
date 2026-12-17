@@ -469,7 +469,7 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){P.classList.add("in");io.disconnect()}},{threshold:.35});io.observe(P)}else P.classList.add("in");
 })();
 </script>
-<section id="packing"><h2 class="s rv" id="pT"></h2><p class="sub rv" id="pS"></p><ul class="pack" id="pack"></ul></section>
+<section id="packing"><h2 class="s rv" id="pT"></h2><ul class="pack" id="pack"></ul></section>
 <section id="bgSec"><h2 class="s" id="bgT"></h2><div class="bgx" id="bgCard"><div id="bgL"></div></div></section>
 
 <script>
@@ -478,14 +478,12 @@ var CFG=window.CUMILLA_CFG||{};
 var last="";
 var T={en:{h:"Trip accounts",
  travellers:"Travellers",collected:"Total collected",spent:"Total spent",balance:"Balance in hand",minus:"Minus — more spent than collected",
- whoPaid:"Who paid how much",paidIn:"Paid in total",dep:"Deposited",own:"Paid from own pocket",expenses:"Expenses",
- by:"by",fund:"From the fund",autoPass:"Train ticket",shareEach:"Share each",settlement:"Final settlement — trip completed",
+ whoPaid:"Who paid how much",paidIn:"Paid in total",expenses:"Expenses",autoPass:"Train ticket",shareEach:"Share each",settlement:"Final settlement — trip completed",
  refund:"Gets back ",owes:"Owes ",settled:"Settled",completed:"✓ Trip completed",notYet:"Accounts are live. Final who-owes / who-gets-back shows when the trip is marked completed.",
  empty:"Travellers, payments and expenses added in the admin panel will show here live for everyone."},
 bn:{h:"ভ্রমণের হিসাব",
  travellers:"যাত্রী",collected:"মোট জমা",spent:"মোট খরচ",balance:"হাতে আছে",minus:"মাইনাস — জমার চেয়ে খরচ বেশি",
- whoPaid:"কে কত টাকা দিয়েছেন",paidIn:"মোট দিয়েছেন",dep:"জমা",own:"নিজের পকেট থেকে",expenses:"কোথায় কত খরচ",
- by:"খরচ করেছেন",fund:"ফান্ড থেকে",autoPass:"ট্রেনের টিকিট",shareEach:"জনপ্রতি ভাগ",settlement:"শেষ হিসাব — ভ্রমণ সম্পন্ন",
+ whoPaid:"কে কত টাকা দিয়েছেন",paidIn:"মোট দিয়েছেন",expenses:"কোথায় কত খরচ",autoPass:"ট্রেনের টিকিট",shareEach:"জনপ্রতি ভাগ",settlement:"শেষ হিসাব — ভ্রমণ সম্পন্ন",
  refund:"ফেরত পাবেন ",owes:"দিতে হবে ",settled:"মেটানো",completed:"✓ ভ্রমণ সম্পন্ন",notYet:"হিসাব লাইভ চলছে। কে কত দেবেন আর কে কত ফেরত পাবেন — ভ্রমণ সম্পন্ন হলেই শেষ হিসাব দেখাবে।",
  empty:"অ্যাডমিন প্যানেলে যাত্রী, জমা আর খরচ যোগ করলেই এখানে সবার জন্য লাইভ দেখাবে।"}};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -514,12 +512,12 @@ function ledger(){
  var pays=(Array.isArray(CFG.payments)?CFG.payments:[]).filter(function(x){return x&&amt(x.amt)>0});
  var exps=(Array.isArray(CFG.expenses)?CFG.expenses:[]).filter(function(x){return x&&amt(x.amt)>0})
    .map(function(x){return{title:x.title||x.name||"—",titleBn:x.titleBn,titleEn:x.titleEn,
-     amt:amt(x.amt),by:x.by||"",byBn:x.byBn,byEn:x.byEn,at:x.at||"",own:!!x.own,auto:false}});
+     amt:amt(x.amt),by:x.by||"",byBn:x.byBn,byEn:x.byEn,at:x.at||"",legacyOwn:!!x.own,auto:false}});
  /* boarding pass fares count automatically — derived, never stored, so no double count.
     Demo passes are excluded; editing/deleting a pass updates/removes its expense. */
  (Array.isArray(CFG.passes)?CFG.passes:[]).forEach(function(p){
   if(!p||p.demo)return;var f=amt(p.fare);if(f<=0)return;
-  exps.push({title:null,pass:p,amt:f,by:p.name||"",byBn:p.nameBn,byEn:p.nameEn,at:p.date||"",own:false,auto:true})});
+  exps.push({title:null,pass:p,amt:f,by:p.name||"",byBn:p.nameBn,byEn:p.nameEn,at:p.date||"",auto:true})});
  var names=[],seen={};
  function addName(obj,base){var nm=obj&&(obj[base]||obj[base+"Bn"]||obj[base+"En"]);if(!nm)return;
   var k=nameKey(obj,base)||String(nm).toLowerCase().trim();
@@ -538,17 +536,21 @@ function ledger(){
  (Array.isArray(CFG.expenses)?CFG.expenses:[]).forEach(function(x){addName(x,"by")});
  exps.forEach(function(x){addName(x,"by")});
  var collected=sum(pays,function(x){return amt(x.amt)});
- var ownTotal=sum(exps.filter(function(x){return x.own}),function(x){return x.amt});
- var fundExp=sum(exps.filter(function(x){return !x.own}),function(x){return x.amt});
+ /* Legacy only: expenses saved before the own-pocket option was removed may
+    carry own:true. They were never taken from the collected fund and were
+    credited to whoever spent them, so keep that exact treatment for old
+    rows or every total (balance, paid, settlement) would shift. New
+    expenses are always fund expenses. No own-pocket label is shown. */
+ var fundExp=sum(exps.filter(function(x){return !x.legacyOwn}),function(x){return x.amt});
  var totalExp=sum(exps,function(x){return x.amt});
  var balance=collected-fundExp;
  var n=Math.max(1,names.length),share=totalExp/n;
  var rows=names.map(function(person){
   var dep=sum(pays.filter(function(x){return nameKey(x,"name")===person.key}),function(x){return amt(x.amt)});
-  var own=sum(exps.filter(function(x){return x.own&&nameKey(x,"by")===person.key}),function(x){return x.amt});
-  var paid=dep+own;return{photo:person.photo,name:person.name,nameBn:person.nameBn,nameEn:person.nameEn,
-   dep:dep,own:own,paid:paid,net:paid-share}});
- return{trav:trav,pays:pays,exps:exps,names:names,collected:collected,ownTotal:ownTotal,
+  var legacyOwn=sum(exps.filter(function(x){return x.legacyOwn&&nameKey(x,"by")===person.key}),function(x){return x.amt});
+  var paid=dep+legacyOwn;return{photo:person.photo,name:person.name,nameBn:person.nameBn,nameEn:person.nameEn,
+   dep:dep,paid:paid,net:paid-share}});
+ return{trav:trav,pays:pays,exps:exps,names:names,collected:collected,
   totalExp:totalExp,balance:balance,share:share,rows:rows,
   completed:!!CFG.tripCompleted,has:names.length||pays.length||exps.length}}
 window.__cumillaLedger=ledger;
@@ -573,8 +575,7 @@ function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=fu
    else chip='<span class="bgx-chip">'+fm(r.paid,b)+'</span>';
    var w=c.share>0?Math.min(100,Math.round(r.paid/c.share*100)):(r.paid>0?100:0);
    var rname=dispV(r,"name",b);
-   var sub=(r.own?t.dep+' '+fm(r.dep,b)+' · '+t.own+' '+fm(r.own,b):'')
-    +(c.completed?(r.own?' · ':'')+t.shareEach+' '+fm(c.share,b):'');
+   var sub=c.completed?t.shareEach+' '+fm(c.share,b):'';
    return'<li>'+avatar(r.photo,rname)+'<div><b>'+esc(rname)+'</b>'
     +(sub?'<small>'+sub+'</small>':'')+'</div>'+chip
     +'<div class="bgx-tr" aria-hidden="true"><i style="width:'+w+'%"></i></div></li>'}).join("")+'</ul>';
@@ -651,7 +652,7 @@ chips:[["Date","Thu, 24 Dec 2026"],["Per person","৳900 (excl. food)",1]],
 bpT:"Boarding pass",from:"Dhaka · Kamalapur",to:"Cumilla",dep:"Departs 7:45 AM",arr:"Arrives 10:51 AM",tr:"[704] · S_CHAIR",fare:"Total fare ৳540 · 2 seats",
 tkBrand:"BANGLADESH RAILWAY",tkSub:"E-TICKET · BOARDING PASS",tkDate:"Thu, 24 Dec 2026",tkTrainL:"Train",tkTrain:"Mahanagar Provati [704]",tkClassL:"Class",tkClass:"S_CHAIR · Shovon Chair",tkCoachL:"Coach",tkSeatL:"Seat",tkFareL:"Fare",tkFareB:"2 seats · Tk 270 per person",tkFareT:"Tk 540",tkDurL:"Journey",tkFromL:"From",tkToL:"To",tkNote:"Carry your NID or photo ID while travelling.",tOut:"Outbound times · Mahanagar Provati",tBack:"Return times · Mahanagar Godhuli",
 rT:"The journey",rS:"",
-pT:"What to bring",pS:"Tick each item as you pack. Mornings are cold and foggy, afternoons are warm.",fT:"Safe travels.",
+pT:"What to bring",pS:"",fT:"Safe travels.",
 stops:[
 {n:"Mainamati War Cemetery",h:"CNG · ≈9 km from station",r:"Fare ৳25–40/person · reserve ৳150–200",d:"Second World War graves, kept in quiet green grounds.",a:["hot","⚠","Thu closes 12:00 PM · train 30m+ late = skip"],m:["11:20–11:50 AM","30 min"],f:"Free",i:"w"},
 {n:"Rani Mainamati’s Palace",h:"Auto/rickshaw · ≈1.2–3 km",r:"Fare ৳10–20/person",d:"Palace ruins on a hill. Short climb on foot.",a:["warn","◐","Train 30m+ late = skip, go to Comilla University & Lalmai Hill"],m:["12:00–12:25 PM","25 min"],f:"Free",i:"p"},
@@ -670,7 +671,7 @@ chips:[["তারিখ","বৃহস্পতিবার, ২৪ ডিস�
 bpT:"বোর্ডিং পাস",from:"ঢাকা · কমলাপুর",to:"কুমিল্লা",dep:"ছাড়বে সকাল ৭:৪৫",arr:"পৌঁছাবে সকাল ১০:৫১",tr:"[৭০৪] · শো.চেয়ার",fare:"মোট ভাড়া ৫৪০ টাকা · ২ আসন",
 tkBrand:"বাংলাদেশ রেলওয়ে",tkSub:"ই-টিকিট · বোর্ডিং পাস",tkDate:"বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬",tkTrainL:"ট্রেন",tkTrain:"মহানগর প্রভাতী [৭০৪]",tkClassL:"শ্রেণি",tkClass:"শো.চেয়ার (S_CHAIR)",tkCoachL:"কোচ",tkSeatL:"আসন",tkFareL:"ভাড়া",tkFareB:"২ আসন · জনপ্রতি ২৭০ টাকা",tkFareT:"৫৪০ টাকা",tkDurL:"যাত্রা",tkFromL:"থেকে",tkToL:"গন্তব্য",tkNote:"ভ্রমণের সময় এনআইডি বা ছবিসহ পরিচয়পত্র সঙ্গে রাখুন।",tOut:"যাওয়ার সময়সূচি · মহানগর প্রভাতী",tBack:"ফেরার সময়সূচি · মহানগর গোধূলি",
 rT:"যাত্রাপথ",rS:"",
-pT:"সঙ্গে নেবেন",pS:"গোছানো হলে টিক দিন। সকালে ঠান্ডা ও কুয়াশা, দুপুরে রোদ।",fT:"ভ্রমণ শুভ হোক।",
+pT:"সঙ্গে নেবেন",pS:"",fT:"ভ্রমণ শুভ হোক।",
 stops:[
 {n:"ময়নামতি ওয়ার সিমেট্রি",h:"সিএনজি · স্টেশন থেকে প্রায় ৯ কিমি",r:"ভাড়া জনপ্রতি ২৫–৪০ টাকা · রিজার্ভ ১৫০–২০০ টাকা",d:"দ্বিতীয় বিশ্বযুদ্ধের সমাধিক্ষেত্র, শান্ত সবুজে ঘেরা।",a:["hot","⚠","বৃহস্পতিবার দুপুর ১২টায় বন্ধ · ট্রেন ৩০+ মিনিট দেরি = বাদ"],m:["সকাল ১১:২০–১১:৫০","৩০ মিনিট"],f:"প্রবেশ ফ্রি",i:"w"},
 {n:"রাণী ময়নামতির প্রাসাদ",h:"অটো/রিকশা · প্রায় ১.২–৩ কিমি",r:"ভাড়া জনপ্রতি ১০–২০ টাকা",d:"পাহাড়ের ওপর প্রাসাদের ধ্বংসাবশেষ। হেঁটে উঠতে হবে।",a:["warn","◐","ট্রেন ৩০+ মিনিট দেরি = বাদ, কুমিল্লা বিশ্ববিদ্যালয় ও লালমাই পাহাড়ে যান"],m:["দুপুর ১২:০০–১২:২৫","২৫ মিনিট"],f:"প্রবেশ ফ্রি",i:"p"},
@@ -957,7 +958,7 @@ document.addEventListener("keydown",function(e){
 });
 function render(){var t=D[lang];document.documentElement.lang=lang;document.title=lang==="en"?"Cumilla · Day Trip":"কুমিল্লা · ভ্রমণ";
 $("bEN").setAttribute("aria-pressed",lang==="en");$("bBN").setAttribute("aria-pressed",lang==="bn");
-["logo","tag","h1","lead","bpT","rT","rS","pT","pS","fT"].forEach(function(k){$(k).textContent=t[k]});
+["logo","tag","h1","lead","bpT","rT","rS","pT","fT"].forEach(function(k){$(k).textContent=t[k]});
 if(window.heroLang)heroLang();
 $("chips").innerHTML=t.chips.map(function(c){return '<div class="chip'+(c[2]?' y':'')+'">'+c[0]+'<b>'+c[1]+'</b></div>'}).join("");
 var b_=lang==="bn";renderPasses(b_);
