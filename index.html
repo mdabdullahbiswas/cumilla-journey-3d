@@ -115,7 +115,7 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 <small class="wxSource" id="wxSource"></small>
 </div></section>
 <span id="train" class="anchorPt" aria-hidden="true"></span>
-<section id="bpSec"><h2 class="s rv" id="bpT"></h2><div id="passList"></div><p class="bpHint rv" id="bpHint"></p></section>
+<section id="bpSec"><h2 class="s rv" id="bpT"></h2><div id="passList"></div></section>
 <section id="trainHub" aria-labelledby="hubT"><h2 class="s rv" id="hubT"></h2><p class="sub rv" id="hubS"></p>
 <div class="hubCard rv">
 <div class="hubTabs" role="tablist" aria-label="Train"><button class="hubTab on" type="button" role="tab" aria-selected="true" aria-controls="panel-times" data-tab="times" id="tab-times"></button><button class="hubTab" type="button" role="tab" aria-selected="false" aria-controls="panel-track" data-tab="track" id="tab-track"></button><button class="hubTab" type="button" role="tab" aria-selected="false" aria-controls="panel-delay" data-tab="delay" id="tab-delay"></button></div>
@@ -813,7 +813,6 @@ function bpCard(p,i,b_,big){
 function renderPasses(b_){
  var list=bpList();
  $("passList").innerHTML=list.map(function(p,i){return bpCard(p,i,false,false)}).join("");
- $("bpHint").textContent=b_?"বোর্ডিং পাসে ট্যাপ করলে বড় করে দেখা যাবে, ভেতর থেকে শেয়ারও করা যাবে।":"Tap a boarding pass to view it large and share it from inside.";
  window.__bpList=list;window.__bpBn=b_;
 }
 
