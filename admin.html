@@ -424,25 +424,31 @@ html[data-theme=dark] .ledChip{color:#ffe9a8}
 @media(prefers-reduced-motion:reduce){.memBtn,.photoBtn{transition:none}}
 
 /* add traveller: photo + amount paid in the same form (2026-12-18) */
-.ledCard .travAddForm{display:grid;grid-template-columns:164px minmax(0,1fr) 172px auto;
+.ledCard .travAddForm{display:grid;grid-template-columns:72px minmax(0,1fr) 172px auto;
  align-items:end;gap:12px}
-.travPhotoPick{display:grid;grid-template-columns:58px auto;justify-items:start;align-items:center;
- column-gap:9px;row-gap:7px;min-width:0}
+.travPhotoPick{display:grid;grid-template-columns:1fr;justify-items:center;align-items:center;
+ row-gap:7px;min-width:0}
 .travPhotoPick>span{grid-column:1/-1;font-weight:700;font-size:13.5px;color:var(--mute)}
-.travPhotoActs{display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.travPhotoActs{display:flex;justify-content:center}
 .travPhotoActs .memBtn{min-height:36px;padding:6px 9px;font-size:12.5px;white-space:nowrap}
 .travPhotoActs .memBtn.danger{padding:6px 9px}
-.travPhotoPick .photoBtn:disabled,.travPhotoActs .memBtn:disabled{opacity:.5;cursor:wait}
+.travPhotoPick .photoBtn:disabled{opacity:.5;cursor:wait}
 .ledCard .travAddForm .travAmt{width:auto;min-width:0}
 .travAmt input{font-size:16px;font-weight:800}
 @media(max-width:640px){
  .ledCard .travAddForm{grid-template-columns:84px minmax(0,1fr);gap:10px 12px}
  .travPhotoPick{grid-row:1/3;grid-template-columns:1fr;justify-items:center;align-self:start}
  .travPhotoPick>span{grid-column:auto}
- .travPhotoActs{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;max-width:92px}
  .ledCard .travAddForm .grow,.ledCard .travAddForm .travAmt{min-width:0}
  .ledCard .travAddForm .expAdd{grid-column:1/-1}
 }
+/* new traveller form hidden until the + button beside the heading (2026-12-18) */
+.ledSub .travToggle{flex:none}
+.ledSub .travToggle[aria-expanded="true"]{color:#ffe9a8;border-color:rgba(245,196,67,.65);
+ background:linear-gradient(100deg,#072b17,#0f5a2e 55%,#1b8a47);box-shadow:0 12px 24px -14px rgba(7,43,23,.9)}
+.ledCard .travAddForm{animation:passIn .32s cubic-bezier(.2,.9,.3,1) both}
+@media(max-width:640px){.ledSub .travToggle{min-height:44px;padding:9px 13px}}
+@media(prefers-reduced-motion:reduce){.ledCard .travAddForm{animation:none}}
 
 /* accounts merged into one card: summary + members + add + expenses (2026-12-18) */
 .ledSub{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
@@ -660,6 +666,7 @@ var openPasses=new Set(); /* boarding passes start collapsed; Edit opens, new pa
 var openPlaces=new Set(); /* journey places start collapsed; Edit opens details */
 var openMembers=new Set(); /* member cards start collapsed; Edit opens details */
 var pendingTravPhoto=null,pendingTravName="",pendingTravAmt="",travPhotoBusy=false;
+var travFormOpen=false; /* new traveller form starts hidden; + button beside heading opens it */
 function captureTravDraft(){
  var n=document.getElementById("travName"),a=document.getElementById("travAmt");
  if(n)pendingTravName=n.value;
@@ -1051,8 +1058,6 @@ function ledgerHtml(x){
      +'<span class="ledBar" aria-hidden="true"><i style="width:'+w+'%"></i></span>'
      +'<div class="memActs">'
      +(src?'<span class="travSrc">'+esc(src)+'</span>':"")
-     +'<button type="button" class="memBtn" data-photo="'+esc(r.key)+'">'
-     +(r.photo?x.photoChange:x.photoAdd)+'</button>'
      +(tv&&tv.photo?'<button type="button" class="memBtn danger" data-photodel="'+ei+'">✕ '
        +x.photoDel+'</button>':"")
      +(tv?'<button type="button" class="memBtn danger memDelBtn" data-memdel="'+esc(r.key)
@@ -1060,23 +1065,24 @@ function ledgerHtml(x){
      +'</div></div>':"")
     +'</div>'}).join("")+'</div>'
   :'<p class="expEmpty">'+x.travEmpty+'</p>')
- /* add member: name + photo + amount paid in one form */
- +sub("➕ "+x.addTravT,null)
- +'<form class="ledForm travAddForm" id="travForm">'
+ /* add member: heading + toggle button; form hidden until + is tapped */
+ +'<div class="ledSub"><h4>➕ '+x.addTravT+'</h4>'
+ +'<button type="button" class="passEdit travToggle" id="travToggle" aria-expanded="'
+ +(travFormOpen?"true":"false")+'" aria-controls="travForm">'
+ +(travFormOpen?x.passClose:x.travAdd)+'</button></div>'
+ +(travFormOpen?'<form class="ledForm travAddForm" id="travForm">'
  +'<div class="travPhotoPick"><span>'+x.travPhoto+'</span>'
  +'<button type="button" class="photoBtn'+(pendingTravPhoto?" has":"")+'" id="travPhotoBtn"'
  +(travPhotoBusy?" disabled":"")+' aria-label="'+esc((pendingTravPhoto?x.photoChange:x.photoAdd)+" · "+x.travPh)+'">'
  +avatarHtml(pendingTravPhoto,pendingTravName,"ledAv big")
  +'<span class="photoCam" aria-hidden="true">📷</span></button>'
- +'<div class="travPhotoActs"><button type="button" class="memBtn" id="travPhotoPickBtn"'
- +(travPhotoBusy?" disabled":"")+'>'+(pendingTravPhoto?x.photoChange:x.photoAdd)+'</button>'
- +(pendingTravPhoto?'<button type="button" class="memBtn danger" id="travPhotoClear" aria-label="'+esc(x.photoDel)+'">✕</button>':"")
- +'</div><input type="file" id="travPhotoFile" accept="image/*" hidden></div>'
+ +(pendingTravPhoto?'<div class="travPhotoActs"><button type="button" class="memBtn danger" id="travPhotoClear" aria-label="'+esc(x.photoDel)+'">✕</button></div>':"")
+ +'<input type="file" id="travPhotoFile" accept="image/*" hidden></div>'
  +'<label class="grow"><span>'+x.travPh+'</span>'
  +'<input type="text" id="travName" maxlength="40" autocomplete="off" value="'+esc(pendingTravName)+'"></label>'
  +'<label class="expAmt travAmt"><span>'+x.travPaid+'</span>'
  +'<input type="number" id="travAmt" min="0" step="1" inputmode="numeric" placeholder="0" value="'+esc(pendingTravAmt)+'"></label>'
- +'<button type="submit" class="expAdd"'+(travPhotoBusy?" disabled":"")+'>'+x.travAdd+'</button></form>'
+ +'<button type="submit" class="expAdd"'+(travPhotoBusy?" disabled":"")+'>'+x.travAdd+'</button></form>':"")
  /* expenses */
  +'<hr class="ledDivider">'
  +sub("🧾 "+x.exT2,c.exps.length)
@@ -1388,7 +1394,7 @@ document.getElementById("panels").addEventListener("change",function(e){
   if(!tf)return;
   if(!/^image\//.test(tf.type||"")){toast(t().photoBad);return}
   travPhotoBusy=true;
-  ["travPhotoBtn","travPhotoPickBtn"].forEach(function(id){
+  ["travPhotoBtn"].forEach(function(id){
    var b=document.getElementById(id);if(b)b.disabled=true});
   var sb=document.querySelector("#travForm .expAdd");if(sb)sb.disabled=true;
   compressPhoto(tf).then(function(url){
@@ -1419,11 +1425,16 @@ document.getElementById("panels").addEventListener("change",function(e){
   tv.photo=url;markDirty();render();toast(t().photoOk);
  }).catch(function(){toast(t().photoBad)})});
 document.getElementById("panels").addEventListener("click",function(e){
- if(e.target.closest("#travPhotoBtn,#travPhotoPickBtn")){
+ if(e.target.closest("#travToggle")){
+  captureTravDraft(); /* typed name/amount survive closing and reopening */
+  travFormOpen=!travFormOpen;render();
+  var tf=document.getElementById(travFormOpen?"travName":"travToggle");
+  if(tf)tf.focus();return}
+ if(e.target.closest("#travPhotoBtn")){
   var tpf=document.getElementById("travPhotoFile");if(tpf)tpf.click();return}
  if(e.target.closest("#travPhotoClear")){
   captureTravDraft();pendingTravPhoto=null;render();
-  var cb=document.getElementById("travPhotoPickBtn");if(cb)cb.focus();return}
+  var cb=document.getElementById("travPhotoBtn");if(cb)cb.focus();return}
  var pb=e.target.closest("[data-photo]");
  if(pb){photoTargetKey=pb.dataset.photo;
   var pf=document.getElementById("photoFile");if(pf)pf.click();return}
