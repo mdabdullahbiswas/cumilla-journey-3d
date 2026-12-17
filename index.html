@@ -208,10 +208,10 @@ PLACES=_head.concat(_mid,_tail)}
 var T={
 en:{live:"LIVE · 24 DEC",doneBadge:"✓ TRIP COMPLETED",clock:"Clock",doneMsg:"✓ Trip completed — Thursday 24 December 2026. Alhamdulillah, the Cumilla day trip is finished. Safe journey home.",tier:function(d,a){return d===0?"On time — full plan, all 9 places. Arrive Cumilla "+a+".":"Delay "+d+" min — arrive Cumilla "+a+". Schedule shifted, skipped places greyed."},
 nowT:"You should be at",nextT:"Next",travel:"On the way / waiting",before:"Not started yet",after:"Day finished — safe journey home",none:"—",leaveIn:function(m){return m<=0?"Leave now!":"Leave in "+m+" min"},startsIn:function(m){return "Starts in "+m+" min"},dead:"⏰ Fixed deadline: leave Dharmasagar by 4:50 PM · Maghrib 5:16 at station · Godhuli 5:29 PM. This never moves.",
-skip:"Skipped",done:"Done",nowBadge:"Now",nextBadge:"Next",mapT:"Route & map",mapS:"",mapNote:"Pins are approximate. Straight line shows order, not the road. Tap a row to jump to that pin."},
+skip:"Skipped",done:"Done",nowBadge:"Now",nextBadge:"Next",mapT:"Route & map",mapS:"",mapNote:"Pins are approximate. The dotted line follows the roads. Tap a row to jump to that pin."},
 bn:{live:"লাইভ · ২৪ ডিসেম্বর",doneBadge:"✓ ভ্রমণ সম্পন্ন",clock:"ঘড়ি",doneMsg:"✓ ভ্রমণ সম্পন্ন — বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬। আলহামদুলিল্লাহ, কুমিল্লা ভ্রমণ শেষ। নিরাপদে বাড়ি ফিরুন।",tier:function(d,a){return d===0?"সময়মতো — পুরো প্ল্যান, ৯টা জায়গাই। কুমিল্লা পৌঁছানো "+a+"।":"দেরি "+bn(d)+" মিনিট — কুমিল্লা পৌঁছানো "+a+"। সময় সরে গেছে, বাদ জায়গা ধূসর।"},
 nowT:"এখন থাকার কথা",nextT:"এরপর",travel:"পথে / অপেক্ষা",before:"এখনো শুরু হয়নি",after:"দিন শেষ — নিরাপদে বাড়ি ফিরুন",none:"—",leaveIn:function(m){return m<=0?"এখনই রওনা দিন!":"রওনা দিতে বাকি "+bn(m)+" মিনিট"},startsIn:function(m){return "শুরু হতে বাকি "+bn(m)+" মিনিট"},dead:"⏰ নির্দিষ্ট ডেডলাইন: বিকেল ৪:৫০-এ ধর্মসাগর ছাড়ুন · মাগরিব ৫:১৬ স্টেশনে · গোধূলি বিকেল ৫:২৯। এটা কখনো পিছবে না।",
-skip:"বাদ",done:"হয়ে গেছে",nowBadge:"এখন",nextBadge:"এরপর",mapT:"রুট ও মানচিত্র",mapS:"",mapNote:"পিন আনুমানিক জায়গায়। সরল রেখা শুধু ক্রম বোঝায়, রাস্তা নয়। সারিতে চাপ দিলে সেই পিনে যাবে।",
+skip:"বাদ",done:"হয়ে গেছে",nowBadge:"এখন",nextBadge:"এরপর",mapT:"রুট ও মানচিত্র",mapS:"",mapNote:"পিন আনুমানিক জায়গায়। ডট ডট লাইন রাস্তা অনুযায়ী গেছে। সারিতে চাপ দিলে সেই পিনে যাবে।",
 }};
 function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
 function lang(){return document.documentElement.lang==="bn"?"bn":"en"}
