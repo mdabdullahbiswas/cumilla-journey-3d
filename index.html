@@ -401,33 +401,24 @@ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en)
 </script>
 <section id="routeSec"><h2 class="s rv" id="oT"></h2><div class="strip rv" id="strip"></div></section>
 <section id="packing"><h2 class="s rv" id="pT"></h2><p class="sub rv" id="pS"></p><ul class="pack" id="pack"></ul></section>
-<section id="bgSec"><h2 class="s" id="bgT"></h2><p class="sub" id="bgS"></p><div class="bgx" id="bgCard"><div id="bgP"></div><div id="bgL"></div></div></section>
-<script type="application/json" id="bgData">{"items":[{"en":"Train fare, round trip","bn":"ট্রেন ভাড়া (যাওয়া-আসা)","amt":500},{"en":"Online ticket charge","bn":"অনলাইন টিকিট চার্জ","amt":40},{"en":"CNG, auto and rickshaw","bn":"সিএনজি, অটো ও রিকশা","amt":180},{"en":"Entry tickets","bn":"প্রবেশ টিকিট","amt":120},{"en":"Water and miscellaneous","bn":"পানি ও ছোটখাটো","amt":60}],"members":[],"entries":[]}</script>
+<section id="bgSec"><h2 class="s" id="bgT"></h2><div class="bgx" id="bgCard"><div id="bgL"></div></div></section>
 
 <script>
-(function(){var P=document.getElementById("bgP"),L=document.getElementById("bgL");if(!P)return;
-var DEFAULT_ITEMS=[{en:"Train fare, round trip",bn:"ট্রেন ভাড়া (যাওয়া-আসা)",amt:500},{en:"Online ticket charge",bn:"অনলাইন টিকিট চার্জ",amt:40},{en:"CNG, auto and rickshaw",bn:"সিএনজি, অটো ও রিকশা",amt:180},{en:"Entry tickets",bn:"প্রবেশ টিকিট",amt:120},{en:"Water and miscellaneous",bn:"পানি ও ছোটখাটো",amt:60}];
+(function(){var L=document.getElementById("bgL");if(!L)return;
 var CFG=window.CUMILLA_CFG||{};
-function cleanItems(items){if(!Array.isArray(items)||!items.length)return null;
- var c=items.map(function(x,i){var d=DEFAULT_ITEMS[i]||{},amt=Number(x&&x.amt);
-  return{en:(x&&x.en)||d.en||"",bn:(x&&x.bn)||d.bn||(x&&x.en)||"",amt:isFinite(amt)&&amt>0?amt:(d.amt||0)}})
-  .filter(function(x){return x.amt>0&&(x.en||x.bn)});return c.length?c:null}
-var ITEMS=cleanItems(CFG.budgetItems)||DEFAULT_ITEMS.slice();
-var COL=["#0f5a2e","#f5c443","#1b8a47","#9fd6f2","#b4532a","#55c27a"],last="";
-var T={en:{h:"Trip budget & accounts",s:"",pp:"Fare per person",plan:"Where the fare goes (excl. food)",
+var last="";
+var T={en:{h:"Trip accounts",
  travellers:"Travellers",collected:"Total collected",spent:"Total spent",balance:"Balance in hand",minus:"Minus — more spent than collected",
  whoPaid:"Who paid how much",paidIn:"Paid in total",dep:"Deposited",own:"Paid from own pocket",expenses:"Expenses",payments:"Payments received",
  by:"by",fund:"From the fund",autoPass:"Boarding pass fare (auto)",shareEach:"Share each",settlement:"Final settlement — trip completed",
  refund:"Gets back ",owes:"Owes ",settled:"Settled",completed:"✓ Trip completed",notYet:"Accounts are live. Final who-owes / who-gets-back shows when the trip is marked completed.",
- empty:"Travellers, payments and expenses added in the admin panel will show here live for everyone.",
- note:"Local fares run about ৳105–190/person shared — agree the fare before boarding."},
-bn:{h:"ভ্রমণের বাজেট ও হিসাব",s:"",pp:"জনপ্রতি ভাড়া",plan:"টাকা কোথায় যাবে (খাবার বাদে)",
+ empty:"Travellers, payments and expenses added in the admin panel will show here live for everyone."},
+bn:{h:"ভ্রমণের হিসাব",
  travellers:"যাত্রী",collected:"মোট জমা",spent:"মোট খরচ",balance:"হাতে আছে",minus:"মাইনাস — জমার চেয়ে খরচ বেশি",
  whoPaid:"কে কত টাকা দিয়েছেন",paidIn:"মোট দিয়েছেন",dep:"জমা",own:"নিজের পকেট থেকে",expenses:"কোথায় কত খরচ",payments:"কার কাছ থেকে কখন টাকা এসেছে",
  by:"খরচ করেছেন",fund:"ফান্ড থেকে",autoPass:"বোর্ডিং পাসের ভাড়া (অটো)",shareEach:"জনপ্রতি ভাগ",settlement:"শেষ হিসাব — ভ্রমণ সম্পন্ন",
  refund:"ফেরত পাবেন ",owes:"দিতে হবে ",settled:"মেটানো",completed:"✓ ভ্রমণ সম্পন্ন",notYet:"হিসাব লাইভ চলছে। কে কত দেবেন আর কে কত ফেরত পাবেন — ভ্রমণ সম্পন্ন হলেই শেষ হিসাব দেখাবে।",
- empty:"অ্যাডমিন প্যানেলে যাত্রী, জমা আর খরচ যোগ করলেই এখানে সবার জন্য লাইভ দেখাবে।",
- note:"লোকাল ভাড়া শেয়ারে জনপ্রতি প্রায় ১০৫–১৯০ টাকা — ওঠার আগে দর ঠিক করুন।"}};
+ empty:"অ্যাডমিন প্যানেলে যাত্রী, জমা আর খরচ যোগ করলেই এখানে সবার জন্য লাইভ দেখাবে।"}};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function dg(s){return String(s).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})}
 function fm(v,b){var s=Math.round(Math.abs(v)).toLocaleString("en-US");return (v<0?"−":"")+(b?dg(s)+" টাকা":"৳"+s)}
@@ -484,15 +475,9 @@ function ledger(){
   totalExp:totalExp,balance:balance,share:share,rows:rows,
   completed:!!CFG.tripCompleted,has:names.length||pays.length||exps.length}}
 window.__cumillaLedger=ledger;
-function rib(a){return'<div class="bgx-rb" aria-hidden="true">'+a.map(function(x,i){return'<i style="flex:'+Math.max(1,x)+';background:'+COL[i%6]+'"></i>'}).join("")+'</div>'}
 function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=function(i){return document.getElementById(i)};
- var c=ledger(),key=JSON.stringify([c,b,ITEMS]);$("bgT").textContent=t.h;$("bgS").textContent=t.s;
+ var c=ledger(),key=JSON.stringify([c,b]);$("bgT").textContent=t.h;
  if(key===last)return;last=key;
- var pp=sum(ITEMS,function(x){return x.amt}),pl=ITEMS.map(function(x){return[b?x.bn:x.en,x.amt]});
- P.innerHTML='<div class="bgx-plan"><div class="bgx-planFare"><small>'+t.pp+'</small><b>'+fm(pp,b)+'</b></div>'
- +'<div class="bgx-planList"><h3>'+t.plan+'</h3><ul>'+pl.map(function(x,i){
-   return'<li><i class="bgx-k" style="background:'+COL[i%6]+'"></i><span>'+esc(x[0])+'</span><em class="bgx-dots"></em><b>'+fm(x[1],b)+'</b></li>'}).join("")
- +'</ul></div></div><div class="bgx-planRib">'+rib(pl.map(function(x){return x[1]}))+'</div><small class="bgx-planNote">'+t.note+'</small>';
  L.hidden=false;
  if(!c.has){L.innerHTML='<p class="bgx-empty">'+t.empty+'</p>';return}
  var h='<div class="bgx-sum bgx-sum4">'

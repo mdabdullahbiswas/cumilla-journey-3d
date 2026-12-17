@@ -1993,28 +1993,10 @@ html[lang=bn] .pass>.bpPax small{font-size:8.5px;letter-spacing:.1em}
 }
 @media (prefers-reduced-motion:reduce){.jrLiveBadge i,#stops .st.ld-now .dot{animation:none}.jrProg i{transition:none}}
 
-/* ===== merged budget + ledger: one premium card (2026-12-17) ===== */
-#bgCard .bgx-plan{display:grid;grid-template-columns:225px 1fr;gap:6px 38px;align-items:center;padding:28px 30px 16px}
-#bgCard .bgx-planFare small{font-size:14px;letter-spacing:.02em}
-#bgCard .bgx-planFare b{display:block;font-family:"Cormorant Garamond","Hind Siliguri",serif;font-size:clamp(46px,6vw,60px);line-height:1.05;color:var(--gi);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
-#bgCard .bgx-planList h3{margin:0 0 6px;font-family:"Cormorant Garamond","Hind Siliguri",serif;font-size:21px;line-height:1.25}
-#bgCard .bgx-planList ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
-#bgCard .bgx-planList li{display:flex;align-items:baseline;gap:9px;padding:5px 0;font-size:15.5px;line-height:1.45}
-#bgCard .bgx-planList li b{white-space:nowrap;font-variant-numeric:tabular-nums}
-#bgCard .bgx-planRib{padding:4px 30px 0}
-#bgCard .bgx-planRib .bgx-rb{height:10px}
-#bgCard .bgx-planNote{padding:10px 30px 22px;font-size:13.5px}
-#bgL{border-top:2px dashed var(--hair)}
+/* ===== ledger card (2026-12-17) ===== */
 #bgL .bgx-sum4{background:linear-gradient(180deg,rgba(245,196,67,.07),transparent)}
 #bgL .bgx-h:first-of-type{border-top:0}
 @media(max-width:720px){
- #bgCard .bgx-plan{grid-template-columns:1fr;gap:14px;padding:22px 22px 12px}
- #bgCard .bgx-planFare{display:flex;align-items:baseline;gap:14px}
- #bgCard .bgx-planFare b{font-size:46px}
- #bgCard .bgx-planList ul{grid-template-columns:1fr}
- #bgCard .bgx-planList li{padding:4px 0;font-size:15px}
- #bgCard .bgx-planRib{padding:2px 22px 0}
- #bgCard .bgx-planNote{padding:9px 22px 18px}
  #bgL .bgx-sum4>div:nth-child(odd){border-left:0}
  #bgL .bgx-sum4>div:nth-child(even){border-left:1px solid var(--hair2)}
  #bgL .bgx-sum4>div:nth-child(-n+2){border-top:0}
