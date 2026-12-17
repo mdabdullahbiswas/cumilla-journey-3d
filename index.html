@@ -21,6 +21,7 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
  if(bn){var part=h<12?"সকাল":h<16?"দুপুর":h<18?"বিকেল":"সন্ধ্যা";return part+" "+String(h12).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})+":"+String(z).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
  return h12+":"+z+" "+(h>=12?"PM":"AM")};</script>
 <script src="sync.js"></script>
+<script src="translate.js"></script>
 <script>if(window.CumillaSync)CumillaSync.watch();</script>
 <link rel="preload" as="image" href="assets/hero-station.webp" fetchpriority="high" media="(min-width:721px)">
 <link rel="stylesheet" href="style.css">
@@ -434,29 +435,42 @@ function amt(v){var n=Number(String(v==null?"":v).replace(/[^\d.]/g,""));return 
 function when(v,b){if(!v)return "";var d=new Date(v);if(isNaN(d))return esc(v);
  try{var s=d.toLocaleString(b?"bn-BD":"en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
   return b?dg(s):s}catch(e){return esc(v)}}
+var I18N=window.CumillaI18n||null;
+function dispV(obj,base,b){if(I18N)return I18N.display(obj,base,b?"bn":"en");
+ return (b?obj[base+"Bn"]:obj[base+"En"])||obj[base]||""}
+function nameKey(obj,base){if(I18N)return I18N.keyOf(obj[base],obj[base+"Bn"],obj[base+"En"]);
+ return String(obj[base+"En"]||obj[base]||"").toLowerCase().trim()}
 function ledger(){
- var trav=(Array.isArray(CFG.travellers)?CFG.travellers:[]).map(function(x){return typeof x==="string"?x:(x&&x.name)||""}).filter(Boolean);
+ var trav=(Array.isArray(CFG.travellers)?CFG.travellers:[])
+   .map(function(x){return typeof x==="string"?{name:x}:x}).filter(function(x){return x&&x.name});
  var pays=(Array.isArray(CFG.payments)?CFG.payments:[]).filter(function(x){return x&&amt(x.amt)>0});
  var exps=(Array.isArray(CFG.expenses)?CFG.expenses:[]).filter(function(x){return x&&amt(x.amt)>0})
-   .map(function(x){return{title:x.title||x.name||"—",amt:amt(x.amt),by:x.by||"",at:x.at||"",own:!!x.own,auto:false}});
+   .map(function(x){return{title:x.title||x.name||"—",titleBn:x.titleBn,titleEn:x.titleEn,
+     amt:amt(x.amt),by:x.by||"",byBn:x.byBn,byEn:x.byEn,at:x.at||"",own:!!x.own,auto:false}});
  /* boarding pass fares count automatically — derived, never stored, so no double count.
     Demo passes are excluded; editing/deleting a pass updates/removes its expense. */
  (Array.isArray(CFG.passes)?CFG.passes:[]).forEach(function(p){
   if(!p||p.demo)return;var f=amt(p.fare);if(f<=0)return;
-  exps.push({title:null,pass:p,amt:f,by:p.name||"",at:p.date||"",own:false,auto:true})});
- var names=trav.slice();
- pays.concat(exps).forEach(function(x){if(x.by&&names.indexOf(x.by)<0)names.push(x.by);
-  if(x.name&&names.indexOf(x.name)<0)names.push(x.name)});
+  exps.push({title:null,pass:p,amt:f,by:p.name||"",byBn:p.nameBn,byEn:p.nameEn,at:p.date||"",own:false,auto:true})});
+ var names=[],seen={};
+ function addName(obj,base){var nm=obj&&obj[base];if(!nm)return;var k=nameKey(obj,base)||nm;
+  if(seen[k]){if(!seen[k].nameBn&&obj[base+"Bn"])seen[k].nameBn=obj[base+"Bn"];
+   if(!seen[k].nameEn&&obj[base+"En"])seen[k].nameEn=obj[base+"En"];return}
+  seen[k]={key:k,name:nm,nameBn:obj[base+"Bn"],nameEn:obj[base+"En"]};names.push(seen[k])}
+ trav.forEach(function(x){addName(x,"name")});
+ pays.forEach(function(x){addName(x,"name")});
+ exps.forEach(function(x){addName(x,"by")});
  var collected=sum(pays,function(x){return amt(x.amt)});
  var ownTotal=sum(exps.filter(function(x){return x.own}),function(x){return x.amt});
  var fundExp=sum(exps.filter(function(x){return !x.own}),function(x){return x.amt});
  var totalExp=sum(exps,function(x){return x.amt});
  var balance=collected-fundExp;
  var n=Math.max(1,trav.length||names.length||1),share=totalExp/n;
- var rows=names.map(function(nm){
-  var dep=sum(pays.filter(function(x){return x.name===nm}),function(x){return amt(x.amt)});
-  var own=sum(exps.filter(function(x){return x.own&&x.by===nm}),function(x){return x.amt});
-  var paid=dep+own;return{name:nm,dep:dep,own:own,paid:paid,net:paid-share}});
+ var rows=names.map(function(person){
+  var dep=sum(pays.filter(function(x){return nameKey(x,"name")===person.key}),function(x){return amt(x.amt)});
+  var own=sum(exps.filter(function(x){return x.own&&nameKey(x,"by")===person.key}),function(x){return x.amt});
+  var paid=dep+own;return{name:person.name,nameBn:person.nameBn,nameEn:person.nameEn,
+   dep:dep,own:own,paid:paid,net:paid-share}});
  return{trav:trav,pays:pays,exps:exps,names:names,collected:collected,ownTotal:ownTotal,
   totalExp:totalExp,balance:balance,share:share,rows:rows,
   completed:!!CFG.tripCompleted,has:trav.length||pays.length||exps.length}}
@@ -478,7 +492,7 @@ function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=fu
   +'<div><small>'+t.spent+'</small><b>'+fm(c.totalExp,b)+'</b></div>'
   +'<div><small>'+t.balance+'</small><b'+(c.balance<0?' class="neg"':'')+'>'+fm(c.balance,b)+'</b>'
   +(c.balance<0?'<small class="bgx-minus">'+t.minus+'</small>':'')+'</div></div>';
- if(c.trav.length)h+='<div class="bgx-trav">'+c.trav.map(function(nm){
+ if(c.trav.length)h+='<div class="bgx-trav">'+c.trav.map(function(tv){var nm=dispV(tv,"name",b);
    return'<span class="bgx-tchip"><i>'+esc(Array.from(nm)[0]||"")+'</i>'+esc(nm)+'</span>'}).join("")+'</div>';
  if(c.rows.length){
   h+='<h3 class="bgx-h">'+(c.completed?t.settlement:t.whoPaid)+'</h3>';
@@ -489,7 +503,8 @@ function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=fu
     chip='<span class="bgx-chip '+(d>.5?"up":d<-.5?"dn":"")+'">'+(d>.5?t.refund+fm(d,b):d<-.5?t.owes+fm(-d,b):t.settled)+'</span>'}
    else chip='<span class="bgx-chip">'+fm(r.paid,b)+'</span>';
    var w=c.share>0?Math.min(100,Math.round(r.paid/c.share*100)):(r.paid>0?100:0);
-   return'<li><span class="bgx-av">'+esc(Array.from(r.name)[0]||"")+'</span><div><b>'+esc(r.name)+'</b><small>'
+   var rname=dispV(r,"name",b);
+   return'<li><span class="bgx-av">'+esc(Array.from(rname)[0]||"")+'</span><div><b>'+esc(rname)+'</b><small>'
     +t.dep+' '+fm(r.dep,b)+(r.own?' · '+t.own+' '+fm(r.own,b):'')
     +(c.completed?' · '+t.shareEach+' '+fm(c.share,b):'')+'</small></div>'+chip
     +'<div class="bgx-tr" aria-hidden="true"><i style="width:'+w+'%"></i></div></li>'}).join("")+'</ul>';
@@ -498,14 +513,14 @@ function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=fu
  if(c.exps.length){
   var ex=c.exps.slice().sort(function(a,b2){return String(b2.at).localeCompare(String(a.at))});
   h+='<h3 class="bgx-h">'+t.expenses+'</h3><ul class="bgx-li bgx-exp">'+ex.map(function(x){
-   var title=x.auto?t.autoPass+" · "+esc((x.pass.fromCode||"")+" → "+(x.pass.toCode||"")):esc(x.title);
-   return'<li><span>'+title+'<small>'+(x.by?t.by+': '+esc(x.by):t.fund)
+   var title=x.auto?t.autoPass+" · "+esc((x.pass.fromCode||"")+" → "+(x.pass.toCode||"")):esc(dispV(x,"title",b)||x.title);
+   return'<li><span>'+title+'<small>'+(x.by?t.by+': '+esc(dispV(x,"by",b)):t.fund)
     +(x.own?' · '+t.own:'')+(x.at?' · '+when(x.at,b):'')+'</small></span><em class="bgx-dots"></em><b>'+fm(x.amt,b)+'</b></li>'}).join("")+'</ul>';
  }
  if(c.pays.length){
   var py=c.pays.slice().sort(function(a,b2){return String(b2.at).localeCompare(String(a.at))});
   h+='<details class="bgx-det"><summary>'+t.payments+' ('+(b?dg(py.length):py.length)+')</summary><ul class="bgx-li">'
-   +py.map(function(x){return'<li><span>'+esc(x.name||"—")+(x.at?'<small>'+when(x.at,b)+'</small>':'')
+   +py.map(function(x){return'<li><span>'+esc(dispV(x,"name",b)||"—")+(x.at?'<small>'+when(x.at,b)+'</small>':'')
      +'</span><em class="bgx-dots"></em><b>+'+fm(amt(x.amt),b)+'</b></li>'}).join("")+'</ul></details>';
  }
  L.innerHTML=h}
@@ -709,7 +724,7 @@ function loadWeather(){
    Demo passes show until a real pass is added in admin (adding the first
    real pass removes the demos there); empty/missing list = demo again. ===== */
 var BP_DEMO=[{id:"demo-tha",demo:true,tag:"",name:"",from:"Dhaka \u00b7 Kamalapur",fromCode:"DAC",to:"Cumilla",toCode:"CUM",dep:"07:45",arr:"10:51",boarding:"07:15",date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"THA",seat:"43\u201344",cls:"S_CHAIR",fare:"Tk 540",fareNote:"2 seats \u00b7 Tk 270 per person",platform:"TBA",note:""},
-{id:"demo-dha",demo:true,tag:"\u0986\u0997\u09c7\u09b0 \u099f\u09bf\u0995\u09bf\u099f \u00b7 Previous ticket",name:"",from:"Dhaka \u00b7 Kamalapur",fromCode:"DAC",to:"Akhaura",toCode:"AKH",dep:"07:45",arr:"10:05",boarding:"07:15",date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"DHA",seat:"55",cls:"S_CHAIR",fare:"Tk 215",fareNote:"1 seat \u00b7 Dhaka \u2192 Akhaura",platform:"TBA",note:""}];
+{id:"demo-dha",demo:true,tag:"Previous ticket",name:"",from:"Dhaka \u00b7 Kamalapur",fromCode:"DAC",to:"Akhaura",toCode:"AKH",dep:"07:45",arr:"10:05",boarding:"07:15",date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"DHA",seat:"55",cls:"S_CHAIR",fare:"Tk 215",fareNote:"1 seat \u00b7 Dhaka \u2192 Akhaura",platform:"TBA",note:""}];
 function bpEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function bpList(){var c=window.CUMILLA_CFG;
  if(c&&Array.isArray(c.passes)&&c.passes.length)return c.passes;
@@ -736,51 +751,60 @@ function bpDate(v,b_){var m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})/);if(!
 function bpDur(p,b_){var a=CFG_T(p.dep,0),c=CFG_T(p.arr,0);if(!p.dep||!p.arr)return "";
  var d=c-a;if(d<0)d+=1440;var h=Math.floor(d/60),mm=d%60;
  return b_?bn(h)+" ঘণ্টা "+bn(mm)+" মিনিট":h+"h "+(mm<10?"0":"")+mm+"m"}
+/* Boarding passes are ALWAYS in English, whatever the site language.
+   Bengali values entered in admin are shown through their stored English
+   variant, or transliterated here for older synced data. */
+function bpEn(p,k,kind){
+ var v=p[k+"En"]||p[k]||"";
+ if(window.CumillaI18n)return CumillaI18n.toEnglishSync(v,kind||"text");
+ return String(v)}
 function bpCard(p,i,b_,big){
- var L=b_?{bp:"বোর্ডিং পাস",from:"থেকে · FROM",to:"গন্তব্য · TO",dep:"ছাড়বে · DEPARTURE",arr:"পৌঁছাবে · ARRIVAL",
-  pax:"যাত্রীর নাম · PASSENGER",paxPh:"আপনার নাম",train:"ট্রেন · TRAIN",date:"তারিখ · DATE",boarding:"বোর্ডিং · BOARDING",
-  plat:"প্ল্যাটফর্ম · PLATFORM",coach:"কোচ · COACH",seat:"আসন · SEAT",cls:"শ্রেণি · CLASS",fare:"ভাড়া · FARE",
-  demo:"ডেমো",note:"যাত্রায় NID বা ছবিসহ পরিচয়পত্র সঙ্গে রাখুন।",beAt:"স্টেশনে থাকুন",disp:"ডিসপ্লেতে দেখুন"}
- :{bp:"BOARDING PASS",from:"FROM",to:"TO",dep:"DEPARTURE",arr:"ARRIVAL",pax:"PASSENGER NAME",paxPh:"Your name",
+ b_=false;
+ var L={bp:"BOARDING PASS",from:"FROM",to:"TO",dep:"DEPARTURE",arr:"ARRIVAL",pax:"PASSENGER NAME",paxPh:"Your name",
   train:"TRAIN",date:"DATE",boarding:"BOARDING",plat:"PLATFORM",coach:"COACH",seat:"SEAT",cls:"CLASS",fare:"FARE",
   demo:"DEMO",note:"Carry your NID or photo ID while travelling.",beAt:"be at station",disp:"check display"};
- var dt=bpDate(p.date,b_),seatFull=bpEsc((p.coach?p.coach+"-":"")+(p.seat||"—")),
+ var name=bpEn(p,"name","name"),tag=bpEn(p,"tag","text"),
+  from=bpEn(p,"from","place"),to=bpEn(p,"to","place"),
+  train=bpEn(p,"train","place"),coach=bpEn(p,"coach","code"),seat=bpEn(p,"seat","code"),
+  cls=bpEn(p,"cls","code"),fare=bpEn(p,"fare","text"),fareNote=bpEn(p,"fareNote","text"),
+  platform=bpEn(p,"platform","code")||"TBA",note=bpEn(p,"note","text");
+ var dt=bpDate(p.date,false),seatFull=bpEsc((coach?coach+"-":"")+(seat||"—")),
   code=(p.fromCode||"—")+" → "+(p.toCode||"—"),
   seed=[p.trainNo,p.date,p.fromCode,p.toCode,p.coach,p.seat,p.name].join("|");
- function fld(l,v,s,hl){return '<div'+(hl?' class="hl"':'')+'><dt>'+l+'</dt><dd>'+v+'</dd>'+(s?'<small>'+s+'</small>':'')+'</div>'}
- return '<article class="pass bpCard'+(p.demo?" isDemo":"")+(big?" bpBig":"")+'"'+(big?'':' tabindex="0" role="button" data-bp="'+i+'" aria-label="'+L.bp+" "+bpEsc(code)+'"')+'>'
+ function fld(l,v,sub,hl){return '<div'+(hl?' class="hl"':'')+'><dt>'+l+'</dt><dd>'+v+'</dd>'+(sub?'<small>'+sub+'</small>':'')+'</div>'}
+ return '<article class="pass bpCard'+(p.demo?" isDemo":"")+(big?" bpBig":"")+'" lang="en" dir="ltr"'+(big?'':' tabindex="0" role="button" data-bp="'+i+'" aria-label="'+L.bp+" "+bpEsc(code)+'"')+'>'
  +'<div class="al-head"><span class="al-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2"/><circle cx="9" cy="14" r=".9" fill="currentColor"/><circle cx="15" cy="14" r=".9" fill="currentColor"/></svg></span>'
- +'<div class="al-brand"><b>'+(b_?"বাংলাদেশ রেলওয়ে":"BANGLADESH RAILWAY")+'</b><small>'+bpEsc(p.train||"")+(p.trainNo?" · "+bpEsc(p.trainNo):"")+'</small></div>'
- +'<div class="al-head-r"><span class="al-bp">'+L.bp+'</span><span class="al-class">'+bpEsc(p.cls||"")+'</span></div></div>'
- +'<div class="bpPax"><div><small>'+L.pax+'</small><b'+(p.name?'':' class="bpPh"')+'>'+bpEsc(p.name||L.paxPh)+'</b></div>'
- +(p.tag?'<span class="bpTag">'+bpEsc(p.tag)+'</span>':"")
+ +'<div class="al-brand"><b>BANGLADESH RAILWAY</b><small>'+bpEsc(train)+(p.trainNo?" · "+bpEsc(p.trainNo):"")+'</small></div>'
+ +'<div class="al-head-r"><span class="al-bp">'+L.bp+'</span><span class="al-class">'+bpEsc(cls)+'</span></div></div>'
+ +'<div class="bpPax"><div><small>'+L.pax+'</small><b'+(name?'':' class="bpPh"')+'>'+bpEsc(name||L.paxPh)+'</b></div>'
+ +(tag?'<span class="bpTag">'+bpEsc(tag)+'</span>':"")
  +(p.demo?'<span class="bpDemoBadge">'+L.demo+'</span>':"")
- +'<button type="button" class="bpShare" data-share="'+i+'" aria-label="'+(b_?"শেয়ার করুন":"Share")+'">↗ <span>'+(b_?"শেয়ার":"Share")+'</span></button></div>'
+ +'<button type="button" class="bpShare" data-share="'+i+'" aria-label="Share">↗ <span>Share</span></button></div>'
  +'<div class="al-body"><div class="al-main">'
  +(p.demo?'<span class="bpWatermark" aria-hidden="true">'+L.demo+'</span>':"")
- +'<div class="al-route"><div class="al-city"><small>'+L.from+'</small><div class="al-code">'+bpEsc(p.fromCode||"—")+'</div><b>'+bpEsc(p.from||"")+'</b><div class="al-time">'+bpTime(p.dep,b_)+'</div><small class="al-sub">'+L.dep+'</small></div>'
- +'<div class="al-mid" aria-hidden="true"><svg class="al-arc" viewBox="0 0 120 44" fill="none"><path d="M4 38 Q60 -6 116 38" stroke="currentColor" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="4" cy="38" r="3.5" fill="currentColor"/><circle cx="116" cy="38" r="3.5" fill="currentColor"/></svg><span class="al-train-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2"/></svg></span>'+(bpDur(p,b_)?'<span class="al-dur">'+bpDur(p,b_)+'</span>':"")+'</div>'
- +'<div class="al-city end"><small>'+L.to+'</small><div class="al-code">'+bpEsc(p.toCode||"—")+'</div><b>'+bpEsc(p.to||"")+'</b><div class="al-time">'+bpTime(p.arr,b_)+'</div><small class="al-sub">'+L.arr+'</small></div></div>'
+ +'<div class="al-route"><div class="al-city"><small>'+L.from+'</small><div class="al-code">'+bpEsc(p.fromCode||"—")+'</div><b>'+bpEsc(from)+'</b><div class="al-time">'+bpTime(p.dep,false)+'</div><small class="al-sub">'+L.dep+'</small></div>'
+ +'<div class="al-mid" aria-hidden="true"><svg class="al-arc" viewBox="0 0 120 44" fill="none"><path d="M4 38 Q60 -6 116 38" stroke="currentColor" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="4" cy="38" r="3.5" fill="currentColor"/><circle cx="116" cy="38" r="3.5" fill="currentColor"/></svg><span class="al-train-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2"/></svg></span>'+(bpDur(p,false)?'<span class="al-dur">'+bpDur(p,false)+'</span>':"")+'</div>'
+ +'<div class="al-city end"><small>'+L.to+'</small><div class="al-code">'+bpEsc(p.toCode||"—")+'</div><b>'+bpEsc(to)+'</b><div class="al-time">'+bpTime(p.arr,false)+'</div><small class="al-sub">'+L.arr+'</small></div></div>'
  +'<dl class="al-fields">'
- +fld(L.train,bpEsc(p.trainNo||"—"),bpEsc(p.train||""))
+ +fld(L.train,bpEsc(p.trainNo||"—"),bpEsc(train))
  +fld(L.date,dt.d,dt.s)
- +fld(L.boarding,bpTime(p.boarding,b_).replace(/ <span>.*?<\/span>/,""),L.beAt,1)
- +fld(L.plat,bpEsc(p.platform||"TBA"),L.disp,1)
- +fld(L.coach,bpEsc(p.coach||"—"),"")
+ +fld(L.boarding,bpTime(p.boarding,false).replace(/ <span>.*?<\/span>/,""),L.beAt,1)
+ +fld(L.plat,bpEsc(platform),L.disp,1)
+ +fld(L.coach,bpEsc(coach||"—"),"")
  +fld(L.seat,seatFull,"",1)
- +fld(L.cls,bpEsc(p.cls||"—"),"")
- +fld(L.fare,bpEsc(p.fare||"—"),bpEsc(p.fareNote||""))
- +'</dl><p class="al-note">'+bpEsc(p.note||L.note)+'</p></div>'
+ +fld(L.cls,bpEsc(cls||"—"),"")
+ +fld(L.fare,bpEsc(fare||"—"),bpEsc(fareNote))
+ +'</dl><p class="al-note">'+bpEsc(note||L.note)+'</p></div>'
  +'<aside class="al-stub"><div class="al-stub-top"><span>'+L.bp+'</span><b>'+bpEsc(code)+'</b></div>'
  +'<div class="al-qr" aria-hidden="true">'+bpQr(seed)+'</div>'
  +'<dl class="al-stub-f"><div><dt>'+L.train+'</dt><dd>'+bpEsc(p.trainNo||"—")+'</dd></div>'
  +'<div><dt>'+L.date+'</dt><dd>'+dt.d+'</dd></div>'
  +'<div><dt>'+L.seat+'</dt><dd class="big">'+seatFull+'</dd></div>'
- +'<div><dt>'+L.boarding+'</dt><dd>'+bpTime(p.boarding,b_).replace(/ <span>.*?<\/span>/,"")+'</dd></div></dl>'
+ +'<div><dt>'+L.boarding+'</dt><dd>'+bpTime(p.boarding,false).replace(/ <span>.*?<\/span>/,"")+'</dd></div></dl>'
  +'<div class="al-bar" aria-hidden="true"></div><small class="al-code2">'+bpEsc([p.trainNo,p.date,(p.fromCode||"")+"-"+(p.toCode||""),seatFull.replace(/&[^;]+;/g,"")].filter(Boolean).join(" · "))+'</small></aside></div></article>'}
 function renderPasses(b_){
  var list=bpList();
- $("passList").innerHTML=list.map(function(p,i){return bpCard(p,i,b_,false)}).join("");
+ $("passList").innerHTML=list.map(function(p,i){return bpCard(p,i,false,false)}).join("");
  $("bpHint").textContent=b_?"বোর্ডিং পাসে ট্যাপ করলে বড় করে দেখা যাবে, শেয়ার বাটনে পাঠানো যাবে।":"Tap a boarding pass to view it large, or share it with the Share button.";
  window.__bpList=list;window.__bpBn=b_;
 }
@@ -1056,9 +1080,12 @@ pkUpd();
 /* boarding pass share: Web Share (image file when possible) -> download -> copy text */
 window.bpSharePass=function(p,b_){
  if(!p)return;
- var route=(p.fromCode||"")+" → "+(p.toCode||""),seat=(p.coach?p.coach+"-":"")+(p.seat||"");
- var text=(b_?"বোর্ডিং পাস":"Boarding pass")+" · "+route+" · "+(p.train||"")+" "+(p.trainNo||"")
-  +" · "+(p.date||"")+" · "+(b_?"আসন":"Seat")+" "+seat+" · "+(p.fare||"")+"\n"+location.href.split("#")[0];
+ var I=window.CumillaI18n;
+ function en(k,kind){var v=p[k+"En"]||p[k]||"";return I?I.toEnglishSync(v,kind||"text"):String(v)}
+ var coach=en("coach","code"),seatNo=en("seat","code");
+ var route=(p.fromCode||"")+" → "+(p.toCode||""),seat=(coach?coach+"-":"")+(seatNo||"");
+ var text="Boarding pass"+" · "+route+" · "+en("train","place")+" "+(p.trainNo||"")
+  +" · "+(p.date||"")+" · Seat "+seat+" · "+en("fare","text")+"\n"+location.href.split("#")[0];
  function toast(m){var d=document.createElement("div");d.className="bpToast";d.textContent=m;document.body.appendChild(d);
   setTimeout(function(){d.classList.add("on")},10);setTimeout(function(){d.remove()},2600)}
  function done(){toast(b_?"✓ শেয়ার/কপি হয়েছে":"✓ Shared / copied")}
@@ -1071,15 +1098,15 @@ window.bpSharePass=function(p,b_){
    var gr=g.createLinearGradient(0,0,1200,560);gr.addColorStop(0,"#0a3d22");gr.addColorStop(.6,"#0f5a2e");gr.addColorStop(1,"#1b8a47");
    g.fillStyle=gr;g.fillRect(0,0,1200,560);
    g.strokeStyle="#f5c443";g.lineWidth=6;g.strokeRect(24,24,1152,512);
-   g.fillStyle="#ffe9a8";g.font="700 34px sans-serif";g.fillText(b_?"বাংলাদেশ রেলওয়ে":"BANGLADESH RAILWAY",64,92);
-   g.font="700 26px sans-serif";g.fillStyle="#fff";g.fillText((p.train||"")+" · "+(p.trainNo||""),64,136);
+   g.fillStyle="#ffe9a8";g.font="700 34px sans-serif";g.fillText("BANGLADESH RAILWAY",64,92);
+   g.font="700 26px sans-serif";g.fillStyle="#fff";g.fillText(en("train","place")+" · "+(p.trainNo||""),64,136);
    g.font="800 120px sans-serif";g.fillStyle="#fff";g.fillText(route,64,286);
    g.font="600 40px sans-serif";g.fillStyle="#ffe9a8";
-   g.fillText((p.from||"")+"  →  "+(p.to||""),64,356);
+   g.fillText(en("from","place")+"  →  "+en("to","place"),64,356);
    g.font="600 38px sans-serif";g.fillStyle="#fff";
    g.fillText((p.dep||"")+" → "+(p.arr||"")+"   ·   "+(p.date||""),64,424);
-   g.fillText((b_?"কোচ":"Coach")+" "+(p.coach||"—")+"   ·   "+(b_?"আসন":"Seat")+" "+seat+"   ·   "+(p.cls||"")+"   ·   "+(p.fare||""),64,486);
-   if(p.name){g.font="600 34px sans-serif";g.fillStyle="#ffe9a8";g.fillText(p.name,820,92)}
+   g.fillText("Coach "+(coach||"—")+"   ·   Seat "+seat+"   ·   "+en("cls","code")+"   ·   "+en("fare","text"),64,486);
+   var pname=en("name","name");if(pname){g.font="600 34px sans-serif";g.fillStyle="#ffe9a8";g.fillText(pname,820,92)}
    cv.toBlob(function(bl){cb(bl)},"image/png");
   }catch(e){cb(null)}}
  makeImage(function(blob){
@@ -1100,7 +1127,7 @@ window.bpSharePass=function(p,b_){
 var card=document.getElementById("bpLbCard"),cnt=document.getElementById("bpLbCnt"),cur=0,last=null;
 function show(i){var list=window.__bpList||[];if(!list.length)return;
  cur=(i+list.length)%list.length;
- card.innerHTML=bpCard(list[cur],cur,window.__bpBn,true);
+ card.innerHTML=bpCard(list[cur],cur,false,true);
  cnt.textContent=list.length>1?(cur+1)+" / "+list.length:"";var sb=document.getElementById("bpLbShare");if(sb)sb.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>'+(window.__bpBn?"শেয়ার করুন":"Share")+"</span>";
  lb.querySelector(".bpPv").style.display=list.length>1?"":"none";
  lb.querySelector(".bpNx").style.display=list.length>1?"":"none"}

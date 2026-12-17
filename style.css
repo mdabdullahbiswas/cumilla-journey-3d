@@ -1937,3 +1937,11 @@ body:has(#adminNotice:not([hidden])) [id]{scroll-margin-top:calc(var(--barH) + 5
  #adminNotice{margin:var(--barH) 0 0;height:46px;border-radius:0}
  body:has(#adminNotice:not([hidden])) .hero{padding-top:26px}
 }
+
+/* boarding pass always English: passenger name must never be squeezed out
+   by the tag/share buttons on mobile */
+.pass>.bpPax{flex-wrap:wrap}
+.pass>.bpPax>div{flex:1 1 170px;min-width:0;flex-direction:column;align-items:flex-start;gap:1px}
+.pass>.bpPax small{white-space:nowrap}
+.pass>.bpPax b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.15}
+html[lang=bn] .pass>.bpPax small{font-size:8.5px;letter-spacing:.1em}
