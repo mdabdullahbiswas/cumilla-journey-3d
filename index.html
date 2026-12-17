@@ -779,7 +779,7 @@ function bpCard(p,i,b_,big){
  +'<div class="bpPax"><div><small>'+L.pax+'</small><b'+(name?'':' class="bpPh"')+'>'+bpEsc(name||L.paxPh)+'</b></div>'
  +(tag?'<span class="bpTag">'+bpEsc(tag)+'</span>':"")
  +(p.demo?'<span class="bpDemoBadge">'+L.demo+'</span>':"")
- +'<button type="button" class="bpShare" data-share="'+i+'" aria-label="Share">↗ <span>Share</span></button></div>'
+ +'</div>'
  +'<div class="al-body"><div class="al-main">'
  +(p.demo?'<span class="bpWatermark" aria-hidden="true">'+L.demo+'</span>':"")
  +'<div class="al-route"><div class="al-city"><small>'+L.from+'</small><div class="al-code">'+bpEsc(p.fromCode||"—")+'</div><b>'+bpEsc(from)+'</b><div class="al-time">'+bpTime(p.dep,false)+'</div><small class="al-sub">'+L.dep+'</small></div>'
@@ -805,7 +805,7 @@ function bpCard(p,i,b_,big){
 function renderPasses(b_){
  var list=bpList();
  $("passList").innerHTML=list.map(function(p,i){return bpCard(p,i,false,false)}).join("");
- $("bpHint").textContent=b_?"বোর্ডিং পাসে ট্যাপ করলে বড় করে দেখা যাবে, শেয়ার বাটনে পাঠানো যাবে।":"Tap a boarding pass to view it large, or share it with the Share button.";
+ $("bpHint").textContent=b_?"বোর্ডিং পাসে ট্যাপ করলে বড় করে দেখা যাবে, ভেতর থেকে শেয়ারও করা যাবে।":"Tap a boarding pass to view it large and share it from inside.";
  window.__bpList=list;window.__bpBn=b_;
 }
 
@@ -1136,9 +1136,6 @@ function open(i){last=document.activeElement;show(i);lb.classList.add("open");
 function close(){lb.classList.remove("open");document.body.style.overflow="";
  if(last&&last.focus)last.focus()}
 document.addEventListener("click",function(e){
- var sh=e.target.closest&&e.target.closest("[data-share]");
- if(sh){e.preventDefault();e.stopPropagation();
-  window.bpSharePass((window.__bpList||[])[+sh.dataset.share],window.__bpBn);return}
  if(e.target.closest&&e.target.closest("#bpLbShare")){
   window.bpSharePass((window.__bpList||[])[cur],window.__bpBn);return}
  var c=e.target.closest&&e.target.closest("[data-bp]");
