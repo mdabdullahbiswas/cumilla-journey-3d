@@ -2495,12 +2495,15 @@ html[lang=bn] #placePop .ppHist{font-size:16.5px;line-height:1.85}
 /* ===== Header title typography only (2026-12-18) =====
    Header stays the previous flat full-width bar; only the
    "কুমিল্লা ভ্রমণ" wordmark itself is richer and larger. */
+#topBar .brandL{overflow:visible}
 #topBar #logo{
- font-size:24px;line-height:1.15;letter-spacing:.015em;
+ font-size:24px;line-height:1.5;letter-spacing:.015em;
+ overflow:visible;text-overflow:clip;
+ padding:.1em .05em .06em;margin:-.1em -.05em -.06em;
  background:linear-gradient(180deg,#fff6cf 0%,#fbe7a6 38%,#f5c443 72%,#d99a16 100%);
  -webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(0 0 14px rgba(245,196,67,.28))}
-html[lang="bn"] #topBar #logo{font-family:"Tiro Bangla","Hind Siliguri",serif;font-size:23px;font-weight:400;letter-spacing:.01em}
+html[lang="bn"] #topBar #logo{font-family:"Tiro Bangla","Hind Siliguri",serif;font-size:23px;font-weight:700;font-synthesis:weight;-webkit-text-stroke:.45px rgba(251,231,166,.65);letter-spacing:.01em}
 @media(max-width:720px){
  #topBar #logo{font-size:20px}
  html[lang="bn"] #topBar #logo{font-size:19.5px}
