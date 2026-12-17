@@ -23,14 +23,12 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 <script src="sync.js"></script>
 <script>if(window.CumillaSync)CumillaSync.watch();</script>
 <link rel="preload" as="image" href="assets/hero-station.webp" fetchpriority="high">
-<script>/*view-router-early*/(function(){var m={home:"home",train:"train",journey:"journey",packing:"packing",bpSec:"train",trainHub:"train",liveDay:"journey",mapSec:"journey",pray:"journey",routeSec:"journey",bgSec:"packing"};var h=(location.hash||"").slice(1);document.documentElement.dataset.view=m[h]||"home"})();</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bar" id="topBar"><a class="brandL" href="#home" aria-label="Home"><b id="logo"></b></a><nav class="mnav" id="mainNav" aria-label="Main menu"><div class="mnavHead"><b data-en="Cumilla Tour" data-bn="কুমিল্লা ট্যুর">Cumilla Tour</b><small data-en="Thu 24 Dec 2026 · Mahanagar Provati 7:45" data-bn="বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬ · মহানগর প্রভাতী ৭:৪৫">Thu 24 Dec 2026</small></div><a class="mnavL" href="#home" data-view-link="home"><span class="mnavI" aria-hidden="true">⌂</span><span data-en="Home" data-bn="হোম">Home</span></a><a class="mnavL" href="#train" data-view-link="train"><span class="mnavI" aria-hidden="true">🚂</span><span data-en="Train" data-bn="ট্রেন">Train</span></a><a class="mnavL" href="#journey" data-view-link="journey"><span class="mnavI" aria-hidden="true">◆</span><span data-en="Journey" data-bn="ভ্রমণ">Journey</span></a><a class="mnavL" href="#packing" data-view-link="packing"><span class="mnavI" aria-hidden="true">✓</span><span data-en="Packing" data-bn="প্যাকিং">Packing</span></a></nav><span class="bctl"><button id="bMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span><button id="bTh" aria-label="Toggle theme"></button></span></div>
-<div class="mnavScrim" id="navScrim" hidden></div>
+<div class="bar" id="topBar"><a class="brandL" href="#home" aria-label="Home"><b id="logo"></b></a><span class="bctl"><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span><button id="bTh" aria-label="Toggle theme"></button></span></div>
 <div id="adminNotice" hidden role="status" aria-label="Notice"><span class="ntLabel"><i aria-hidden="true"></i><b id="ntLabelTxt">NOTICE</b></span><div class="ntView"><div class="ntTrack" id="ntTrack"></div></div></div>
-<header class="hero" id="home" data-view="home">
+<header class="hero" id="home">
 <div class="sky" aria-hidden="true"><div class="stars"></div><div class="o glow"></div><div class="o sun"></div><div class="o moon"></div></div>
 <div class="cloud" style="top:14%"></div><div class="cloud"></div>
 <div class="hw"><div><span class="tag" id="tag"></span><h1 id="h1"></h1><p id="lead"></p><div class="chips" id="chips"></div></div><div class="arch" id="harch" role="region" aria-label="Best photos of each place"><div class="hslide on"><img id="himg" src="assets/hero-station.webp" alt="Cumilla Railway Station" width="1000" height="750" fetchpriority="high" decoding="async"></div><div class="hlab" id="hlab"><span class="hnum" id="hnum"></span><b id="hname"></b></div><div class="hdots" id="hdots"></div><div class="hprog" id="hprog"></div></div></div>
@@ -94,7 +92,7 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 </header>
 <main class="wrap">
 
-<section class="liveSec" data-view="home" aria-labelledby="liveT"><h2 class="s rv" id="liveT"></h2><p class="sub rv" id="liveS"></p>
+<section class="liveSec" aria-labelledby="liveT"><h2 class="s rv" id="liveT"></h2><p class="sub rv" id="liveS"></p>
 <div class="liveCard rv">
 <div class="liveHead"><span class="liveBadge"><i></i><span id="liveBadge"></span></span><span class="liveTarget" id="liveTarget"></span></div>
 <div class="cdGrid" role="timer" id="cdGrid">
@@ -115,8 +113,9 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 </div>
 <small class="wxSource" id="wxSource"></small>
 </div></section>
-<section id="bpSec" data-view="train"><h2 class="s rv" id="bpT"></h2><div class="pass rv" id="pass"></div><h3 class="prevPassT rv" id="prevPassT"></h3><div class="pass prevPass rv" id="passPrev"></div></section>
-<section id="trainHub" data-view="train" aria-labelledby="hubT"><h2 class="s rv" id="hubT"></h2><p class="sub rv" id="hubS"></p>
+<span id="train" class="anchorPt" aria-hidden="true"></span>
+<section id="bpSec"><h2 class="s rv" id="bpT"></h2><div class="pass rv" id="pass"></div><h3 class="prevPassT rv" id="prevPassT"></h3><div class="pass prevPass rv" id="passPrev"></div></section>
+<section id="trainHub" aria-labelledby="hubT"><h2 class="s rv" id="hubT"></h2><p class="sub rv" id="hubS"></p>
 <div class="hubCard rv">
 <div class="hubTabs" role="tablist" aria-label="Train"><button class="hubTab on" type="button" role="tab" aria-selected="true" aria-controls="panel-times" data-tab="times" id="tab-times"></button><button class="hubTab" type="button" role="tab" aria-selected="false" aria-controls="panel-track" data-tab="track" id="tab-track"></button><button class="hubTab" type="button" role="tab" aria-selected="false" aria-controls="panel-delay" data-tab="delay" id="tab-delay"></button></div>
 <div class="hubPanel" role="tabpanel" aria-labelledby="tab-times" id="panel-times"><div class="hubTimes"><details id="dOut" open></details><details id="dBack" open></details></div></div>
@@ -169,7 +168,7 @@ b.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="A
 var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();show(n)})});
 labels();document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(labels,0)});})();
 </script>
-<section id="liveDay" data-view="journey" aria-labelledby="ldT"><h2 class="s rv" id="ldT"></h2><p class="sub rv" id="ldS"></p>
+<section id="liveDay" aria-labelledby="ldT"><h2 class="s rv" id="ldT"></h2><p class="sub rv" id="ldS"></p>
 <div class="ldCard rv">
 <div class="ldHead"><span class="ldBadge"><i></i><span id="ldBadge"></span></span><span class="ldClock" id="ldClock"></span></div>
 <p class="ldTier" id="ldTier" aria-live="polite"></p>
@@ -182,7 +181,7 @@ labels();document.addEventListener("click",function(e){if(e.target.closest&&e.ta
 <ol class="ldList" id="ldList"></ol>
 <p class="ldDead" id="ldDead"></p>
 </div></section>
-<section id="mapSec" data-view="journey" aria-labelledby="mapT"><h2 class="s rv" id="mapT"></h2><p class="sub rv" id="mapS"></p>
+<section id="mapSec" aria-labelledby="mapT"><h2 class="s rv" id="mapT"></h2><p class="sub rv" id="mapS"></p>
 <div class="mapCard rv"><div id="routeMap" role="application" aria-label="Route map"></div>
 <div id="mapFullRoute"></div>
 <p class="mapInfo" id="mapInfo" aria-live="polite"></p><div class="mapLegend" id="mapLegend"></div>
@@ -364,8 +363,8 @@ var stopsEl=document.getElementById("stops");
 if(stopsEl&&window.MutationObserver)new MutationObserver(function(){applyGrey()}).observe(stopsEl,{childList:true});
 })();
 </script>
-<section id="journey" data-view="journey"><h2 class="s rv" id="rT"></h2><p class="sub rv" id="rS"></p><div class="jr" id="jr"><div class="eng">🚂</div><div id="stops"></div></div></section>
-<section id="pray" data-view="journey"><h2 class="s" id="ptT"></h2><p class="sub" id="ptS"></p><p class="pt-v" id="ptV"></p><div class="pt-panel" id="ptP"><div class="pt-vis"><div class="pt-bar" aria-hidden="true"><div class="bands"></div></div></div><div class="pt-leg" id="ptL"></div><div class="pt-cols" id="ptC"></div></div><small class="pt-n" id="ptN"></small></section>
+<section id="journey"><h2 class="s rv" id="rT"></h2><p class="sub rv" id="rS"></p><div class="jr" id="jr"><div class="eng">🚂</div><div id="stops"></div></div></section>
+<section id="pray"><h2 class="s" id="ptT"></h2><p class="sub" id="ptS"></p><p class="pt-v" id="ptV"></p><div class="pt-panel" id="ptP"><div class="pt-vis"><div class="pt-bar" aria-hidden="true"><div class="bands"></div></div></div><div class="pt-leg" id="ptL"></div><div class="pt-cols" id="ptC"></div></div><small class="pt-n" id="ptN"></small></section>
 
 <script>
 (function(){var P=document.getElementById("ptP");if(!P)return;
@@ -397,9 +396,9 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){P.classList.add("in");io.disconnect()}},{threshold:.35});io.observe(P)}else P.classList.add("in");
 })();
 </script>
-<section id="routeSec" data-view="journey"><h2 class="s rv" id="oT"></h2><div class="strip rv" id="strip"></div></section>
-<section id="packing" data-view="packing"><h2 class="s rv" id="pT"></h2><p class="sub rv" id="pS"></p><ul class="pack" id="pack"></ul></section>
-<section id="bgSec" data-view="packing"><h2 class="s" id="bgT"></h2><p class="sub" id="bgS"></p><div class="bgx" id="bgP"></div><div class="bgx" id="bgL" style="margin-top:18px"></div></section>
+<section id="routeSec"><h2 class="s rv" id="oT"></h2><div class="strip rv" id="strip"></div></section>
+<section id="packing"><h2 class="s rv" id="pT"></h2><p class="sub rv" id="pS"></p><ul class="pack" id="pack"></ul></section>
+<section id="bgSec"><h2 class="s" id="bgT"></h2><p class="sub" id="bgS"></p><div class="bgx" id="bgP"></div><div class="bgx" id="bgL" style="margin-top:18px"></div></section>
 <script type="application/json" id="bgData">{"items":[{"en":"Train fare, round trip","bn":"ট্রেন ভাড়া (যাওয়া-আসা)","amt":500},{"en":"Online ticket charge","bn":"অনলাইন টিকিট চার্জ","amt":40},{"en":"CNG, auto and rickshaw","bn":"সিএনজি, অটো ও রিকশা","amt":180},{"en":"Entry tickets","bn":"প্রবেশ টিকিট","amt":120},{"en":"Water and miscellaneous","bn":"পানি ও ছোটখাটো","amt":60}],"members":[],"entries":[]}</script>
 
 <script>
@@ -945,53 +944,5 @@ pkUpd();
 
 <script>/*stripDrag*/(function(){var el=document.getElementById("strip");if(!el)return;var down=false,sx=0,sl=0,moved=false;el.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;down=true;moved=false;sx=e.clientX;sl=el.scrollLeft;el.classList.add("drag")});window.addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>3)moved=true;el.scrollLeft=sl-dx},{passive:true});window.addEventListener("pointerup",function(){down=false;el.classList.remove("drag")},{passive:true});el.addEventListener("click",function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)})();</script>
 
-<script>/*premium 4-view menu router*/(function(){
-var nav=document.getElementById("mainNav"),btn=document.getElementById("bMenu"),scrim=document.getElementById("navScrim");
-if(!nav||!btn)return;
-var links=[].slice.call(nav.querySelectorAll(".mnavL[data-view-link]"));
-var views={home:1,train:1,journey:1,packing:1};
-var legacy={bpSec:"train",trainHub:"train",liveDay:"journey",mapSec:"journey",pray:"journey",routeSec:"journey",bgSec:"packing"};
-function bn(){return document.documentElement.lang==="bn"}
-function labels(){var b=bn();nav.querySelectorAll("[data-en]").forEach(function(e){e.textContent=b?e.dataset.bn:e.dataset.en});
- btn.setAttribute("aria-label",b?"মেনু":"Menu");nav.setAttribute("aria-label",b?"প্রধান মেনু":"Main menu")}
-function open(v){document.body.classList.toggle("navOpen",v);btn.setAttribute("aria-expanded",v?"true":"false");scrim.hidden=!v;
- if(v){var a=nav.querySelector(".mnavL.on")||links[0];if(a)a.focus({preventScroll:true})}else if(document.body.contains(btn))btn.focus({preventScroll:true})}
-btn.addEventListener("click",function(){open(!document.body.classList.contains("navOpen"))});
-scrim.addEventListener("click",function(){open(false)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("navOpen"))open(false)});
-function activate(view,scrollTarget){
- if(!views[view])view="home";
- document.documentElement.dataset.view=view;
- document.body.dataset.activeView=view;
- links.forEach(function(a){var on=a.dataset.viewLink===view;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- /* reveal visible blocks; map/Leaflet + galleries need a resize nudge after unhide */
- requestAnimationFrame(function(){
-  document.querySelectorAll('[data-view="'+view+'"] .rv').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*1.15)e.classList.add("in")});
-  window.dispatchEvent(new Event("resize"));
-  if(scrollTarget){var el=document.getElementById(scrollTarget);if(el){window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-84),behavior:"auto"});return}}
-  window.scrollTo({top:0,behavior:"auto"});
- });
-}
-function routeFromHash(initial){
- var h=(location.hash||"").slice(1);
- if(views[h])activate(h,null);
- else if(legacy[h])activate(legacy[h],h);
- else activate("home",null);
-}
-document.querySelectorAll('#topBar a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){
- var id=a.getAttribute("href").slice(1);if(!views[id]&&!legacy[id])return;e.preventDefault();
- open(false);
- if(location.hash!=="#"+id)history.pushState(null,"","#"+id);
- routeFromHash(false);
-})});
-window.addEventListener("hashchange",function(){routeFromHash(false)});
-window.addEventListener("popstate",function(){routeFromHash(false)});
-labels();routeFromHash(true);
-document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(labels,0)});
-new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-var mq=matchMedia("(min-width:821px)");
-function mqChange(m){if(m.matches&&document.body.classList.contains("navOpen"))open(false)}
-if(mq.addEventListener)mq.addEventListener("change",mqChange);
-})();</script>
 </body>
 </html>
