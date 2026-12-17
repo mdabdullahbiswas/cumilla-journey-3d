@@ -629,7 +629,18 @@ pwPrompt:"Admin password:",syncing:"⏳ Saving…",
 syncSaved:"✓ Saved",syncBadPw:"✕ Wrong password — press Save again",
 syncFail:"⚠ Sheet save failed — save again",
 syncOff:"Saved on this phone only",pulled:"☁ Latest settings loaded"}};
-var lang=document.documentElement.lang==="en"?"en":"bn",tab=0,cfg=load(),isDirty=false;
+var TAB_KEYS=["notice","boarding","train","journey","prayer","accounts","data"];
+function tabFromHash(){
+ try{var i=TAB_KEYS.indexOf(decodeURIComponent((location.hash||"").replace(/^#/,"")));return i>=0?i:-1}catch(e){return -1}}
+function initialTab(){
+ var i=tabFromHash();if(i>=0)return i;
+ try{i=TAB_KEYS.indexOf(localStorage.getItem("cumilla-admin-tab")||"")}catch(e){i=-1}
+ return i>=0?i:0}
+function persistTab(){
+ try{localStorage.setItem("cumilla-admin-tab",TAB_KEYS[tab])}catch(e){}
+ try{history.replaceState(null,"","#"+TAB_KEYS[tab])}catch(e){}}
+var lang=document.documentElement.lang==="en"?"en":"bn",tab=initialTab(),cfg=load(),isDirty=false;
+persistTab();
 var openPasses=new Set(); /* boarding passes start collapsed; Edit opens, new pass opens */
 var openPlaces=new Set(); /* journey places start collapsed; Edit opens details */
 var pendingTravPhoto=null,pendingTravName="",pendingTravAmt="",travPhotoBusy=false;
@@ -1481,9 +1492,11 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Escape"&&document.getElementById("tabs").classList.contains("open")){
   setMenu(false);document.getElementById("menuBtn").focus()}});
 document.getElementById("tabs").addEventListener("click",function(e){
- var b=e.target.closest("[data-tab]");if(!b)return;tab=+b.dataset.tab;setMenu(false);render();
+ var b=e.target.closest("[data-tab]");if(!b)return;tab=+b.dataset.tab;persistTab();setMenu(false);render();
  var hd=document.querySelector("header"),pn=document.getElementById("panels");
  window.scrollTo({top:Math.max(0,pn.getBoundingClientRect().top+window.scrollY-(hd?hd.offsetHeight:0)-10),behavior:"smooth"})});
+window.addEventListener("hashchange",function(){
+ var i=tabFromHash();if(i<0||i===tab)return;tab=i;persistTab();setMenu(false);render()});
 function setLang(l){lang=l;try{localStorage.setItem("cumilla-lang",l)}catch(e){}render()}
 document.getElementById("lBN").onclick=function(){setLang("bn")};
 document.getElementById("lEN").onclick=function(){setLang("en")};
