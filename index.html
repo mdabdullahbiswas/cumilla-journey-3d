@@ -101,7 +101,7 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 <div class="cdBox"><b id="cdM">–</b><span id="cdMl"></span></div>
 <div class="cdBox"><b id="cdS">–</b><span id="cdSl"></span></div>
 </div>
-<p class="liveMsg" id="liveMsg" aria-live="polite"></p>
+<p class="liveMsg" id="liveMsg" aria-live="polite" hidden></p>
 <div class="wxGrid">
 <div class="wxPanel"><h3 id="wxTodayT"></h3><div class="wxTop"><span class="wxIcon" id="wxNowIcon">🌤️</span><div><div class="wxTemp" id="wxNowTemp">–</div><div class="wxCond" id="wxNowCond"></div></div></div>
 <div class="wxStats">
@@ -580,7 +580,7 @@ function tbl(r){return '<table class="tt">'+r.map(function(x){return '<tr><td>'+
 
 var TRIP=new Date("2026-12-24T07:45:00+06:00"),WX=null,wxState="loading";
 var L={en:{liveT:"Countdown & weather",liveS:"Time to departure and weather.",badge:"LIVE",target:"Thu, 24 Dec 2026 · 7:45 AM · Kamalapur",d:"Days",h:"Hours",m:"Minutes",sec:"Seconds",
-left:function(d,h,m){return d+" days "+h+" hours "+m+" minutes to departure"},today:"Trip day. Safe travels.",done:"This trip has ended.",
+today:"Trip day. Safe travels.",done:"This trip has ended.",
 todayT:"Cumilla today",tripT:"Trip day · Thu, 24 Dec",feels:"Feels like",hum:"Humidity",wind:"Wind",upd:"Updated",rain:"Rain chance",fog:"Morning fog risk",vis:"Morning visibility",sun:"Sunrise",
 loading:"Loading weather…",unavail:"Weather unavailable. Try again later.",tripWait:"Forecast available closer to the date.",
 fogHigh:"Dense fog is likely on the morning of 24 December. Expect delays and check the train status before leaving.",
@@ -589,7 +589,7 @@ fogLow:"No strong fog signal for the morning of 24 December. Check the train sta
 source:"Open-Meteo · updates every 15 min",fallback:"Typical December weather · live update pending",cached:"Last saved weather · updating…",
 risk:{high:"High",med:"Moderate",low:"Low"},km:" km",kmh:" km/h"},
 bn:{liveT:"কাউন্টডাউন ও আবহাওয়া",liveS:"যাত্রার সময় ও আবহাওয়া।",badge:"লাইভ",target:"বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬ · সকাল ৭:৪৫ · কমলাপুর",d:"দিন",h:"ঘণ্টা",m:"মিনিট",sec:"সেকেন্ড",
-left:function(d,h,m){return "যাত্রার আর "+bn(d)+" দিন "+bn(h)+" ঘণ্টা "+bn(m)+" মিনিট বাকি"},today:"আজই যাত্রার দিন। নিরাপদে ঘুরে আসুন।",done:"ভ্রমণের দিনটি পার হয়ে গেছে।",
+today:"আজই যাত্রার দিন। নিরাপদে ঘুরে আসুন।",done:"ভ্রমণের দিনটি পার হয়ে গেছে।",
 todayT:"আজ কুমিল্লায়",tripT:"যাত্রার দিন · বৃহস্পতিবার, ২৪ ডিসেম্বর",feels:"অনুভূত তাপমাত্রা",hum:"আর্দ্রতা",wind:"বাতাসের গতি",upd:"হালনাগাদ",rain:"বৃষ্টির সম্ভাবনা",fog:"সকালে কুয়াশার ঝুঁকি",vis:"সকালের দৃশ্যমানতা",sun:"সূর্যোদয়",
 loading:"আবহাওয়া আসছে…",unavail:"আবহাওয়া পাওয়া যাচ্ছে না। পরে আবার দেখুন।",tripWait:"তারিখ কাছে এলে পূর্বাভাস দেখা যাবে।",
 fogHigh:"২৪ ডিসেম্বর সকালে ঘন কুয়াশার সম্ভাবনা বেশি। দেরি হতে পারে; বের হওয়ার আগে ট্রেনের অবস্থা দেখে নিন।",
@@ -624,8 +624,9 @@ function renderLive(){
  setWx("wxSource",wxState==="fallback"?t.fallback:wxState==="cache"?t.cached:t.source);
  var diff=TRIP-new Date(),d=0,h=0,m=0,sec=0;
  if(diff>0){sec=Math.floor(diff/1000);d=Math.floor(sec/86400);h=Math.floor(sec%86400/3600);m=Math.floor(sec%3600/60);sec=sec%60;
-  setWx("liveMsg",t.left(d,h,m));}
- else setWx("liveMsg",new Date()<new Date("2026-12-25T00:00:00+06:00")?t.today:t.done);
+  /* Main countdown above is enough; no duplicate "time left" sentence. */
+  setWx("liveMsg","");$("liveMsg").hidden=true;}
+ else{setWx("liveMsg",new Date()<new Date("2026-12-25T00:00:00+06:00")?t.today:t.done);$("liveMsg").hidden=false;}
  setWx("cdD",digits(d));setWx("cdH",pad2(h));setWx("cdM",pad2(m));setWx("cdS",pad2(sec));
  if(!WX){setWx("wxNowCond",wxState==="error"?t.unavail:t.loading);return}
  var c=WX.current||{},ci=wxInfo(c.weather_code,c.is_day);
