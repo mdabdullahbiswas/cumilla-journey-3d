@@ -1646,3 +1646,37 @@ html[lang=bn] .bpPax small{letter-spacing:.02em;font-size:12px}
 #bpSec .pass>.bpPax{padding:12px 24px}
 @media(max-width:720px){#bpSec .pass>.bpPax{padding:11px 16px}}
 .al-main>.bpWatermark{position:absolute}
+
+/* Boarding-pass large view: controls never overlay the pass */
+#bpLb{background:#031209;padding:76px 84px 34px}
+#bpLb.open{display:block}
+.bpLbWrap{max-width:min(1040px,calc(100vw - 168px))}
+#bpLb .bpPv{left:18px}
+#bpLb .bpNx{right:18px}
+#bpLb .bpX{top:14px;right:18px}
+.bpBig .al-time{white-space:nowrap}
+.bpBig .al-route{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+@media(max-width:720px){
+ #bpLb{padding:70px 10px 0;overflow:hidden}
+ #bpLb.open{display:grid;grid-template-rows:minmax(0,1fr) 76px}
+ .bpLbWrap{max-width:100%;width:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:18px;scrollbar-width:none}
+ .bpLbWrap::-webkit-scrollbar{display:none}
+ #bpLb::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(76px + env(safe-area-inset-bottom,0px));background:#031209;border-top:1px solid rgba(245,196,67,.28);z-index:1}
+ #bpLb .bpPv,#bpLb .bpNx{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:3}
+ #bpLb .bpPv{left:16px}
+ #bpLb .bpNx{right:16px}
+ #bpLb .bpX{top:calc(10px + env(safe-area-inset-top,0px));right:10px}
+ .bpLbCnt{position:fixed;left:50%;bottom:calc(27px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;margin:0;white-space:nowrap}
+ .bpBig .al-code{font-size:clamp(38px,11.5vw,52px)}
+ .bpBig .al-time{font-size:clamp(23px,7vw,30px)}
+ .bpBig .al-route{gap:6px}
+}
+/* Large pass lives outside #bpSec, so give it the same card layout */
+#bpLb .pass.bpBig{display:block;grid-template-columns:none;border-radius:18px;overflow:hidden;border:1px solid #cfe3d2;color:#10281a;background:radial-gradient(700px 260px at 85% -10%,rgba(245,196,67,.16),transparent 60%),repeating-radial-gradient(circle at 115% 120%,transparent 0 14px,rgba(10,122,61,.05) 14px 15px),linear-gradient(180deg,#fffefa,#fbf7ea);box-shadow:0 34px 64px -30px rgba(6,60,32,.6),0 4px 14px -6px rgba(6,60,32,.35)}
+:root:not([data-theme="light"]) #bpLb .pass.bpBig{background:radial-gradient(700px 260px at 85% -10%,rgba(245,196,67,.14),transparent 60%),repeating-radial-gradient(circle at 115% 120%,transparent 0 14px,rgba(245,196,67,.055) 14px 15px),linear-gradient(165deg,#102e1d,#081a0f 72%);border-color:rgba(245,196,67,.45);color:#eaf6e2}
+#bpLb .pass.bpBig>div{padding:0}
+#bpLb .pass.bpBig>.bpPax{padding:12px 24px}
+.bpLbWrap{animation:bpFade .32s ease both}
+@keyframes bpFade{from{opacity:0}to{opacity:1}}
+@media(max-width:720px){#bpLb .pass.bpBig>.bpPax{padding:11px 16px}}
+.bpLbWrap{animation:none}
