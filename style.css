@@ -2492,19 +2492,18 @@ html[lang=bn] #placePop .ppHist{font-size:16.5px;line-height:1.85}
 /* Lightbox fully opaque: popup close must not ghost through behind it */
 #lb{background:#04120a}
 
-/* ===== Header title typography only (2026-12-18) =====
-   Header stays the previous flat full-width bar; only the
-   "কুমিল্লা ভ্রমণ" wordmark itself is richer and larger. */
+/* ===== Header title: always English "Cumilla Tour" (2026-12-18) =====
+   Header stays the previous flat full-width bar in both languages;
+   only the bold English wordmark is shown, with room so it never clips. */
 #topBar .brandL{overflow:visible}
-#topBar #logo{
- font-size:24px;line-height:1.5;letter-spacing:.015em;
- overflow:visible;text-overflow:clip;
- padding:.1em .05em .06em;margin:-.1em -.05em -.06em;
+html[lang="bn"] #topBar #logo,html[lang="en"] #topBar #logo{
+ font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;
+ font-size:23px;font-weight:800;line-height:1.35;letter-spacing:.01em;
+ white-space:nowrap;overflow:visible;text-overflow:clip;
+ padding:.12em .06em .08em;margin:-.12em -.06em -.08em;
  background:linear-gradient(180deg,#fff6cf 0%,#fbe7a6 38%,#f5c443 72%,#d99a16 100%);
  -webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(0 0 14px rgba(245,196,67,.28))}
-html[lang="bn"] #topBar #logo{font-family:"Tiro Bangla","Hind Siliguri",serif;font-size:23px;font-weight:700;font-synthesis:weight;-webkit-text-stroke:.45px rgba(251,231,166,.65);letter-spacing:.01em}
 @media(max-width:720px){
- #topBar #logo{font-size:20px}
- html[lang="bn"] #topBar #logo{font-size:19.5px}
+ html[lang="bn"] #topBar #logo,html[lang="en"] #topBar #logo{font-size:20px}
 }
