@@ -401,7 +401,7 @@ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en)
 </script>
 <section id="routeSec"><h2 class="s rv" id="oT"></h2><div class="strip rv" id="strip"></div></section>
 <section id="packing"><h2 class="s rv" id="pT"></h2><p class="sub rv" id="pS"></p><ul class="pack" id="pack"></ul></section>
-<section id="bgSec"><h2 class="s" id="bgT"></h2><p class="sub" id="bgS"></p><div class="bgx" id="bgP"></div><div class="bgx" id="bgL" style="margin-top:18px"></div></section>
+<section id="bgSec"><h2 class="s" id="bgT"></h2><p class="sub" id="bgS"></p><div class="bgx" id="bgCard"><div id="bgP"></div><div id="bgL"></div></div></section>
 <script type="application/json" id="bgData">{"items":[{"en":"Train fare, round trip","bn":"ট্রেন ভাড়া (যাওয়া-আসা)","amt":500},{"en":"Online ticket charge","bn":"অনলাইন টিকিট চার্জ","amt":40},{"en":"CNG, auto and rickshaw","bn":"সিএনজি, অটো ও রিকশা","amt":180},{"en":"Entry tickets","bn":"প্রবেশ টিকিট","amt":120},{"en":"Water and miscellaneous","bn":"পানি ও ছোটখাটো","amt":60}],"members":[],"entries":[]}</script>
 
 <script>
@@ -420,14 +420,14 @@ var T={en:{h:"Trip budget & accounts",s:"",pp:"Fare per person",plan:"Where the 
  by:"by",fund:"From the fund",autoPass:"Boarding pass fare (auto)",shareEach:"Share each",settlement:"Final settlement — trip completed",
  refund:"Gets back ",owes:"Owes ",settled:"Settled",completed:"✓ Trip completed",notYet:"Accounts are live. Final who-owes / who-gets-back shows when the trip is marked completed.",
  empty:"Travellers, payments and expenses added in the admin panel will show here live for everyone.",
- note:"Budget excludes food. Local fares total about ৳105–190/person shared; ৳180 is kept in the budget. Above each range is a loss — negotiate before boarding."},
+ note:"Local fares run about ৳105–190/person shared — agree the fare before boarding."},
 bn:{h:"ভ্রমণের বাজেট ও হিসাব",s:"",pp:"জনপ্রতি ভাড়া",plan:"টাকা কোথায় যাবে (খাবার বাদে)",
  travellers:"যাত্রী",collected:"মোট জমা",spent:"মোট খরচ",balance:"হাতে আছে",minus:"মাইনাস — জমার চেয়ে খরচ বেশি",
  whoPaid:"কে কত টাকা দিয়েছেন",paidIn:"মোট দিয়েছেন",dep:"জমা",own:"নিজের পকেট থেকে",expenses:"কোথায় কত খরচ",payments:"কার কাছ থেকে কখন টাকা এসেছে",
  by:"খরচ করেছেন",fund:"ফান্ড থেকে",autoPass:"বোর্ডিং পাসের ভাড়া (অটো)",shareEach:"জনপ্রতি ভাগ",settlement:"শেষ হিসাব — ভ্রমণ সম্পন্ন",
  refund:"ফেরত পাবেন ",owes:"দিতে হবে ",settled:"মেটানো",completed:"✓ ভ্রমণ সম্পন্ন",notYet:"হিসাব লাইভ চলছে। কে কত দেবেন আর কে কত ফেরত পাবেন — ভ্রমণ সম্পন্ন হলেই শেষ হিসাব দেখাবে।",
  empty:"অ্যাডমিন প্যানেলে যাত্রী, জমা আর খরচ যোগ করলেই এখানে সবার জন্য লাইভ দেখাবে।",
- note:"বাজেটে খাবার ধরা নেই। লোকাল ভাড়া শেয়ারে জনপ্রতি মোট প্রায় ১০৫–১৯০ টাকা; বাজেটে ১৮০ টাকা ধরা। রেঞ্জের উপরে গেলে লস — ওঠার আগে দর ঠিক করুন।"}};
+ note:"লোকাল ভাড়া শেয়ারে জনপ্রতি প্রায় ১০৫–১৯০ টাকা — ওঠার আগে দর ঠিক করুন।"}};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function dg(s){return String(s).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})}
 function fm(v,b){var s=Math.round(Math.abs(v)).toLocaleString("en-US");return (v<0?"−":"")+(b?dg(s)+" টাকা":"৳"+s)}
@@ -489,10 +489,10 @@ function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=fu
  var c=ledger(),key=JSON.stringify([c,b,ITEMS]);$("bgT").textContent=t.h;$("bgS").textContent=t.s;
  if(key===last)return;last=key;
  var pp=sum(ITEMS,function(x){return x.amt}),pl=ITEMS.map(function(x){return[b?x.bn:x.en,x.amt]});
- P.innerHTML='<div class="bgx-tk"><div class="bgx-l"><small>'+t.pp+'</small><b class="bgx-fare">'+fm(pp,b)+'</b>'+rib(pl.map(function(x){return x[1]}))+'</div></div>'
- +'<h3 class="bgx-h">'+t.plan+'</h3><ul class="bgx-li">'+pl.map(function(x,i){
+ P.innerHTML='<div class="bgx-plan"><div class="bgx-planFare"><small>'+t.pp+'</small><b>'+fm(pp,b)+'</b></div>'
+ +'<div class="bgx-planList"><h3>'+t.plan+'</h3><ul>'+pl.map(function(x,i){
    return'<li><i class="bgx-k" style="background:'+COL[i%6]+'"></i><span>'+esc(x[0])+'</span><em class="bgx-dots"></em><b>'+fm(x[1],b)+'</b></li>'}).join("")
- +'</ul><small class="bgx-n">'+t.note+'</small>';
+ +'</ul></div></div><div class="bgx-planRib">'+rib(pl.map(function(x){return x[1]}))+'</div><small class="bgx-planNote">'+t.note+'</small>';
  L.hidden=false;
  if(!c.has){L.innerHTML='<p class="bgx-empty">'+t.empty+'</p>';return}
  var h='<div class="bgx-sum bgx-sum4">'
@@ -501,8 +501,6 @@ function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=fu
   +'<div><small>'+t.spent+'</small><b>'+fm(c.totalExp,b)+'</b></div>'
   +'<div><small>'+t.balance+'</small><b'+(c.balance<0?' class="neg"':'')+'>'+fm(c.balance,b)+'</b>'
   +(c.balance<0?'<small class="bgx-minus">'+t.minus+'</small>':'')+'</div></div>';
- if(c.names.length)h+='<div class="bgx-trav">'+c.names.map(function(tv){var nm=dispV(tv,"name",b);
-   return'<span class="bgx-tchip"><i>'+esc(Array.from(nm)[0]||"")+'</i>'+esc(nm)+'</span>'}).join("")+'</div>';
  if(c.rows.length){
   h+='<h3 class="bgx-h">'+(c.completed?t.settlement:t.whoPaid)+'</h3>';
   if(c.completed)h+='<p class="bgx-share">'+t.completed+' · '+t.shareEach+': <b>'+fm(c.share,b)+'</b></p>';
@@ -513,9 +511,10 @@ function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=fu
    else chip='<span class="bgx-chip">'+fm(r.paid,b)+'</span>';
    var w=c.share>0?Math.min(100,Math.round(r.paid/c.share*100)):(r.paid>0?100:0);
    var rname=dispV(r,"name",b);
-   return'<li><span class="bgx-av">'+esc(Array.from(rname)[0]||"")+'</span><div><b>'+esc(rname)+'</b><small>'
-    +t.dep+' '+fm(r.dep,b)+(r.own?' · '+t.own+' '+fm(r.own,b):'')
-    +(c.completed?' · '+t.shareEach+' '+fm(c.share,b):'')+'</small></div>'+chip
+   var sub=(r.own?t.dep+' '+fm(r.dep,b)+' · '+t.own+' '+fm(r.own,b):'')
+    +(c.completed?(r.own?' · ':'')+t.shareEach+' '+fm(c.share,b):'');
+   return'<li><span class="bgx-av">'+esc(Array.from(rname)[0]||"")+'</span><div><b>'+esc(rname)+'</b>'
+    +(sub?'<small>'+sub+'</small>':'')+'</div>'+chip
     +'<div class="bgx-tr" aria-hidden="true"><i style="width:'+w+'%"></i></div></li>'}).join("")+'</ul>';
   if(!c.completed)h+='<p class="bgx-n2">'+t.notYet+'</p>';
  }
@@ -534,7 +533,7 @@ function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=fu
  }
  L.innerHTML=h}
 draw();
-if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.25});io.observe(P);io.observe(L)}else{P.classList.add("in");L.classList.add("in")}
+if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.25});io.observe(document.getElementById("bgCard"))}else{document.getElementById("bgCard").classList.add("in")}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(draw,0)});
 })();
 </script>
