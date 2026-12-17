@@ -2149,3 +2149,17 @@ html[lang=bn] .pass>.bpPax small{font-size:8.5px;letter-spacing:.1em}
  #mapSec .mapLeg{min-height:48px}
 }
 @media(max-width:720px){#mapSec .mapLeg{border-radius:18px}}
+
+/* ===== gold divider under all section headings, incl. prayer times (2026-12-17) ===== */
+h2.s::after{
+ content:"";display:block;width:min(230px,58vw);height:2px;margin-top:14px;border-radius:99px;
+ background:linear-gradient(90deg,transparent 0,#c9961e 12%,#f5c443 38%,#ffe9a8 55%,#f5c443 72%,transparent 100%);
+ box-shadow:0 1px 10px rgba(245,196,67,.45);
+ transform:none;transition:none;
+}
+h2.s.in::after{width:min(230px,58vw);transform:none}
+#pray #ptT{margin-bottom:26px}
+@media(max-width:720px){
+ h2.s::after,h2.s.in::after{width:min(190px,52vw);margin-top:11px}
+ #pray #ptT{margin-bottom:22px}
+}
