@@ -1680,3 +1680,171 @@ html[lang=bn] .bpPax small{letter-spacing:.02em;font-size:12px}
 @keyframes bpFade{from{opacity:0}to{opacity:1}}
 @media(max-width:720px){#bpLb .pass.bpBig>.bpPax{padding:11px 16px}}
 .bpLbWrap{animation:none}
+
+/* ===== Boarding pass: real compact proportions (~2.2:1+, dense, no dead space) ===== */
+#passList{gap:18px}
+#bpSec .pass.bpCard,#bpLb .pass.bpBig{width:100%;max-width:840px;margin-inline:auto;border-radius:14px}
+.al-head{padding:8px 16px;gap:10px}
+.al-logo{width:34px;height:34px;border-radius:9px}
+.al-logo svg{width:20px;height:20px}
+.al-brand b{font-size:17px}
+.al-brand small{font-size:9.5px}
+html[lang=bn] .al-brand small{font-size:11px}
+.al-bp{font-size:12px}
+.al-class{font-size:10px;padding:1px 9px}
+#bpSec .pass>.bpPax,#bpLb .pass.bpBig>.bpPax{padding:7px 18px;gap:8px;flex-wrap:nowrap}
+.bpPax small{display:inline;font-size:9.5px}
+html[lang=bn] .bpPax small{font-size:11px}
+.bpPax b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpTag,.bpDemoBadge{font-size:10.5px;padding:2px 10px;white-space:nowrap}
+.al-body{grid-template-columns:1fr 168px}
+.al-main{padding:14px 18px 12px}
+.al-route{gap:6px}
+.al-city>small:first-child{font-size:9.5px;margin-bottom:0}
+html[lang=bn] .al-city>small:first-child{font-size:11px}
+.al-code{font-size:44px;line-height:1}
+.al-city>b{font-size:14px;margin-top:2px}
+.al-time{font-size:24px;margin-top:1px;white-space:nowrap}
+.al-sub{font-size:9px;margin-top:1px}
+html[lang=bn] .al-sub{font-size:10.5px}
+.al-mid{min-width:78px;padding-top:20px;gap:0}
+.al-arc{width:78px;height:26px}
+.al-train-ic{width:30px;height:30px;margin-top:-12px}
+.al-train-ic svg{width:17px;height:17px}
+.al-dur{font-size:11px;padding:2px 9px;margin-top:4px}
+.al-fields{margin-top:12px}
+.al-fields>div{padding:7px 10px 6px}
+.al-fields dt{font-size:9px}
+html[lang=bn] .al-fields dt{font-size:10.5px}
+.al-fields dd{font-size:15px;margin-top:1px}
+.al-fields small{font-size:10px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-note{margin-top:8px;font-size:11.5px}
+.bpWatermark{font-size:76px}
+.al-stub{gap:6px;padding:12px 14px 10px}
+.al-stub-top span{font-size:9px}
+html[lang=bn] .al-stub-top span{font-size:10.5px}
+.al-stub-top b{font-size:15px}
+.al-qr{width:96px;height:96px;padding:4px;border-radius:9px}
+.al-stub-f{gap:5px 10px}
+.al-stub-f dt{font-size:8.5px}
+html[lang=bn] .al-stub-f dt{font-size:10px}
+.al-stub-f dd{font-size:13px}
+.al-stub-f dd.big{font-size:16px}
+.al-bar{height:24px}
+.al-code2{font-size:8.5px}
+/* Large view: same real proportions, just centred — not inflated */
+.bpLbWrap{max-width:min(840px,calc(100vw - 168px))}
+#bpLb .pass.bpBig .al-code{font-size:44px}
+#bpLb .pass.bpBig .al-time{font-size:24px}
+#bpLb .pass.bpBig .al-qr{width:96px;height:96px}
+@media(max-width:720px){
+ #bpSec .pass.bpCard{max-width:100%}
+ .al-head{padding:7px 12px;gap:8px}
+ .al-logo{width:30px;height:30px}
+ .al-brand b{font-size:14.5px;white-space:nowrap}
+ .al-brand small{font-size:8.5px}
+ html[lang=bn] .al-brand small{font-size:10px}
+ .al-bp{display:none}
+ #bpSec .pass>.bpPax,#bpLb .pass.bpBig>.bpPax{padding:6px 12px}
+ .bpPax b{font-size:13.5px}
+ .al-body{grid-template-columns:1fr}
+ .al-main{padding:11px 13px 10px}
+ .al-route{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)}
+ .al-code{font-size:34px}
+ .al-city>b{font-size:12.5px}
+ .al-time{font-size:20px}
+ .al-mid{min-width:54px;padding-top:16px}
+ .al-arc{width:54px;height:20px}
+ .al-train-ic{width:26px;height:26px;margin-top:-10px}
+ .al-dur{font-size:10px;padding:1px 7px}
+ .al-fields{grid-template-columns:repeat(4,1fr);margin-top:10px}
+ .al-fields>div{padding:6px 6px 5px;border-bottom:1px dashed rgba(10,122,61,.3)}
+ .al-fields>div:nth-child(2n){border-right:1px dashed rgba(10,122,61,.3)}
+ .al-fields>div:nth-child(4n){border-right:0}
+ .al-fields>div:nth-last-child(-n+4){border-bottom:0}
+ .al-fields dt{font-size:8px;letter-spacing:.06em}
+ html[lang=bn] .al-fields dt{font-size:9.5px}
+ .al-fields dd{font-size:12.5px;overflow-wrap:anywhere}
+ .al-fields small{display:none}
+ .al-note{font-size:11px;margin-top:7px}
+ .bpWatermark{font-size:54px}
+ /* Stub becomes a compact horizontal strip: QR left, fields right */
+ .al-stub{display:grid;grid-template-columns:82px 1fr;align-items:center;column-gap:14px;row-gap:5px;padding:10px 14px 9px;text-align:left}
+ .al-stub-top{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:8px}
+ .al-qr{width:82px;height:82px}
+ .al-stub-f{max-width:none}
+ .al-bar{grid-column:1/-1;height:20px}
+ .al-code2{grid-column:1/-1;text-align:center}
+ .bpLbWrap{max-width:100%}
+ #bpLb .pass.bpBig .al-code{font-size:34px}
+ #bpLb .pass.bpBig .al-time{font-size:20px}
+ #bpLb .pass.bpBig .al-qr{width:82px;height:82px}
+ #bpLb .pass.bpBig .al-city>b{font-size:12.5px}
+ #bpLb .pass.bpBig .al-fields dd{font-size:12.5px}
+ #bpLb .pass.bpBig .al-stub-f dd.big{font-size:16px}
+}
+
+/* compact pass fixes: label spacing, stub code never clipped, mobile head one row */
+.bpPax>div{display:flex;align-items:baseline;gap:10px;min-width:0}
+.al-code2{white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.3}
+.al-code{font-size:40px}.al-time{font-size:22px}
+#bpLb .pass.bpBig .al-code{font-size:40px}#bpLb .pass.bpBig .al-time{font-size:22px}
+.al-main{padding:12px 18px 10px}
+.al-fields>div{padding:6px 10px 5px}
+@media(max-width:720px){
+ .al-head-r{flex-direction:row;align-items:center;min-width:0}
+ .al-code{font-size:32px}.al-time{font-size:19px}
+ #bpLb .pass.bpBig .al-code{font-size:32px}#bpLb .pass.bpBig .al-time{font-size:19px}
+ .al-main{padding:10px 13px 9px}
+ .bpPax>div{gap:7px}
+}
+
+@media(max-width:720px){
+ .al-head{flex-wrap:nowrap}
+ .al-head-r{flex:none;flex-basis:auto}
+ .al-brand b{overflow:hidden;text-overflow:ellipsis}
+ .bpPax small{white-space:nowrap;font-size:8.5px;letter-spacing:.08em}
+ html[lang=bn] .bpPax small{font-size:10px;letter-spacing:0}
+ .bpPax b{font-size:13px}
+ .al-fields dd{white-space:nowrap;font-size:11.5px}
+ .al-fields dt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* BN compact pass: nothing clipped in stub/head */
+.al-head-r{flex:none}
+.al-brand{min-width:0}
+.al-brand b{overflow:hidden;text-overflow:ellipsis}
+.al-stub-f>div{min-width:0}
+.al-stub-f dt,.al-stub-f dd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-fields small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[lang=bn] .al-time{font-size:20px}
+html[lang=bn] .al-stub-f dt{font-size:9px}
+@media(max-width:720px){html[lang=bn] .al-time{font-size:17px}}
+
+.al-body{grid-template-columns:1fr 188px}
+.al-stub{padding:12px 12px 10px}
+.al-stub-f{gap:5px 8px}
+.al-stub-f dd.big{font-size:14px}
+.al-stub-f dd{font-size:12px}
+.al-bp{font-size:11px}
+@media(max-width:720px){.al-body{grid-template-columns:1fr}.al-stub-f dd.big{font-size:16px}.al-stub-f dd{font-size:13px}}
+
+#bpSec .pass>.al-head,#bpLb .pass.bpBig>.al-head{padding:7px 16px}
+@media(max-width:720px){#bpSec .pass>.al-head,#bpLb .pass.bpBig>.al-head{padding:6px 12px}}
+
+/* dense like a real pass: drop duplicate sub-labels / field footnotes (fare note kept) */
+.al-sub{display:none}
+.al-fields small{display:none}
+.al-fields>div:nth-child(8) small{display:block}
+
+.al-qr{width:88px;height:88px}
+.al-bar{height:20px}
+.al-stub{gap:5px;padding:10px 12px 9px}
+@media(max-width:720px){.al-fields small{display:none}.al-qr{width:82px;height:82px}}
+
+.pass .al-sub{display:none}
+.pass .al-fields small{display:none}
+.pass .al-fields>div:nth-child(8) small{display:block}
+@media(max-width:720px){.pass .al-fields small{display:none}}
+
+@media(max-width:720px){.pass .al-fields>div:nth-child(8) small{display:none}}
