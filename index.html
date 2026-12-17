@@ -403,9 +403,20 @@ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en)
 
 <script>
 (function(){var P=document.getElementById("bgP"),L=document.getElementById("bgL");if(!P)return;
-var D;try{D=JSON.parse(document.getElementById("bgData").textContent)}catch(e){return}
-if(window.CUMILLA_CFG&&CUMILLA_CFG.budgetItems&&CUMILLA_CFG.budgetItems.length)
-D.items=CUMILLA_CFG.budgetItems.map(function(x){return{en:x.en,bn:x.bn,amt:+x.amt||0}});
+var DEFAULT_ITEMS=[{en:"Train fare, round trip",bn:"ট্রেন ভাড়া (যাওয়া-আসা)",amt:500},{en:"Online ticket charge",bn:"অনলাইন টিকিট চার্জ",amt:40},{en:"CNG, auto and rickshaw",bn:"সিএনজি, অটো ও রিকশা",amt:180},{en:"Entry tickets",bn:"প্রবেশ টিকিট",amt:120},{en:"Water and miscellaneous",bn:"পানি ও ছোটখাটো",amt:60}];
+var D;try{D=JSON.parse(document.getElementById("bgData").textContent)}catch(e){D=null}
+if(!D||typeof D!=="object")D={items:DEFAULT_ITEMS,members:[],entries:[]};
+function cleanItems(items){
+ if(!Array.isArray(items)||!items.length)return null;
+ var cleaned=items.map(function(x,i){
+  var d=DEFAULT_ITEMS[i]||{},amt=Number(x&&x.amt);
+  return{en:(x&&x.en)||d.en||"",bn:(x&&x.bn)||d.bn||(x&&x.en)||"",amt:isFinite(amt)&&amt>0?amt:(d.amt||0)};
+ }).filter(function(x){return x.amt>0&&(x.en||x.bn)});
+ return cleaned.length?cleaned:null;
+}
+D.items=cleanItems(window.CUMILLA_CFG&&window.CUMILLA_CFG.budgetItems)||cleanItems(D.items)||DEFAULT_ITEMS.slice();
+if(!Array.isArray(D.members))D.members=[];
+if(!Array.isArray(D.entries))D.entries=[];
 var SHEET_URL=""; /* planned budget is fixed in bgData; sheet override disabled */
 var COL=["#0f5a2e","#f5c443","#1b8a47","#9fd6f2","#b4532a","#55c27a"],last="";
 var T={en:{h:"Trip budget",s:"Per-person planned cost, excluding food.",pp:"Fare per person",plan:"Where the fare goes (excl. food)",sp:"Spent so far",ph:"Share each",left:"Cash in hand",ex:"Where the money went",pd:"Who paid, who gets back",dep:"Deposited",own:"Paid directly",sh:"Share",rf:"Gets back ",due:"Owes ",ok:"Settled",all:"All entries",fund:"From the fund",depl:"Deposit",note:"Budget excludes food. Local fares total about ৳105–190/person shared; ৳180 is kept in the budget. Above each range is a loss — negotiate before boarding."},
