@@ -157,6 +157,9 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(24
 .ledRow{display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .ledRow.wrap{flex-wrap:wrap}.ledRow input{flex:1;min-width:110px}
 .ledRow .expDel{flex:none}
+.travAuto{border:1px dashed var(--line);border-radius:14px;padding:9px 12px;background:var(--surf)}
+.travAuto b{flex:1;min-width:0;overflow-wrap:anywhere}
+.travSrc{flex:none;font-size:12px;font-weight:800;color:#177245;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .ownChk{display:flex!important;flex-direction:row!important;align-items:center;gap:7px;font-weight:700;padding-bottom:10px}
 .ownChk input{width:20px;height:20px;accent-color:#0f5a2e}
 .expRow.auto{opacity:.85}
@@ -254,7 +257,7 @@ passDelAsk:"এই বোর্ডিং পাসটা মুছে যাব�
 passAdded2:"✓ নতুন পাস যোগ হয়েছে, এখন সেভ করুন",passMadeReal:"✓ রিয়েল করা হয়েছে, এখন সেভ করুন",
 pf:{tag:"ট্যাগ / লেবেল (ঐচ্ছিক)",name:"যাত্রীর নাম (ঐচ্ছিক)",from:"কোথা থেকে",fromCode:"কোড (যেমন DAC)",to:"কোথায়",toCode:"কোড (যেমন CUM)",dep:"ছাড়ার সময়",arr:"পৌঁছানোর সময়",boarding:"বোর্ডিং সময়",date:"তারিখ",train:"ট্রেনের নাম",trainNo:"ট্রেন নম্বর",coach:"কোচ (সিলেক্ট করুন)",seat:"আসন (সিলেক্ট / Standing)",cls:"শ্রেণি",fare:"ভাড়া",fareNote:"ভাড়ার নোট (ঐচ্ছিক)",platform:"প্ল্যাটফর্ম",note:"নোট (ঐচ্ছিক)"},
 ledT:"যাত্রী ও হিসাব",ledS:"কে কে যাবেন, কে কখন কত টাকা দিলেন, কোথায় কত খরচ — সব এখানে লিখুন। সেভ করলেই পাবলিক সাইটে লাইভ দেখাবে। বোর্ডিং পাসের ভাড়া নিজে থেকে খরচে যোগ হবে (ডেমো পাস বাদে)। কেউ নিজের পকেট থেকে খরচ করলে “নিজের পকেট” টিক দিন — তাহলে সেটা তার দেওয়া টাকায় যোগ হবে।",
-travT:"কে কে যাবেন",travPh:"যাত্রীর নাম",travAdd:"＋ যাত্রী যোগ করুন",travEmpty:"এখনো কোনো যাত্রী যোগ হয়নি।",
+travT:"কে কে যাবেন",travPh:"যাত্রীর নাম",travAdd:"＋ যাত্রী যোগ করুন",travEmpty:"এখনো কোনো যাত্রী যোগ হয়নি।",travFromPass:"🎫 বোর্ডিং পাস থেকে",travFromPay:"টাকা জমা থেকে",travFromExp:"খরচ থেকে",
 payT:"টাকা জমা — কে কখন কত দিলেন",payName:"কে দিলেন",payAmt:"টাকা",payWhen:"কখন",payAdd:"＋ জমা যোগ করুন",payEmpty:"এখনো কোনো জমা নেই।",
 exT2:"খরচ — কোথায় কত, কে খরচ করলেন",exTitle:"কীসে খরচ",exBy:"কে খরচ করলেন",exOwn:"নিজের পকেট থেকে",exAdd2:"＋ খরচ যোগ করুন",exEmpty2:"এখনো কোনো খরচ নেই।",
 sumT:"হিসাবের সারাংশ",sumTrav:"যাত্রী",sumColl:"মোট জমা",sumSpent:"মোট খরচ",sumBal:"হাতে আছে",sumShare:"জনপ্রতি ভাগ",sumMinus:"মাইনাস!",
@@ -295,7 +298,7 @@ passDelAsk:"This boarding pass will be deleted. Sure?",passAdded:"✓ Real pass 
 passAdded2:"✓ New pass added, now press Save",passMadeReal:"✓ Made real, now press Save",
 pf:{tag:"Tag / label (optional)",name:"Passenger name (optional)",from:"From",fromCode:"Code (e.g. DAC)",to:"To",toCode:"Code (e.g. CUM)",dep:"Departure time",arr:"Arrival time",boarding:"Boarding time",date:"Date",train:"Train name",trainNo:"Train number",coach:"Coach (select)",seat:"Seat (select / Standing)",cls:"Class",fare:"Fare",fareNote:"Fare note (optional)",platform:"Platform",note:"Note (optional)"},
 ledT:"Travellers & accounts",ledS:"Who is going, who paid when and how much, and where money was spent — write it here. Save and it shows live on the public site. Boarding pass fares add to expenses automatically (demo passes excluded). If someone paid from their own pocket, tick “Own pocket” so it counts as their contribution.",
-travT:"Who is going",travPh:"Traveller name",travAdd:"＋ Add traveller",travEmpty:"No travellers added yet.",
+travT:"Who is going",travPh:"Traveller name",travAdd:"＋ Add traveller",travEmpty:"No travellers added yet.",travFromPass:"🎫 From boarding pass",travFromPay:"From payment",travFromExp:"From expense",
 payT:"Payments — who paid when",payName:"Who paid",payAmt:"Amount ৳",payWhen:"When",payAdd:"＋ Add payment",payEmpty:"No payments yet.",
 exT2:"Expenses — what, how much, who paid",exTitle:"What for",exBy:"Who paid it",exOwn:"From own pocket",exAdd2:"＋ Add expense",exEmpty2:"No expenses yet.",
 sumT:"Summary",sumTrav:"Travellers",sumColl:"Collected",sumSpent:"Spent",sumBal:"Balance",sumShare:"Share each",sumMinus:"Minus!",
@@ -367,26 +370,43 @@ function normCfg(){
 function passExpenses(){
  return (Array.isArray(cfg.passes)?cfg.passes:[]).filter(function(p){return p&&!p.demo&&amtOf(p.fare)>0})
   .map(function(p){return{title:null,pass:p,amt:amtOf(p.fare),by:p.name||"",at:p.date||"",own:false,auto:true}})}
+function cleanName(v){return String(v==null?"":v).trim()}
+/* Every traveller name, wherever it was written: the traveller list itself,
+   a real boarding pass, a payment, or an expense. Display/count only —
+   derived names are never written back into cfg.travellers. */
+function allTravellers(){
+ normCfg();
+ var out=[],seen={};
+ function add(name,src){
+  var nm=cleanName(name);if(!nm)return;
+  if(!seen[nm]){seen[nm]={name:nm,sources:[],explicit:!src};out.push(seen[nm])}
+  if(!src)seen[nm].explicit=true
+  if(src&&seen[nm].sources.indexOf(src)<0)seen[nm].sources.push(src)}
+ cfg.travellers.forEach(function(x){add(x.name,null)});
+ (Array.isArray(cfg.passes)?cfg.passes:[]).forEach(function(p){
+  if(p&&!p.demo)add(p.name,"pass")});
+ cfg.payments.forEach(function(x){add(x.name,"pay")});
+ cfg.expenses.forEach(function(x){add(x.by,"exp")});
+ return out}
 function ledgerCalc(){
  normCfg();
- var trav=cfg.travellers.map(function(x){return x.name});
+ var all=allTravellers();
+ var trav=all.map(function(x){return x.name});
  var pays=cfg.payments.filter(function(x){return amtOf(x.amt)>0});
  var exps=cfg.expenses.filter(function(x){return amtOf(x.amt)>0}).concat(passExpenses());
- var names=trav.slice();
- pays.concat(exps).forEach(function(x){var nm=x.name||x.by;if(nm&&names.indexOf(nm)<0)names.push(nm)});
  var collected=pays.reduce(function(s,x){return s+amtOf(x.amt)},0);
  var fundExp=exps.filter(function(x){return !x.own}).reduce(function(s,x){return s+amtOf(x.amt)},0);
  var totalExp=exps.reduce(function(s,x){return s+amtOf(x.amt)},0);
- var n=Math.max(1,trav.length||names.length||1),share=totalExp/n;
- var rows=names.map(function(nm){
-  var dep=pays.filter(function(x){return x.name===nm}).reduce(function(s,x){return s+amtOf(x.amt)},0);
-  var own=exps.filter(function(x){return x.own&&x.by===nm}).reduce(function(s,x){return s+amtOf(x.amt)},0);
+ var share=totalExp/Math.max(1,trav.length);
+ var rows=trav.map(function(nm){
+  var dep=pays.filter(function(x){return cleanName(x.name)===nm}).reduce(function(s,x){return s+amtOf(x.amt)},0);
+  var own=exps.filter(function(x){return x.own&&cleanName(x.by)===nm}).reduce(function(s,x){return s+amtOf(x.amt)},0);
   return{name:nm,dep:dep,own:own,paid:dep+own,net:dep+own-share}});
- return{trav:trav,pays:pays,exps:exps,collected:collected,totalExp:totalExp,
+ return{trav:trav,all:all,pays:pays,exps:exps,collected:collected,totalExp:totalExp,
   balance:collected-fundExp,share:share,rows:rows}}
 function money(n){var v=Math.round(Math.abs(n));return (n<0?"−":"")+(lang==="bn"?bn(v)+" টাকা":"৳"+v)}
 function travDatalist(){
- return '<datalist id="travNames">'+cfg.travellers.map(function(x){
+ return '<datalist id="travNames">'+allTravellers().map(function(x){
   return '<option value="'+esc(x.name)+'">'}).join("")+'</datalist>'}
 function nowLocal(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
  return d.toISOString().slice(0,16)}
@@ -419,11 +439,19 @@ function ledgerHtml(x){
  +'<form class="ledForm" id="travForm"><label class="grow"><span>'+x.travPh+'</span>'
  +'<input type="text" id="travName" maxlength="40" autocomplete="off" placeholder="'+esc(x.travPh)+'"></label>'
  +'<button type="submit" class="expAdd">'+x.travAdd+'</button></form>'
- +(cfg.travellers.length?cfg.travellers.map(function(tv,i){
-   return '<div class="ledRow"><span class="num">'+num(i+1)+'</span>'
-   +'<input data-trav="'+i+'" data-k="name" value="'+esc(tv.name)+'" aria-label="'+esc(x.travPh)+'">'
-   +'<button type="button" class="expDel" data-travdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
-  :'<p class="expEmpty">'+x.travEmpty+'</p>')
+ +((c.all.length||cfg.travellers.length)
+   ?cfg.travellers.map(function(tv,i){
+     return '<div class="ledRow"><span class="num">'+num(i+1)+'</span>'
+     +'<input data-trav="'+i+'" data-k="name" value="'+esc(tv.name)+'" aria-label="'+esc(x.travPh)+'">'
+     +'<button type="button" class="expDel" data-travdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
+    +c.all.filter(function(tv){return !tv.explicit})
+     .map(function(tv,i){
+      var src=tv.sources.map(function(k){
+       return k==="pass"?x.travFromPass:k==="pay"?x.travFromPay:x.travFromExp}).join(" · ");
+      return '<div class="ledRow travAuto"><span class="num">'
+       +num(c.all.filter(function(y){return y.explicit}).length+i+1)+'</span><b>'+esc(tv.name)+'</b>'
+       +'<span class="travSrc">'+esc(src)+'</span></div>'}).join("")
+   :'<p class="expEmpty">'+x.travEmpty+'</p>')
  +'</section>'
  /* payments */
  +'<section class="card"><h3>'+x.payT+'</h3>'
@@ -460,7 +488,7 @@ function ledgerHtml(x){
    +'<input type="datetime-local" data-exp2="'+i+'" data-k="at" value="'+esc(String(ex.at||"").slice(0,16))+'" aria-label="'+esc(x.payWhen)+'">'
    +'<label class="ownChk"><input type="checkbox" data-exp2="'+i+'" data-k="own" '+(ex.own?"checked":"")+'><span>'+x.exOwn+'</span></label>'
    +'<button type="button" class="expDel" data-expdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
-  :'<p class="expEmpty">'+x.exEmpty2+'</p>')
+  :(passExpenses().length?"":'<p class="expEmpty">'+x.exEmpty2+'</p>'))
  +'</section>';
  return h}
 
