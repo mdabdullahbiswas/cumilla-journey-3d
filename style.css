@@ -2104,3 +2104,48 @@ html[lang=bn] .pass>.bpPax small{font-size:8.5px;letter-spacing:.1em}
  #bgSec .bgx-empty{padding:24px 20px}
 }
 @media(max-width:720px){#bgSec .bgx-exp .bgx-dots{display:none}}
+
+/* ===== merged route + map section (2026-12-17) ===== */
+#mapSec #mapT{margin-bottom:26px}
+#mapSec #mapT::after{content:"";display:block;width:min(230px,58vw);height:2px;margin-top:14px;border-radius:99px;
+ background:linear-gradient(90deg,transparent 0,#c9961e 12%,#f5c443 38%,#ffe9a8 55%,#f5c443 72%,transparent 100%);
+ box-shadow:0 1px 10px rgba(245,196,67,.45);transition:none}
+#mapSec .mapCard{border-radius:30px;padding:24px;border:1px solid color-mix(in srgb,var(--gold) 48%,var(--line));
+ background:radial-gradient(560px 240px at 100% -40px,rgba(245,196,67,.18),transparent 65%),
+  radial-gradient(480px 260px at -80px 110%,color-mix(in srgb,var(--g2) 15%,transparent),transparent 65%),
+  linear-gradient(165deg,color-mix(in srgb,var(--surf) 92%,#f5c443 8%),var(--surf) 55%);
+ box-shadow:inset 0 1px 0 rgba(255,233,168,.35),0 34px 64px -30px rgba(6,33,15,.55)}
+#mapSec .mapCard::before{content:"";position:absolute;inset:0 0 auto;height:5px;z-index:3;pointer-events:none;
+ background:linear-gradient(90deg,#0f5a2e,#1b8a47 30%,#f5c443 55%,#ffe9a8 68%,#1b8a47 88%,#0f5a2e)}
+#mapSec #routeMap{height:410px;border-radius:22px;border:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 18px 36px -24px rgba(6,33,15,.6)}
+#mapSec .mapInfo:empty{display:none}
+#mapSec .mapInfo{margin:16px 2px 0;padding:11px 16px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--gold) 55%,transparent);
+ background:rgba(245,196,67,.08);font-size:15.5px}
+#mapSec .mapLegend{margin-top:16px;gap:9px}
+#mapSec .mapLeg{border:1px solid color-mix(in srgb,var(--gold) 42%,var(--line));min-height:44px;padding:8px 15px 8px 8px;
+ background:linear-gradient(155deg,color-mix(in srgb,var(--surf) 90%,#f5c443 10%),color-mix(in srgb,var(--surf) 97%,transparent));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 24px -20px rgba(6,33,15,.55);transition:transform .25s,border-color .25s}
+#mapSec .mapLeg:hover{transform:translateY(-2px);border-color:rgba(245,196,67,.75)}
+#mapSec .mapLeg i{width:28px;height:28px;border:1.5px solid rgba(245,196,67,.7);
+ background:linear-gradient(145deg,#0f5a2e,#1b8a47);color:#ffe9a8;box-shadow:0 8px 16px -8px rgba(10,61,34,.8)}
+#mapSec .routeGlance{margin-top:24px;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--gold) 30%,var(--line))}
+#mapSec .rgT{display:flex;align-items:center;gap:12px;margin:0 2px;font-size:26px;line-height:1.3}
+#mapSec .rgT::before{content:"";flex:none;width:30px;height:4px;border-radius:99px;
+ background:linear-gradient(90deg,#c9961e,#f5c443,#ffe9a8);box-shadow:0 1px 8px rgba(245,196,67,.5)}
+#mapSec .rgT::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 45%,var(--line)),transparent)}
+#mapSec .strip{margin:2px -24px 0;padding:28px 30px 20px}
+#mapSec #mapFullRoute{margin-top:6px}
+#mapSec .mapNote{margin:14px 2px 0;font-size:13.5px;line-height:1.6}
+@media(max-width:720px){
+ #mapSec #mapT{margin-bottom:22px}
+ #mapSec #mapT::after{width:min(190px,52vw);margin-top:11px}
+ #mapSec .mapCard{border-radius:24px;padding:16px}
+ #mapSec #routeMap{height:340px;border-radius:18px}
+ #mapSec .routeGlance{margin-top:20px;padding-top:18px}
+ #mapSec .rgT{font-size:22px;gap:10px}
+ #mapSec .rgT::before{width:24px}
+ #mapSec .strip{margin:0 -16px;padding:24px 22px 16px}
+ #mapSec .mapLeg{min-height:48px}
+}
+@media(max-width:720px){#mapSec .mapLeg{border-radius:18px}}
