@@ -426,6 +426,59 @@ html[data-theme=dark] .ledChip{color:#ffe9a8}
  .payRow .ledAv.sm{width:42px;height:42px}
 }
 @media(prefers-reduced-motion:reduce){.memBtn,.photoBtn{transition:none}}
+
+/* add traveller: photo + amount paid in the same form (2026-12-18) */
+.ledCard .travAddForm{display:grid;grid-template-columns:164px minmax(0,1fr) 172px auto;
+ align-items:end;gap:12px}
+.travPhotoPick{display:grid;grid-template-columns:58px auto;justify-items:start;align-items:center;
+ column-gap:9px;row-gap:7px;min-width:0}
+.travPhotoPick>span{grid-column:1/-1;font-weight:700;font-size:13.5px;color:var(--mute)}
+.travPhotoActs{display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.travPhotoActs .memBtn{min-height:36px;padding:6px 9px;font-size:12.5px;white-space:nowrap}
+.travPhotoActs .memBtn.danger{padding:6px 9px}
+.travPhotoPick .photoBtn:disabled,.travPhotoActs .memBtn:disabled{opacity:.5;cursor:wait}
+.ledCard .travAddForm .travAmt{width:auto;min-width:0}
+.travAmt input{font-size:16px;font-weight:800}
+@media(max-width:640px){
+ .ledCard .travAddForm{grid-template-columns:84px minmax(0,1fr);gap:10px 12px}
+ .travPhotoPick{grid-row:1/3;grid-template-columns:1fr;justify-items:center;align-self:start}
+ .travPhotoPick>span{grid-column:auto}
+ .travPhotoActs{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;max-width:92px}
+ .ledCard .travAddForm .grow,.ledCard .travAddForm .travAmt{min-width:0}
+ .ledCard .travAddForm .expAdd{grid-column:1/-1}
+}
+
+/* accounts merged into one card: summary + members + add + expenses (2026-12-18) */
+.ledSub{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.ledSub:before{content:"";flex:none;width:26px;height:4px;border-radius:99px;
+ background:linear-gradient(90deg,var(--gold),var(--g2))}
+.ledSub h4{margin:0;flex:1;min-width:0;font-size:17px;color:var(--g)}
+.ledSub .ledCount{min-width:30px;height:30px;font-size:14px}
+.memCard{align-items:flex-start}
+.memTop{display:flex;align-items:center;gap:8px;min-width:0}
+.memTop input{flex:1;min-width:0}
+.memTop .memName{flex:1;min-width:0}
+.memPaidRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.memPaidRow>span{font-weight:700;color:var(--mute);font-size:13.5px}
+.memAmt{position:relative;flex:none}
+.memAmt input{width:132px;padding-right:38px;font-size:16px;font-weight:900;text-align:right;
+ font-variant-numeric:tabular-nums;color:#7a5600;
+ border-color:rgba(217,165,31,.65);
+ background:linear-gradient(120deg,rgba(245,196,67,.24),rgba(245,196,67,.08))}
+html[data-theme=dark] .memAmt input{color:#ffe9a8}
+.memAmt em{position:absolute;right:13px;top:50%;transform:translateY(-50%);
+ font-style:normal;font-weight:900;color:#7a5600;pointer-events:none}
+html[data-theme=dark] .memAmt em{color:#ffe9a8}
+.memCard .ledBar{margin-top:2px}
+.memCard .ledChip.up{color:#177245}.memCard .ledChip.dn{color:#b3261e}
+.ledDivider{height:1px;margin:24px 0 0;border:0;
+ background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 65%,var(--line)),transparent)}
+.ledCard .doneBox{margin-top:20px}
+@media(max-width:640px){
+ .ledSub{margin:20px 0 11px}.ledSub h4{font-size:16.5px}
+ .memAmt input{width:124px}
+ .memPaidRow{gap:8px}
+}
 </style>
 
 </head>
@@ -516,7 +569,7 @@ passDelAsk:"এই বোর্ডিং পাসটা মুছে যাব�
 passAdded2:"✓ পাস যোগ হয়েছে — সেভ করুন",passMadeReal:"✓ রিয়েল করা হয়েছে — সেভ করুন",
 pf:{tag:"ট্যাগ",name:"যাত্রীর নাম",from:"কোথা থেকে",fromCode:"কোড",to:"কোথায়",toCode:"কোড",dep:"ছাড়ার সময়",arr:"পৌঁছানোর সময়",boarding:"বোর্ডিং সময়",date:"তারিখ",train:"ট্রেনের নাম",trainNo:"ট্রেন নম্বর",coach:"কোচ",seat:"আসন",cls:"শ্রেণি",fare:"ভাড়া",fareNote:"ভাড়ার নোট",platform:"প্ল্যাটফর্ম",note:"নোট"},
 ledT:"যাত্রী ও হিসাব",
-travT:"যাত্রী",travPh:"যাত্রীর নাম",travAdd:"＋ যোগ করুন",travEmpty:"কোনো যাত্রী নেই।",travFromPass:"🎫 বোর্ডিং পাস থেকে",travFromPay:"টাকা জমা থেকে",travFromExp:"খরচ থেকে",
+travT:"যাত্রী",travPh:"যাত্রীর নাম",travPhoto:"ছবি",travPaid:"কত টাকা দিয়েছেন",travAdd:"＋ যোগ করুন",travAdded:"✓ যাত্রী যোগ হয়েছে — সেভ করুন",travPhotoOk:"✓ ছবি তৈরি — যোগ করুন চাপুন",travEmpty:"কোনো যাত্রী নেই।",travFromPass:"🎫 বোর্ডিং পাস থেকে",travFromPay:"টাকা জমা থেকে",travFromExp:"খরচ থেকে",addTravT:"নতুন যাত্রী",memDelAsk:"এই যাত্রী ও তাঁর জমা মুছে যাবে। নিশ্চিত?",memPaidOk:"✓ টাকা হালনাগাদ হয়েছে — সেভ করুন",
 payT:"টাকা জমা",payName:"কে দিলেন",payAmt:"টাকা",payWhen:"কখন",payAdd:"＋ যোগ করুন",payEmpty:"কোনো জমা নেই।",
 photoAdd:"📷 ছবি",photoChange:"📷 বদলান",photoDel:"ছবি মুছুন",photoBad:"⚠ এই ছবিটা নেওয়া যায়নি",photoOk:"✓ ছবি যোগ হয়েছে — সেভ করুন",photoTooBig:"⚠ ডেটা বেশি বড় — ছবি কমিয়ে আবার সেভ করুন",
 exT2:"খরচ",exTitle:"কীসে খরচ",exAdd2:"＋ যোগ করুন",exEmpty2:"কোনো খরচ নেই।",
@@ -557,7 +610,7 @@ passDelAsk:"This boarding pass will be deleted. Sure?",passAdded:"✓ Pass added
 passAdded2:"✓ Pass added — press Save",passMadeReal:"✓ Made real — press Save",
 pf:{tag:"Tag",name:"Passenger name",from:"From",fromCode:"Code",to:"To",toCode:"Code",dep:"Departure time",arr:"Arrival time",boarding:"Boarding time",date:"Date",train:"Train name",trainNo:"Train number",coach:"Coach",seat:"Seat",cls:"Class",fare:"Fare",fareNote:"Fare note",platform:"Platform",note:"Note"},
 ledT:"Travellers & accounts",
-travT:"Travellers",travPh:"Traveller name",travAdd:"＋ Add",travEmpty:"No travellers.",travFromPass:"🎫 From boarding pass",travFromPay:"From payment",travFromExp:"From expense",
+travT:"Travellers",travPh:"Traveller name",travPhoto:"Photo",travPaid:"Amount paid ৳",travAdd:"＋ Add",travAdded:"✓ Traveller added — press Save",travPhotoOk:"✓ Photo ready — press Add",travEmpty:"No travellers.",travFromPass:"🎫 From boarding pass",travFromPay:"From payment",travFromExp:"From expense",addTravT:"Add traveller",memDelAsk:"This traveller and their payments will be deleted. Sure?",memPaidOk:"✓ Amount updated — press Save",
 payT:"Payments",payName:"Who paid",payAmt:"Amount ৳",payWhen:"When",payAdd:"＋ Add",payEmpty:"No payments.",
 photoAdd:"📷 Photo",photoChange:"📷 Change",photoDel:"Remove photo",photoBad:"⚠ That photo could not be used",photoOk:"✓ Photo added — press Save",photoTooBig:"⚠ Data too large — remove a photo and save again",
 exT2:"Expenses",exTitle:"What for",exAdd2:"＋ Add",exEmpty2:"No expenses.",
@@ -579,6 +632,11 @@ syncOff:"Saved on this phone only",pulled:"☁ Latest settings loaded"}};
 var lang=document.documentElement.lang==="en"?"en":"bn",tab=0,cfg=load(),isDirty=false;
 var openPasses=new Set(); /* boarding passes start collapsed; Edit opens, new pass opens */
 var openPlaces=new Set(); /* journey places start collapsed; Edit opens details */
+var pendingTravPhoto=null,pendingTravName="",pendingTravAmt="",travPhotoBusy=false;
+function captureTravDraft(){
+ var n=document.getElementById("travName"),a=document.getElementById("travAmt");
+ if(n)pendingTravName=n.value;
+ if(a)pendingTravAmt=a.value}
 function passKey(p,i){return p&&p.id?String(p.id):"idx"+i}
 function placeKey(p,i){return p&&p.id?String(p.id):"idx"+i}
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -875,19 +933,55 @@ function travDatalist(){
  return '<datalist id="travNames">'+opts.join("")+'</datalist>'}
 function nowLocal(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
  return d.toISOString().slice(0,16)}
+function setMemberPaid(key,target){
+ /* Edit a member's total paid: adjust their payments by the difference
+    (add one payment, or trim from the latest) so history and totals stay
+    exact. Legacy own-pocket credit is part of "paid", never of payments. */
+ normCfg();
+ var person=null;
+ allTravellers().forEach(function(a){if(a.key===key)person=a});
+ if(!person)return false;
+ var legacy=cfg.expenses.filter(function(ex){return ex.own&&personKey(ex,"by")===key})
+  .reduce(function(sum,ex){return sum+amtOf(ex.amt)},0);
+ var desired=Math.max(0,Math.round(amtOf(target))-legacy);
+ var current=cfg.payments.filter(function(py){return personKey(py,"name")===key})
+  .reduce(function(sum,py){return sum+amtOf(py.amt)},0);
+ var diff=desired-current;
+ if(!diff)return false;
+ if(diff>0){
+  if(!cfg.travellers.some(function(tv){return personKey(tv,"name")===key})){
+   var tv={id:uid(),name:person.name,nameBn:person.nameBn,nameEn:person.nameEn};
+   if(validPhoto(person.photo))tv.photo=person.photo;
+   cfg.travellers.push(tv)}
+  cfg.payments.push({id:uid(),name:person.name,nameBn:person.nameBn,
+   nameEn:person.nameEn,amt:diff,at:nowLocal()});
+ }else{
+  var cut=-diff;
+  for(var i=cfg.payments.length-1;i>=0&&cut>0;i--){
+   var py=cfg.payments[i];
+   if(personKey(py,"name")!==key)continue;
+   var take=Math.min(cut,amtOf(py.amt));
+   py.amt=amtOf(py.amt)-take;cut-=take;
+   if(py.amt<=0)cfg.payments.splice(i,1)}}
+ markDirty();return true}
 function ledgerHtml(x){
  normCfg();var c=ledgerCalc();
  function head(icon,title,count){
   return '<div class="ledHead"><span class="ledHeadIco">'+icon+'</span><h3>'+title+'</h3>'
+   +(count!=null?'<span class="ledCount">'+num(count)+'</span>':"")+'</div>'}
+ function sub(title,count){
+  return '<div class="ledSub"><h4>'+title+'</h4>'
    +(count!=null?'<span class="ledCount">'+num(count)+'</span>':"")+'</div>'}
  function photoBtn(key,photo,name){
   return '<button type="button" class="photoBtn'+(photo?" has":"")+'" data-photo="'+esc(key)
    +'" aria-label="'+esc((photo?x.photoChange:x.photoAdd)+" · "+name)+'">'
    +avatarHtml(photo,name,"ledAv big")
    +'<span class="photoCam" aria-hidden="true">📷</span></button>'}
+ var explicit={};
+ cfg.travellers.forEach(function(tv,i){explicit[personKey(tv,"name")]=i});
  var h=travDatalist()
  +'<input type="file" id="photoFile" accept="image/*" hidden>'
- /* summary */
+ /* one card: summary, members, add member, expenses, settlement toggle */
  +'<section class="card ledCard ledHero">'+head("👥",x.ledT,c.trav.length)
  +'<div class="ledSum">'
  +'<div class="ledBal"><small>'+x.sumBal+'</small><b class="'+(c.balance<0?"neg":"")+'">'+money(c.balance)
@@ -896,71 +990,60 @@ function ledgerHtml(x){
  +'<div><small>'+x.sumColl+'</small><b>'+money(c.collected)+'</b></div>'
  +'<div><small>'+x.sumSpent+'</small><b>'+money(c.totalExp)+'</b></div>'
  +'<div><small>'+x.sumShare+'</small><b>'+money(c.share)+'</b></div></div>'
- /* who paid / settlement preview */
- +(c.rows.length?'<ul class="ledRows">'+c.rows.map(function(r){
-   var chip=cfg.tripCompleted
-    ?'<span class="ledChip '+(r.net>.5?"up":r.net<-.5?"dn":"")+'">'
-      +(r.net>.5?x.refund+money(r.net):r.net<-.5?x.owes+money(-r.net):x.settled)+'</span>'
-    :'<span class="ledChip">'+money(r.paid)+'</span>';
+ /* members: photo, name, paid (editable), delete — once each */
+ +sub("🧑‍🤝‍🧑 "+x.travT,c.trav.length)
+ +(c.rows.length?'<div class="memList">'+c.rows.map(function(r){
+   var person=null;
+   c.all.forEach(function(a){if(a.key===r.key)person=a});
+   var ei=explicit[r.key],tv=ei!=null?cfg.travellers[ei]:null;
    var rname=dispName(r,"name");
    var w=c.share>0?Math.min(100,Math.round(r.paid/c.share*100)):(r.paid>0?100:0);
-   return '<li>'+avatarHtml(r.photo,rname)
-    +'<div class="ledWho"><b>'+esc(rname)+'</b><small>'+x.paidIn+' '+money(r.paid)+'</small>'
-    +'<span class="ledBar" aria-hidden="true"><i style="width:'+w+'%"></i></span></div>'
-    +chip+'</li>'}).join("")+'</ul>':"")
- /* completed toggle */
- +'<div class="doneBox'+(cfg.tripCompleted?" on":"")+'"><div><b>'+x.doneT+'</b>'
- +'<small>'+(cfg.tripCompleted?x.doneOn:x.doneOff)+'</small></div>'
- +'<span class="switch big"><input type="checkbox" id="tripDone" '+(cfg.tripCompleted?"checked":"")+'><i></i></span></div>'
- +'</section>'
- /* travellers */
- +'<section class="card ledCard">'+head("🧑‍🤝‍🧑",x.travT,c.trav.length)
- +'<form class="ledForm" id="travForm"><label class="grow"><span>'+x.travPh+'</span>'
- +'<input type="text" id="travName" maxlength="40" autocomplete="off"></label>'
- +'<button type="submit" class="expAdd">'+x.travAdd+'</button></form>'
- +((c.all.length||cfg.travellers.length)
-   ?'<div class="memList">'
-    +cfg.travellers.map(function(tv,i){
-      var key=personKey(tv,"name"),nm=dispName(tv,"name");
-      return '<div class="memRow">'+photoBtn(key,tv.photo,nm)
-      +'<div class="memMain"><input data-trav="'+i+'" data-k="name" value="'+esc(tv.name)
+   var src=person&&!person.explicit?person.sources.map(function(k){
+    return k==="pass"?x.travFromPass:k==="pay"?x.travFromPay:x.travFromExp}).join(" · "):"";
+   return '<div class="memRow memCard'+(tv?"":" auto")+'">'+photoBtn(r.key,r.photo,rname)
+    +'<div class="memMain"><div class="memTop">'
+    +(tv?'<input data-trav="'+ei+'" data-k="name" data-oldkey="'+esc(r.key)+'" value="'+esc(tv.name)
       +'" aria-label="'+esc(x.travPh)+'">'
-      +'<div class="memActs"><button type="button" class="memBtn" data-photo="'+esc(key)+'">'
-      +(tv.photo?x.photoChange:x.photoAdd)+'</button>'
-      +(tv.photo?'<button type="button" class="memBtn danger" data-photodel="'+i+'">✕ '
-        +x.photoDel+'</button>':"")
-      +'</div></div>'
-      +'<button type="button" class="expDel" data-travdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
-    +c.all.filter(function(tv){return !tv.explicit})
-     .map(function(tv){
-       var src=tv.sources.map(function(k){
-        return k==="pass"?x.travFromPass:k==="pay"?x.travFromPay:x.travFromExp}).join(" · ");
-       var nm=dispName(tv,"name");
-       return '<div class="memRow auto">'+photoBtn(tv.key,tv.photo,nm)
-        +'<div class="memMain"><b class="memName">'+esc(nm)+'</b>'
-        +'<div class="memActs"><span class="travSrc">'+esc(src)+'</span>'
-        +'<button type="button" class="memBtn" data-photo="'+esc(tv.key)+'">'
-        +(tv.photo?x.photoChange:x.photoAdd)+'</button></div></div></div>'}).join("")
+      :'<b class="memName">'+esc(rname)+'</b>')
+    +(tv?'<button type="button" class="expDel" data-memdel="'+esc(r.key)
+      +'" aria-label="'+esc(x.del+" · "+rname)+'">✕</button>':"")
     +'</div>'
-   :'<p class="expEmpty">'+x.travEmpty+'</p>')
- +'</section>'
- /* payments */
- +'<section class="card ledCard">'+head("💰",x.payT,cfg.payments.length)
- +'<form class="ledForm wrap" id="payForm">'
- +'<label class="grow"><span>'+x.payName+'</span><input type="text" id="payName" list="travNames" maxlength="40" autocomplete="off"></label>'
- +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="payAmt" min="1" inputmode="numeric"></label>'
- +'<button type="submit" class="expAdd">'+x.payAdd+'</button></form>'
- +(cfg.payments.length?'<div class="memList">'+cfg.payments.map(function(py,i){
-   var nm=dispName(py,"name");
-   return '<div class="ledRow wrap payRow">'
-   +avatarHtml(memberPhoto(personKey(py,"name")),nm,"ledAv sm")
-   +'<input data-pay="'+i+'" data-k="name" list="travNames" value="'+esc(py.name||"")+'" aria-label="'+esc(x.payName)+'">'
-   +'<input type="number" min="0" inputmode="numeric" data-pay="'+i+'" data-k="amt" value="'+(py.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
-   +'<button type="button" class="expDel" data-paydel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")+'</div>'
-  :'<p class="expEmpty">'+x.payEmpty+'</p>')
- +'</section>'
+    +'<div class="memPaidRow"><span>'+x.paidIn+'</span>'
+    +'<span class="memAmt"><input type="number" min="0" step="1" inputmode="numeric"'
+    +' data-memamt="'+esc(r.key)+'" value="'+Math.round(r.paid)+'"'
+    +' aria-label="'+esc(x.paidIn+" · "+rname)+'"><em>৳</em></span>'
+    +(cfg.tripCompleted?'<span class="ledChip '+(r.net>.5?"up":r.net<-.5?"dn":"")+'">'
+      +(r.net>.5?x.refund+money(r.net):r.net<-.5?x.owes+money(-r.net):x.settled)+'</span>':"")
+    +'</div>'
+    +'<span class="ledBar" aria-hidden="true"><i style="width:'+w+'%"></i></span>'
+    +'<div class="memActs">'
+    +(src?'<span class="travSrc">'+esc(src)+'</span>':"")
+    +'<button type="button" class="memBtn" data-photo="'+esc(r.key)+'">'
+    +(r.photo?x.photoChange:x.photoAdd)+'</button>'
+    +(tv&&tv.photo?'<button type="button" class="memBtn danger" data-photodel="'+ei+'">✕ '
+      +x.photoDel+'</button>':"")
+    +'</div></div></div>'}).join("")+'</div>'
+  :'<p class="expEmpty">'+x.travEmpty+'</p>')
+ /* add member: name + photo + amount paid in one form */
+ +sub("➕ "+x.addTravT,null)
+ +'<form class="ledForm travAddForm" id="travForm">'
+ +'<div class="travPhotoPick"><span>'+x.travPhoto+'</span>'
+ +'<button type="button" class="photoBtn'+(pendingTravPhoto?" has":"")+'" id="travPhotoBtn"'
+ +(travPhotoBusy?" disabled":"")+' aria-label="'+esc((pendingTravPhoto?x.photoChange:x.photoAdd)+" · "+x.travPh)+'">'
+ +avatarHtml(pendingTravPhoto,pendingTravName,"ledAv big")
+ +'<span class="photoCam" aria-hidden="true">📷</span></button>'
+ +'<div class="travPhotoActs"><button type="button" class="memBtn" id="travPhotoPickBtn"'
+ +(travPhotoBusy?" disabled":"")+'>'+(pendingTravPhoto?x.photoChange:x.photoAdd)+'</button>'
+ +(pendingTravPhoto?'<button type="button" class="memBtn danger" id="travPhotoClear" aria-label="'+esc(x.photoDel)+'">✕</button>':"")
+ +'</div><input type="file" id="travPhotoFile" accept="image/*" hidden></div>'
+ +'<label class="grow"><span>'+x.travPh+'</span>'
+ +'<input type="text" id="travName" maxlength="40" autocomplete="off" value="'+esc(pendingTravName)+'"></label>'
+ +'<label class="expAmt travAmt"><span>'+x.travPaid+'</span>'
+ +'<input type="number" id="travAmt" min="0" step="1" inputmode="numeric" placeholder="0" value="'+esc(pendingTravAmt)+'"></label>'
+ +'<button type="submit" class="expAdd"'+(travPhotoBusy?" disabled":"")+'>'+x.travAdd+'</button></form>'
  /* expenses */
- +'<section class="card ledCard">'+head("🧾",x.exT2,c.exps.length)
+ +'<hr class="ledDivider">'
+ +sub("🧾 "+x.exT2,c.exps.length)
  +'<form class="ledForm wrap" id="expForm2">'
  +'<label class="grow"><span>'+x.exTitle+'</span><input type="text" id="exTitle" maxlength="50" autocomplete="off"></label>'
  +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="exAmt2" min="1" inputmode="numeric"></label>'
@@ -975,8 +1058,13 @@ function ledgerHtml(x){
    +'<input type="number" min="0" inputmode="numeric" data-exp2="'+i+'" data-k="amt" value="'+(ex.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
    +'<button type="button" class="expDel" data-expdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")+'</div>'
   :(passExpenses().length?"":'<p class="expEmpty">'+x.exEmpty2+'</p>'))
+ /* completed toggle */
+ +'<div class="doneBox'+(cfg.tripCompleted?" on":"")+'"><div><b>'+x.doneT+'</b>'
+ +'<small>'+(cfg.tripCompleted?x.doneOn:x.doneOff)+'</small></div>'
+ +'<span class="switch big"><input type="checkbox" id="tripDone" '+(cfg.tripCompleted?"checked":"")+'><i></i></span></div>'
  +'</section>';
  return h}
+
 
 
 /* boarding passes — synced in cfg.passes; demo until first real is added */
@@ -1176,7 +1264,7 @@ document.getElementById("panels").addEventListener("input",function(e){
   return}
  if(el.id==="tripDone"){cfg.tripCompleted=el.checked;markDirty();render();return}
  normCfg();
- var groups=[["place",cfg.places],["item",cfg.budgetItems],["quick",cfg.quickFares],["pass",cfg.passes||[]],["trav",cfg.travellers],["pay",cfg.payments],["exp2",cfg.expenses]];
+ var groups=[["place",cfg.places],["item",cfg.budgetItems],["quick",cfg.quickFares],["pass",cfg.passes||[]],["trav",cfg.travellers],["exp2",cfg.expenses]];
  for(var g=0;g<groups.length;g++){var key=groups[g][0];
   if(el.dataset[key]!=null){var idx=+el.dataset[key],obj=groups[g][1][idx],k=el.dataset.k;
    obj[k]=el.type==="checkbox"?el.checked:el.type==="number"?Math.max(0,+el.value||0):el.value;
@@ -1199,31 +1287,37 @@ document.getElementById("panels").addEventListener("input",function(e){
     if(pk)scheduleVariants("pass"+idx+k,obj,k,el.value,pk)}
    else if(key==="trav"&&k==="name")
     scheduleVariants("trav"+idx,obj,"name",el.value,"name");
-   else if(key==="pay"&&k==="name")
-    scheduleVariants("pay"+idx,obj,"name",el.value,"name");
    else if(key==="exp2"&&k==="title")
     scheduleVariants("expT"+idx,obj,"title",el.value,"text");
    markDirty();normCfg();
-   if(key==="trav"||key==="pay"||key==="exp2")return;
+   if(key==="trav"||key==="exp2")return;
    if(key==="place"&&k==="enabled")render();
    if(key==="item"&&k==="amt")render();
    return}}
 });
 document.getElementById("panels").addEventListener("submit",function(e){
- var id=e.target.id;if(id!=="travForm"&&id!=="payForm"&&id!=="expForm2")return;e.preventDefault();normCfg();
- if(id==="travForm"){var tn=document.getElementById("travName").value.trim();if(!tn)return;
-  var tv={id:uid(),name:tn};setVariantsSync(tv,"name",tn,"name");
-  if(!cfg.travellers.some(function(x){return personKey(x,"name")===personKey(tv,"name")}))
-   cfg.travellers.push(tv);
-  markDirty();render();var f=document.getElementById("travName");if(f)f.focus();return}
- if(id==="payForm"){var pn=document.getElementById("payName").value.trim(),
-   pa=+document.getElementById("payAmt").value||0,pt=nowLocal();
-  if(!pn||pa<1)return;
-  var py={id:uid(),name:pn,amt:Math.round(pa),at:pt||nowLocal()};
-  setVariantsSync(py,"name",pn,"name");cfg.payments.push(py);
-  if(!cfg.travellers.some(function(x){return personKey(x,"name")===personKey(py,"name")})){
-   var tv2={id:uid(),name:pn};setVariantsSync(tv2,"name",pn,"name");cfg.travellers.push(tv2)}
-  markDirty();render();return}
+ var id=e.target.id;if(id!=="travForm"&&id!=="expForm2")return;e.preventDefault();normCfg();
+ if(id==="travForm"){if(travPhotoBusy)return;
+  var tn=document.getElementById("travName").value.trim();if(!tn)return;
+  var ta=Math.round(amtOf(document.getElementById("travAmt").value));
+  var cand={id:uid(),name:tn};setVariantsSync(cand,"name",tn,"name");
+  var key=personKey(cand,"name"),tv=null;
+  cfg.travellers.forEach(function(x){if(!tv&&personKey(x,"name")===key)tv=x});
+  if(!tv){ /* a name known only from a pass/payment becomes a real traveller,
+              keeping its stored spellings so nothing splits into two people */
+   var person=null;
+   allTravellers().forEach(function(x){if(x.key===key)person=x});
+   if(person){tv={id:uid(),name:person.name,nameBn:person.nameBn,nameEn:person.nameEn};
+    if(validPhoto(person.photo))tv.photo=person.photo}
+   else tv=cand;
+   cfg.travellers.push(tv)}
+  if(validPhoto(pendingTravPhoto))tv.photo=pendingTravPhoto;
+  if(ta>0){ /* amount paid in this form is a payment, so totals stay exact */
+   var py={id:uid(),name:tv.name,nameBn:tv.nameBn,nameEn:tv.nameEn,amt:ta,at:nowLocal()};
+   cfg.payments.push(py)}
+  pendingTravPhoto=null;pendingTravName="";pendingTravAmt="";
+  markDirty();render();toast(t().travAdded);
+  var f=document.getElementById("travName");if(f)f.focus();return}
  var et=document.getElementById("exTitle").value.trim(),
   ea=+document.getElementById("exAmt2").value||0,
   eat=nowLocal();
@@ -1239,6 +1333,40 @@ document.getElementById("panels").addEventListener("submit",function(e){
  markDirty();render()});
 var photoTargetKey=null;
 document.getElementById("panels").addEventListener("change",function(e){
+ if(e.target.dataset&&e.target.dataset.memamt!=null){
+  if(setMemberPaid(e.target.dataset.memamt,e.target.value)){render();toast(t().memPaidOk)}
+  else render();
+  return}
+ if(e.target.dataset&&e.target.dataset.trav!=null&&e.target.dataset.k==="name"){
+  /* renaming a member moves their payments with them, no duplicate person */
+  var tv=cfg.travellers[+e.target.dataset.trav],oldKey=e.target.dataset.oldkey;
+  if(tv&&oldKey&&personKey(tv,"name")!==oldKey&&tv.name.trim()){
+   setVariantsSync(tv,"name",tv.name,"name");
+   cfg.payments.forEach(function(py){
+    if(personKey(py,"name")===oldKey){
+     py.name=tv.name;py.nameBn=tv.nameBn;py.nameEn=tv.nameEn}});
+   cfg.expenses.forEach(function(ex){
+    if(personKey(ex,"by")===oldKey){
+     ex.by=tv.name;ex.byBn=tv.nameBn;ex.byEn=tv.nameEn}});
+   markDirty();render()}
+  return}
+ if(e.target.id==="travPhotoFile"){
+  var tf=e.target.files&&e.target.files[0];e.target.value="";
+  if(!tf)return;
+  if(!/^image\//.test(tf.type||"")){toast(t().photoBad);return}
+  travPhotoBusy=true;
+  ["travPhotoBtn","travPhotoPickBtn"].forEach(function(id){
+   var b=document.getElementById(id);if(b)b.disabled=true});
+  var sb=document.querySelector("#travForm .expAdd");if(sb)sb.disabled=true;
+  compressPhoto(tf).then(function(url){
+   if(!validPhoto(url))throw new Error("bad");
+   captureTravDraft();pendingTravPhoto=url;travPhotoBusy=false;render();
+   toast(t().travPhotoOk);
+   var n=document.getElementById("travName"),a=document.getElementById("travAmt");
+   if(n&&!n.value.trim())n.focus();else if(a&&!a.value)a.focus();
+  }).catch(function(){
+   captureTravDraft();travPhotoBusy=false;render();toast(t().photoBad)});
+  return}
  if(e.target.id!=="photoFile")return;
  var f=e.target.files&&e.target.files[0];e.target.value="";
  if(!f||!photoTargetKey)return;
@@ -1258,6 +1386,11 @@ document.getElementById("panels").addEventListener("change",function(e){
   tv.photo=url;markDirty();render();toast(t().photoOk);
  }).catch(function(){toast(t().photoBad)})});
 document.getElementById("panels").addEventListener("click",function(e){
+ if(e.target.closest("#travPhotoBtn,#travPhotoPickBtn")){
+  var tpf=document.getElementById("travPhotoFile");if(tpf)tpf.click();return}
+ if(e.target.closest("#travPhotoClear")){
+  captureTravDraft();pendingTravPhoto=null;render();
+  var cb=document.getElementById("travPhotoPickBtn");if(cb)cb.focus();return}
  var pb=e.target.closest("[data-photo]");
  if(pb){photoTargetKey=pb.dataset.photo;
   var pf=document.getElementById("photoFile");if(pf)pf.click();return}
@@ -1271,10 +1404,14 @@ document.getElementById("panels").addEventListener("click",function(e){
     ti.dataset.titleBn=f.bn||"";ti.dataset.titleEn=f.en||""}
    if(ai){ai.value=f.amt;ai.focus();ai.select()}}return}
  normCfg();
- var td=e.target.closest("[data-travdel]");
- if(td){cfg.travellers.splice(+td.dataset.travdel,1);markDirty();render();return}
- var pd2=e.target.closest("[data-paydel]");
- if(pd2){cfg.payments.splice(+pd2.dataset.paydel,1);markDirty();render();return}
+ var md=e.target.closest("[data-memdel]");
+ if(md){if(confirm(t().memDelAsk)){
+   var mkey=md.dataset.memdel;
+   cfg.travellers=cfg.travellers.filter(function(tv){return personKey(tv,"name")!==mkey});
+   cfg.payments=cfg.payments.filter(function(py){return personKey(py,"name")!==mkey});
+   cfg.expenses.forEach(function(ex){
+    if(personKey(ex,"by")===mkey){ex.by="";delete ex.byBn;delete ex.byEn}});
+   markDirty();render()}return}
  var ed=e.target.closest("[data-expdel]");
  if(ed){cfg.expenses.splice(+ed.dataset.expdel,1);markDirty();render();return}
 
