@@ -58,31 +58,118 @@ window.CUMILLA_SYNC_URL = "https://script.google.com/macros/s/AKfycby7PTyoJHW6om
       .catch(function () { return { ok: false, error: "network" }; });
   }
 
-  /* Main site: pull on load, then every 60s. The page reads its
-     config once while rendering, so a changed remote config is
-     stored locally and applied with one reload. A session guard
-     stops any reload loop if storage is unavailable. */
+  /* Near-instant sync: poll the Sheet every 5s (backing off to 30s
+     while fetches fail), plus an immediate check when the tab becomes
+     visible, regains focus, or comes back online. A change saved from
+     any device therefore shows up here within a few seconds.
+     Admin passes onRemote and re-renders in place (it defers while
+     there are unsaved edits or a field is being edited). The public
+     page reads its config once while rendering, so it applies a
+     change with one reload that restores scroll position, packing
+     ticks and open schedules — and waits while a popup/lightbox is
+     open so nothing vanishes from under the reader. */
+  var POLL_MS = 5000, POLL_MAX_MS = 30000;
+
+  function uiBusy() {
+    var pop = document.getElementById("placePop");
+    if (pop && !pop.hidden) return true;
+    return !!document.querySelector("#lb.open,#bpLb.open");
+  }
+  function saveRestore() {
+    try {
+      var pack = [];
+      document.querySelectorAll('#pack input[type="checkbox"][data-i]').forEach(function (c) {
+        if (c.checked) pack.push(c.dataset.i);
+      });
+      var open = [];
+      ["dOut", "dBack"].forEach(function (id) {
+        var d = document.getElementById(id);
+        if (d && d.open) open.push(id);
+      });
+      sessionStorage.setItem("cumillaSyncRestore",
+        JSON.stringify({ y: window.scrollY || 0, pack: pack, open: open }));
+    } catch (e) {}
+  }
+  function applyRestore() {
+    var raw = null;
+    try {
+      raw = sessionStorage.getItem("cumillaSyncRestore");
+      if (raw) sessionStorage.removeItem("cumillaSyncRestore");
+    } catch (e) {}
+    if (!raw) return;
+    var st;
+    try { st = JSON.parse(raw); } catch (e) { return; }
+    function go() {
+      (st.open || []).forEach(function (id) {
+        var d = document.getElementById(id);
+        if (d) d.open = true;
+      });
+      (st.pack || []).forEach(function (i) {
+        var c = document.querySelector('#pack input[type="checkbox"][data-i="' + i + '"]');
+        if (c && !c.checked) {
+          c.checked = true;
+          c.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+      if (st.y) window.scrollTo(0, st.y);
+    }
+    if (document.readyState === "loading")
+      document.addEventListener("DOMContentLoaded", function () { go(); setTimeout(go, 350); });
+    else { go(); setTimeout(go, 350); }
+  }
+
   function watch(onRemote) {
     if (!enabled) return;
+    if (!onRemote) applyRestore();
+    var delay = POLL_MS, timer = null, busy = false;
+    function schedule(ms) {
+      clearTimeout(timer);
+      timer = setTimeout(check, ms);
+    }
     function check() {
-      if (document.hidden) return;
+      if (busy) { schedule(POLL_MS); return; }
+      if (document.hidden) { schedule(POLL_MS); return; }
+      busy = true;
       fetchConfig().then(function (remote) {
-        if (!remote) return;
-        if (fingerprint(remote) === fingerprint(localCfg())) return;
-        if (onRemote) { onRemote(remote); return; }
-        var fp = fingerprint(remote), guard = "";
-        try { guard = sessionStorage.getItem("cumillaSyncApplied") || ""; } catch (e) {}
-        if (guard === fp) return;
-        try { sessionStorage.setItem("cumillaSyncApplied", fp); } catch (e) {}
+        busy = false;
+        if (!remote) { /* offline / Sheet hiccup: back off, keep trying */
+          delay = Math.min(POLL_MAX_MS, delay * 2);
+          schedule(delay);
+          return;
+        }
+        delay = POLL_MS;
+        schedule(POLL_MS);
+        var local = localCfg();
+        /* never roll back to an older save (e.g. a poll that raced
+           this device's own save and got the pre-save config) */
+        if (local && remote.savedAt && local.savedAt &&
+            +remote.savedAt < +local.savedAt) return;
+        var fp = fingerprint(remote);
+        if (fp === fingerprint(local)) return;
+        if (onRemote) { onRemote(remote, fp); return; }
+        if (uiBusy()) return; /* popup open: next poll applies it */
+        /* reload-loop guard: at most 2 reloads per config version in
+           a session (storage failure would otherwise loop forever);
+           a version that legitimately returns later still applies */
+        var guard = {}, n = 0, h = 2166136261;
+        for (var i = 0; i < fp.length; i++) { h ^= fp.charCodeAt(i); h = Math.imul(h, 16777619); }
+        h = (h >>> 0).toString(36) + ":" + fp.length;
+        try { guard = JSON.parse(sessionStorage.getItem("cumillaSyncApplied") || "{}"); } catch (e) {}
+        n = guard[h] || 0;
+        if (n >= 2) return;
+        guard[h] = n + 1;
+        try { sessionStorage.setItem("cumillaSyncApplied", JSON.stringify(guard)); } catch (e) {}
         store(remote);
+        saveRestore();
         location.reload();
       });
     }
     check();
-    setInterval(check, 60000);
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) check();
+      if (!document.hidden) schedule(0);
     });
+    window.addEventListener("focus", function () { schedule(0); });
+    window.addEventListener("online", function () { delay = POLL_MS; schedule(0); });
   }
 
   window.CumillaSync = {
