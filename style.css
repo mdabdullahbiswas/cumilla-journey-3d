@@ -564,7 +564,7 @@ box-shadow:inset 0 1px 0 rgba(234,246,226,.14),0 36px 60px -30px #000,0 0 0 1px 
 #pack .pk-h:first-child{margin-top:12px}
 #pack .pk-h span{font-family:"Cormorant Garamond","Hind Siliguri",serif;font-weight:700;font-size:24px;line-height:1.2}
 #pack .pk-h::after{content:"";flex:1;order:1;height:1px;background:linear-gradient(90deg,var(--hair),transparent)}
-#pack .pk-h em{order:2;font-style:normal;font-size:12.5px;font-weight:700;color:var(--gi);border:1px solid var(--hair2);border-radius:99px;padding:2px 11px;font-variant-numeric:tabular-nums}
+/* count badges removed (2026-12-18) */
 #pack .pk-i label{gap:12px;padding:11px 14px 11px 11px;border-radius:18px;border:1px solid var(--hair2);background:radial-gradient(240px 90px at 100% 0,var(--tint),transparent 70%),var(--surf);transition:border-color .3s,box-shadow .3s,translate .3s}
 #pack .pk-i label:hover{border-color:var(--hair);translate:0 -2px;box-shadow:0 14px 24px -16px rgba(0,0,0,.55)}
 #pack .pk-ic{order:-1;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;font-size:20px;line-height:1;background:linear-gradient(160deg,#241d10,#07150c);border:1px solid var(--hair);box-shadow:inset 0 1px 0 rgba(251,231,166,.14);filter:sepia(1) saturate(2.4) hue-rotate(-8deg) brightness(1.15);transition:opacity .3s}
