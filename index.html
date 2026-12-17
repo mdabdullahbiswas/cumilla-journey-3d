@@ -22,11 +22,11 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
  return h12+":"+z+" "+(h>=12?"PM":"AM")};</script>
 <script src="sync.js"></script>
 <script>if(window.CumillaSync)CumillaSync.watch();</script>
-<link rel="preload" as="image" href="assets/hero-station.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-station.webp" fetchpriority="high" media="(min-width:721px)">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bar" id="topBar"><a class="brandL" href="#home" aria-label="Home"><b id="logo"></b></a><span class="bctl"><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span><button id="bTh" aria-label="Toggle theme"></button></span></div>
+<div class="bar" id="topBar"><a class="brandL" href="#home" aria-label="Home"><b id="logo"></b></a><span class="bctl" id="ctlPanel"><span class="ctlRow"><span class="ctlLab">ভাষা · Language</span><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span></span><span class="ctlRow"><span class="ctlLab">থিম · Theme</span><button id="bTh" aria-label="Toggle theme"></button></span></span><button id="bSet" type="button" aria-label="ভাষা ও থিম / Language and theme" aria-expanded="false" aria-controls="ctlPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="15" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
 <div id="adminNotice" hidden role="status" aria-label="Notice"><span class="ntLabel"><i aria-hidden="true"></i><b id="ntLabelTxt">NOTICE</b></span><div class="ntView"><div class="ntTrack" id="ntTrack"></div></div></div>
 <header class="hero" id="home">
 <div class="sky" aria-hidden="true"><div class="stars"></div><div class="o glow"></div><div class="o sun"></div><div class="o moon"></div></div>
@@ -720,6 +720,12 @@ window.jrMeasure=jrMeasure;
 $("pack").addEventListener("change",function(e){chk[e.target.dataset.i]=e.target.checked});
 function setLang(l){lang=l;try{localStorage.setItem("cumilla-lang",l)}catch(e){}render()}$("bEN").onclick=function(){setLang("en")};$("bBN").onclick=function(){setLang("bn")};
 $("bTh").onclick=function(){var r=document.documentElement,n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("cumilla-theme",n)}catch(e){}render()};
+(function(){var bar=$("topBar"),btn=$("bSet");if(!bar||!btn)return;
+function setOpen(v){bar.classList.toggle("ctlOpen",v);btn.setAttribute("aria-expanded",v)}
+btn.addEventListener("click",function(e){e.stopPropagation();setOpen(!bar.classList.contains("ctlOpen"))});
+document.addEventListener("click",function(e){if(bar.classList.contains("ctlOpen")&&!bar.contains(e.target))setOpen(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&bar.classList.contains("ctlOpen")){setOpen(false);btn.focus()}});
+})();
 
 /* Hero slideshow: best photo of each place */
 var HSLIDES=[
@@ -734,7 +740,7 @@ var HSLIDES=[
 {src:"assets/itakhola-2.webp",en:"Itakhola Mura",bn:"ইটাখোলা মুড়া"},
 {src:"assets/dharmasagar-4.webp",en:"Dharmasagar Lake",bn:"ধর্মসাগর দিঘি"}];
 (function(){
-var arch=$("harch");if(!arch)return;
+var arch=$("harch");if(!arch||matchMedia("(max-width:720px)").matches)return;
 var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var DUR=4500,cur=0,timer=null,paused=false,visible=true,progStart=0,raf=null;
 var slides=[arch.querySelector(".hslide")];
