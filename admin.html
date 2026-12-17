@@ -146,9 +146,6 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(24
 .travAuto{border:1px dashed var(--line);border-radius:14px;padding:9px 12px;background:var(--surf)}
 .travAuto b{flex:1;min-width:0;overflow-wrap:anywhere}
 .travSrc{flex:none;font-size:12px;font-weight:800;color:#177245;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.ownChk{display:flex!important;flex-direction:row!important;align-items:center;gap:7px;font-weight:700;padding-bottom:10px}
-.ownChk input{width:20px;height:20px;accent-color:#0f5a2e}
-.ledRow .ownChk input{flex:none;min-width:0;width:20px;height:20px}
 .expRow.auto{opacity:.85}
 input.autoBusy,textarea.autoBusy{opacity:.55;border-color:var(--gold)}
 .autoNote{display:inline-block;background:color-mix(in srgb,var(--gold) 20%,transparent);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:99px;padding:3px 11px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:middle}
@@ -207,14 +204,12 @@ select{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);bo
  .doneBox{padding:14px;gap:12px}
  .ledForm{gap:10px}.ledForm .grow{flex:1 1 100%}
  .ledForm label{flex:1 1 44%}.ledForm .expAmt{flex:0 1 36%}
+ #expForm2 .expAmt{flex:1 1 100%}
+ .expRows .ledRow.wrap input[type=number]{flex:1 1 0;min-width:0}
  .ledForm .expAdd{flex:1 1 100%}
  .ledRow{gap:8px}.ledRow input{min-width:0}
  .ledRow.wrap input{flex:1 1 44%}
  .ledRow.wrap input:first-child{flex:1 1 100%}
- .ownChk{min-height:52px;padding-bottom:0}
- .ownChk input{width:26px;height:26px;flex:none}
- .ledRow.wrap .ownChk{flex:1 1 44%}
- .ledRow.wrap .ownChk input{flex:none;width:26px;height:26px}
  .travAuto{flex-wrap:wrap}
  .bar{padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
  .barIn{gap:8px}
@@ -524,7 +519,7 @@ ledT:"যাত্রী ও হিসাব",
 travT:"যাত্রী",travPh:"যাত্রীর নাম",travAdd:"＋ যোগ করুন",travEmpty:"কোনো যাত্রী নেই।",travFromPass:"🎫 বোর্ডিং পাস থেকে",travFromPay:"টাকা জমা থেকে",travFromExp:"খরচ থেকে",
 payT:"টাকা জমা",payName:"কে দিলেন",payAmt:"টাকা",payWhen:"কখন",payAdd:"＋ যোগ করুন",payEmpty:"কোনো জমা নেই।",
 photoAdd:"📷 ছবি",photoChange:"📷 বদলান",photoDel:"ছবি মুছুন",photoBad:"⚠ এই ছবিটা নেওয়া যায়নি",photoOk:"✓ ছবি যোগ হয়েছে — সেভ করুন",photoTooBig:"⚠ ডেটা বেশি বড় — ছবি কমিয়ে আবার সেভ করুন",
-exT2:"খরচ",exTitle:"কীসে খরচ",exOwn:"নিজের পকেট থেকে",exAdd2:"＋ যোগ করুন",exEmpty2:"কোনো খরচ নেই।",
+exT2:"খরচ",exTitle:"কীসে খরচ",exAdd2:"＋ যোগ করুন",exEmpty2:"কোনো খরচ নেই।",
 sumT:"হিসাবের সারাংশ",sumTrav:"যাত্রী",sumColl:"মোট জমা",sumSpent:"মোট খরচ",sumBal:"হাতে আছে",sumShare:"জনপ্রতি ভাগ",sumMinus:"মাইনাস!",
 doneT:"ভ্রমণ সম্পন্ন",
 doneOn:"✓ শেষ হিসাব পাবলিকে দেখাচ্ছে",doneOff:"শেষ হিসাব এখনো দেখাচ্ছে না",
@@ -565,7 +560,7 @@ ledT:"Travellers & accounts",
 travT:"Travellers",travPh:"Traveller name",travAdd:"＋ Add",travEmpty:"No travellers.",travFromPass:"🎫 From boarding pass",travFromPay:"From payment",travFromExp:"From expense",
 payT:"Payments",payName:"Who paid",payAmt:"Amount ৳",payWhen:"When",payAdd:"＋ Add",payEmpty:"No payments.",
 photoAdd:"📷 Photo",photoChange:"📷 Change",photoDel:"Remove photo",photoBad:"⚠ That photo could not be used",photoOk:"✓ Photo added — press Save",photoTooBig:"⚠ Data too large — remove a photo and save again",
-exT2:"Expenses",exTitle:"What for",exOwn:"From own pocket",exAdd2:"＋ Add",exEmpty2:"No expenses.",
+exT2:"Expenses",exTitle:"What for",exAdd2:"＋ Add",exEmpty2:"No expenses.",
 sumT:"Summary",sumTrav:"Travellers",sumColl:"Collected",sumSpent:"Spent",sumBal:"Balance",sumShare:"Share each",sumMinus:"Minus!",
 doneT:"Trip completed",
 doneOn:"✓ Final settlement is public",doneOff:"Final settlement not shown yet",
@@ -647,11 +642,11 @@ function normCfg(){
  if(cfg.packingEn==null)cfg.packingEn=DEFAULTS.packingEn;
  /* migrate old private expense list once, so nothing is lost */
  if(!cfg.expenses.length&&typeof expenses!=="undefined"&&expenses.length){
-  cfg.expenses=expenses.map(function(y){return{id:uid(),title:y.name,amt:y.amt,by:"",at:new Date().toISOString().slice(0,16),own:false}})}
+  cfg.expenses=expenses.map(function(y){return{id:uid(),title:y.name,amt:y.amt,by:"",at:new Date().toISOString().slice(0,16)}})}
 }
 function passExpenses(){
  return (Array.isArray(cfg.passes)?cfg.passes:[]).filter(function(p){return p&&!p.demo&&amtOf(p.fare)>0})
-  .map(function(p){return{title:null,pass:p,amt:amtOf(p.fare),by:p.name||"",byBn:p.nameBn,byEn:p.nameEn,at:p.date||"",own:false,auto:true}})}
+  .map(function(p){return{title:null,pass:p,amt:amtOf(p.fare),by:p.name||"",byBn:p.nameBn,byEn:p.nameEn,at:p.date||"",auto:true}})}
 function cleanName(v){return String(v==null?"":v).trim()}
 /* ===== auto BN <-> EN: type in one language, the other fills itself =====
    Names are transliterated locally; other text uses the free translation
@@ -855,15 +850,20 @@ function ledgerCalc(){
  var pays=cfg.payments.filter(function(x){return amtOf(x.amt)>0});
  var exps=cfg.expenses.filter(function(x){return amtOf(x.amt)>0}).concat(passExpenses());
  var collected=pays.reduce(function(s,x){return s+amtOf(x.amt)},0);
+ /* Legacy only: expenses saved before the own-pocket option was removed may
+    carry own:true. They were never taken from the collected fund and were
+    credited to whoever spent them, so keep that exact treatment for old
+    rows or every total (balance, paid, settlement) would shift. New
+    expenses are always fund expenses and never get the flag. */
  var fundExp=exps.filter(function(x){return !x.own}).reduce(function(s,x){return s+amtOf(x.amt)},0);
  var totalExp=exps.reduce(function(s,x){return s+amtOf(x.amt)},0);
  var share=totalExp/Math.max(1,trav.length);
  var rows=all.map(function(person){
   var dep=pays.filter(function(x){return personKey(x,"name")===person.key}).reduce(function(s,x){return s+amtOf(x.amt)},0);
-  var own=exps.filter(function(x){return x.own&&personKey(x,"by")===person.key}).reduce(function(s,x){return s+amtOf(x.amt)},0);
+  var legacyOwn=exps.filter(function(x){return x.own&&personKey(x,"by")===person.key}).reduce(function(s,x){return s+amtOf(x.amt)},0);
   return{key:person.key,photo:person.photo||memberPhoto(person.key),
    name:person.name,nameBn:person.nameBn,nameEn:person.nameEn,
-   dep:dep,own:own,paid:dep+own,net:dep+own-share}});
+   dep:dep,paid:dep+legacyOwn,net:dep+legacyOwn-share}});
  return{trav:trav,all:all,pays:pays,exps:exps,collected:collected,totalExp:totalExp,
   balance:collected-fundExp,share:share,rows:rows}}
 function money(n){var v=Math.round(Math.abs(n));return (n<0?"−":"")+(lang==="bn"?bn(v)+" টাকা":"৳"+v)}
@@ -964,7 +964,6 @@ function ledgerHtml(x){
  +'<form class="ledForm wrap" id="expForm2">'
  +'<label class="grow"><span>'+x.exTitle+'</span><input type="text" id="exTitle" maxlength="50" autocomplete="off"></label>'
  +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="exAmt2" min="1" inputmode="numeric"></label>'
- +'<label class="ownChk"><input type="checkbox" id="exOwn"><span>'+x.exOwn+'</span></label>'
  +'<button type="submit" class="expAdd">'+x.exAdd2+'</button></form>'
  +'<div class="expQuick">'+(cfg.quickFares||[]).map(function(q,i){
    return '<button type="button" class="expQ" data-exq="'+i+'">'+esc(lang==="bn"?(q.bn||q.en):(q.en||q.bn))+" · "+money(q.amt)+"</button>"}).join("")+"</div>"
@@ -974,7 +973,6 @@ function ledgerHtml(x){
  +(cfg.expenses.length?'<div class="memList expRows">'+cfg.expenses.map(function(ex,i){
    return '<div class="ledRow wrap"><input data-exp2="'+i+'" data-k="title" value="'+esc(ex.title||ex.name||"")+'" aria-label="'+esc(x.exTitle)+'">'
    +'<input type="number" min="0" inputmode="numeric" data-exp2="'+i+'" data-k="amt" value="'+(ex.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
-   +'<label class="ownChk"><input type="checkbox" data-exp2="'+i+'" data-k="own" '+(ex.own?"checked":"")+'><span>'+x.exOwn+'</span></label>'
    +'<button type="button" class="expDel" data-expdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")+'</div>'
   :(passExpenses().length?"":'<p class="expEmpty">'+x.exEmpty2+'</p>'))
  +'</section>';
@@ -1228,11 +1226,10 @@ document.getElementById("panels").addEventListener("submit",function(e){
   markDirty();render();return}
  var et=document.getElementById("exTitle").value.trim(),
   ea=+document.getElementById("exAmt2").value||0,
-  eat=nowLocal(),
-  eo=document.getElementById("exOwn").checked;
+  eat=nowLocal();
  if(!et||ea<1)return;
  /* by stays in the data shape for compatibility with older expenses */
- var ex={id:uid(),title:et,amt:Math.round(ea),by:"",at:eat||nowLocal(),own:eo};
+ var ex={id:uid(),title:et,amt:Math.round(ea),by:"",at:eat||nowLocal()};
  var tiEl=document.getElementById("exTitle");
  if(tiEl&&tiEl.dataset.titleBn&&tiEl.dataset.titleEn&&
     (et===tiEl.dataset.titleBn||et===tiEl.dataset.titleEn)){
