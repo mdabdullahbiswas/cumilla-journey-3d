@@ -1330,3 +1330,12 @@ html[lang=bn] .ntLabel{letter-spacing:.02em;font-size:14px}
 @keyframes ntPulse{70%{box-shadow:0 0 0 8px rgba(245,196,67,0)}100%{box-shadow:0 0 0 0 rgba(245,196,67,0)}}
 @media(max-width:640px){#adminNotice{height:44px;margin:85px 10px 12px;border-radius:12px}.ntLabel{padding:0 22px 0 12px;font-size:12px}html[lang=bn] .ntLabel{font-size:13px}.ntItem{font-size:13.5px;gap:8px;padding-left:14px}}
 @media (prefers-reduced-motion:reduce){.ntTrack{animation:none;transform:none}.ntLabel i,.ntLabel::after{animation:none}.ntView{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+
+/* Previous boarding pass */
+.prevPassT{margin:34px 2px 14px;font-size:clamp(22px,4vw,30px);font-weight:800;color:var(--g);display:flex;align-items:center;gap:14px}
+.prevPassT::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,rgba(184,134,11,.65),transparent)}
+#bpSec .pass.prevPass{border-color:rgba(184,134,11,.55);filter:saturate(.82);opacity:.96}
+.prev-head{background:linear-gradient(100deg,#3d3423,#6b5a2e 48%,#8a6d3b 82%,#5c4c26)!important}
+.prev-badge{font-weight:800;letter-spacing:.16em;font-size:clamp(11px,2.8vw,14px);white-space:nowrap;padding:4px 12px;border-radius:99px;background:#f5c443;color:#3d2c05;box-shadow:0 6px 16px -8px #000;z-index:1}
+html[lang=bn] .prev-badge{letter-spacing:.02em}
+@media(max-width:480px){.prev-badge{font-size:11px;padding:4px 9px}}
