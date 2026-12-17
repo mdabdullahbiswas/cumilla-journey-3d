@@ -1877,3 +1877,39 @@ html[lang=bn] .al-stub-f dt{font-size:9px}
 .bpPax>div:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bpShare{flex:none}
 .bpTag+.bpShare,.bpDemoBadge+.bpShare{margin-left:0}
+
+/* ===== Mobile journey cards: compact (2026-12-17) ===== */
+@media(max-width:720px){
+ #journey .jr{padding-left:34px}
+ #journey .jr::before,#journey .jr::after{left:12px;width:5px}
+ #journey .eng{left:0;width:30px;height:30px;font-size:16px;border-radius:9px}
+ #stops .st{margin-bottom:18px}
+ #stops .st .dot{left:-29px;top:7px;width:16px;height:16px;border-width:3px;box-shadow:0 0 0 3px var(--bg)}
+ #stops .sign{max-width:100%;font-size:20px;line-height:1.25;padding:6px 13px 6px 8px;gap:8px;margin-bottom:7px;border-radius:9px}
+ #stops .sign i{width:24px;height:24px;font-size:13px;flex:none}
+ #stops .cd{border-radius:18px}
+ #stops .ph{height:128px;min-height:0}
+ #stops .zm{width:34px;height:34px;font-size:15px;top:8px;right:8px}
+ #stops .dots{bottom:7px;gap:5px}
+ #stops .dots i{width:6px;height:6px}
+ #stops .cd .tx{padding:11px 13px 12px}
+ #stops .hop{display:inline;font-size:13px;line-height:1.4;margin:0}
+ #stops .farechip{margin:0 0 0 6px;padding:3px 9px 3px 4px;font-size:12px;gap:5px;vertical-align:2px}
+ #stops .farechip::before{width:16px;height:16px;font-size:11px}
+ #stops .tx p{font-size:14.5px;line-height:1.45;margin:7px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ html[lang=bn] #stops .tx p{font-size:15px;line-height:1.55}
+ #stops .alertchip{margin:0 0 8px;padding:6px 10px 6px 7px;border-radius:12px;font-size:13px;line-height:1.4;gap:7px}
+ html[lang=bn] #stops .alertchip{font-size:13.5px;line-height:1.5}
+ #stops .alertchip .al-ico{width:23px;height:23px;font-size:12px}
+ #stops .meta{gap:5px}
+ #stops .meta span{font-size:12.5px;padding:2px 9px;line-height:1.5;white-space:nowrap}
+ #stops .loc{flex-wrap:nowrap;gap:7px;margin-top:9px;padding-top:9px}
+ #stops .loc .locb{flex:1 1 0;min-width:0;min-height:40px;justify-content:center;padding:6px 8px;font-size:13.5px;gap:6px}
+ #stops .locb .pin{width:24px;height:24px}
+ #stops .locb .pin svg{width:13px;height:13px}
+}
+@media(max-width:380px){
+ #stops .ph{height:118px}
+ #stops .sign{font-size:19px}
+ #stops .loc .locb{font-size:13px}
+}
