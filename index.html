@@ -169,19 +169,6 @@ b.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="A
 var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();show(n)})});
 labels();document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(labels,0)});})();
 </script>
-<section id="liveDay" aria-labelledby="ldT"><h2 class="s rv" id="ldT"></h2><p class="sub rv" id="ldS"></p>
-<div class="ldCard rv">
-<div class="ldHead"><span class="ldBadge"><i></i><span id="ldBadge"></span></span><span class="ldClock" id="ldClock"></span></div>
-<p class="ldTier" id="ldTier" aria-live="polite"></p>
-<div class="ldCount" id="ldCount" hidden></div>
-<div class="ldNowGrid" id="ldNowGrid">
-<article class="ldNow"><small id="ldNowT"></small><b id="ldNowName"></b><span id="ldNowTime"></span></article>
-<article class="ldNext"><small id="ldNextT"></small><b id="ldNextName"></b><span id="ldNextMeta"></span><span class="ldLeave" id="ldLeave"></span></article>
-</div>
-<div class="ldProg" id="ldProg" aria-hidden="true"><i id="ldProgBar"></i></div>
-<ol class="ldList" id="ldList"></ol>
-<p class="ldDead" id="ldDead"></p>
-</div></section>
 <section id="mapSec" aria-labelledby="mapT"><h2 class="s rv" id="mapT"></h2><p class="sub rv" id="mapS"></p>
 <div class="mapCard rv"><div id="routeMap" role="application" aria-label="Route map"></div>
 <div id="mapFullRoute"></div>
@@ -219,12 +206,12 @@ _cfg.places.forEach(function(o){var x=_by[o.id];if(!x)return;
 PLACES.forEach(function(x){if(x.id!=="station"&&x.id!=="return"&&_mid.indexOf(x)<0)_mid.push(x)});
 PLACES=_head.concat(_mid,_tail)}
 var T={
-en:{ldT:"Live Day Mode",ldS:"",live:"LIVE · 24 DEC",prev:"🔒 LIVE ON 24 DEC",doneBadge:"✓ TRIP COMPLETED",clock:"Clock",lockMsg:"🔒 Live Day Mode turns on only on Thursday 24 December 2026. Until then this is a preview of the planned times — no place is live yet.",lockSub:"Train departs Kamalapur 7:45 AM · board at Airport station 8:12 AM",doneMsg:"✓ Trip completed — Thursday 24 December 2026. Alhamdulillah, the Cumilla day trip is finished. Safe journey home.",cdUnits:["Days","Hours","Minutes"],cdLabel:"until the train departs",planPreview:"Planned times for 24 December",tier:function(d,a){return d===0?"On time — full plan, all 9 places. Arrive Cumilla "+a+".":"Delay "+d+" min — arrive Cumilla "+a+". Schedule shifted, skipped places greyed."},
+en:{live:"LIVE · 24 DEC",doneBadge:"✓ TRIP COMPLETED",clock:"Clock",doneMsg:"✓ Trip completed — Thursday 24 December 2026. Alhamdulillah, the Cumilla day trip is finished. Safe journey home.",tier:function(d,a){return d===0?"On time — full plan, all 9 places. Arrive Cumilla "+a+".":"Delay "+d+" min — arrive Cumilla "+a+". Schedule shifted, skipped places greyed."},
 nowT:"You should be at",nextT:"Next",travel:"On the way / waiting",before:"Not started yet",after:"Day finished — safe journey home",none:"—",leaveIn:function(m){return m<=0?"Leave now!":"Leave in "+m+" min"},startsIn:function(m){return "Starts in "+m+" min"},dead:"⏰ Fixed deadline: leave Dharmasagar by 4:50 PM · Maghrib 5:16 at station · Godhuli 5:29 PM. This never moves.",
-skip:"Skipped",mapT:"Route on the map",mapS:"",mapNote:"Pins are approximate. Straight line shows order, not the road. Tap a number below to jump to that pin."},
-bn:{ldT:"লাইভ ডে মোড",ldS:"",live:"লাইভ · ২৪ ডিসেম্বর",prev:"🔒 ২৪ ডিসেম্বর লাইভ হবে",doneBadge:"✓ ভ্রমণ সম্পন্ন",clock:"ঘড়ি",lockMsg:"🔒 লাইভ ডে মোড শুধু বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬-এ চালু হবে। তার আগে এটা পরিকল্পিত সময়ের প্রিভিউ — এখন কোনো জায়গা লাইভ নয়।",lockSub:"ট্রেন কমলাপুর থেকে সকাল ৭:৪৫ · বিমানবন্দর স্টেশন থেকে উঠুন সকাল ৮:১২",doneMsg:"✓ ভ্রমণ সম্পন্ন — বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬। আলহামদুলিল্লাহ, কুমিল্লা ভ্রমণ শেষ। নিরাপদে বাড়ি ফিরুন।",cdUnits:["দিন","ঘণ্টা","মিনিট"],cdLabel:"ট্রেন ছাড়তে বাকি",planPreview:"২৪ ডিসেম্বরের পরিকল্পিত সময়",tier:function(d,a){return d===0?"সময়মতো — পুরো প্ল্যান, ৯টা জায়গাই। কুমিল্লা পৌঁছানো "+a+"।":"দেরি "+bn(d)+" মিনিট — কুমিল্লা পৌঁছানো "+a+"। সময় সরে গেছে, বাদ জায়গা ধূসর।"},
+skip:"Skipped",done:"Done",nowBadge:"Now",nextBadge:"Next",mapT:"Route on the map",mapS:"",mapNote:"Pins are approximate. Straight line shows order, not the road. Tap a number below to jump to that pin."},
+bn:{live:"লাইভ · ২৪ ডিসেম্বর",doneBadge:"✓ ভ্রমণ সম্পন্ন",clock:"ঘড়ি",doneMsg:"✓ ভ্রমণ সম্পন্ন — বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬। আলহামদুলিল্লাহ, কুমিল্লা ভ্রমণ শেষ। নিরাপদে বাড়ি ফিরুন।",tier:function(d,a){return d===0?"সময়মতো — পুরো প্ল্যান, ৯টা জায়গাই। কুমিল্লা পৌঁছানো "+a+"।":"দেরি "+bn(d)+" মিনিট — কুমিল্লা পৌঁছানো "+a+"। সময় সরে গেছে, বাদ জায়গা ধূসর।"},
 nowT:"এখন থাকার কথা",nextT:"এরপর",travel:"পথে / অপেক্ষা",before:"এখনো শুরু হয়নি",after:"দিন শেষ — নিরাপদে বাড়ি ফিরুন",none:"—",leaveIn:function(m){return m<=0?"এখনই রওনা দিন!":"রওনা দিতে বাকি "+bn(m)+" মিনিট"},startsIn:function(m){return "শুরু হতে বাকি "+bn(m)+" মিনিট"},dead:"⏰ নির্দিষ্ট ডেডলাইন: বিকেল ৪:৫০-এ ধর্মসাগর ছাড়ুন · মাগরিব ৫:১৬ স্টেশনে · গোধূলি বিকেল ৫:২৯। এটা কখনো পিছবে না।",
-skip:"বাদ",mapT:"মানচিত্রে রুট",mapS:"",mapNote:"পিন আনুমানিক জায়গায়। সরল রেখা শুধু ক্রম বোঝায়, রাস্তা নয়। নিচের নম্বরে চাপ দিলে সেই পিনে যাবে।",
+skip:"বাদ",done:"হয়ে গেছে",nowBadge:"এখন",nextBadge:"এরপর",mapT:"মানচিত্রে রুট",mapS:"",mapNote:"পিন আনুমানিক জায়গায়। সরল রেখা শুধু ক্রম বোঝায়, রাস্তা নয়। নিচের নম্বরে চাপ দিলে সেই পিনে যাবে।",
 }};
 function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
 function lang(){return document.documentElement.lang==="bn"?"bn":"en"}
@@ -237,6 +224,7 @@ function dhakaNow(){try{var q=new URLSearchParams(location.search),qd=q.get("ldD
  var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
  return{date:o.year+"-"+o.month+"-"+o.day,min:(+o.hour%24)*60+(+o.minute)}}catch(e){var d=new Date();return{date:"",min:d.getHours()*60+d.getMinutes()}}}
 var delay=Math.max(0,Math.min(240,+_tr.delay||0)),clockMin=dhakaNow().min;
+try{var _qd=new URLSearchParams(location.search).get("ldDelay");if(_qd!==null&&/^\d+$/.test(_qd))delay=Math.min(240,+_qd)}catch(e){}
 function compute(d){
  var items=PLACES.slice(1).map(function(p){var x=Object.assign({},p);x.skipped=d>=p.skipAt;x.dur=p.dur;return x});
  function pass(){var t=ARR+d,prev="station";
@@ -259,56 +247,58 @@ function compute(d){
  if(ret){ret.end=TRAIN;ret.start=Math.min(ret.start,TRAIN-10)}
  return items}
 var schedule=[];
-function applyGrey(){var cards=document.querySelectorAll("#stops .st");
+var liveState={state:"before",now:null,next:null};
+function applyJourney(){
+ var t=T[lang()],cards=document.querySelectorAll("#stops .st");
  var order=["war","rani","uni","shalban","museum","nab","rupban","itakhola","dharma"];
- cards.forEach(function(c,i){var it=schedule.filter(function(x){return x.id===order[i]})[0];
-  c.classList.toggle("ld-skip",!!(it&&it.skipped))})}
-
+ cards.forEach(function(c,i){
+  var it=schedule.filter(function(x){return x.id===order[i]})[0];
+  var badge=c.querySelector(".ldState");
+  c.classList.remove("ld-now","ld-next","ld-done","ld-skip");
+  if(liveState.state==="before"||!it){if(badge)badge.remove();return}
+  var cls=it.skipped?"skip":liveState.state==="after"?"done":liveState.now&&it.id===liveState.now.id?"now":liveState.next&&it.id===liveState.next.id?"next":clockMin>=it.end?"done":"";
+  if(!cls){if(badge)badge.remove();return}
+  c.classList.add("ld-"+cls);
+  var time=fmt(it.start)+" – "+fmt(it.end),txt="";
+  if(cls==="now")txt="● "+t.nowBadge+" · "+time+" · "+t.leaveIn(Math.max(0,Math.round(it.end-clockMin)));
+  else if(cls==="next")txt="› "+t.nextBadge+" · "+time+" · "+t.startsIn(Math.max(0,Math.round(it.start-clockMin)));
+  else if(cls==="done")txt="✓ "+t.done+" · "+time;
+  else txt="✕ "+t.skip;
+  if(!badge){badge=document.createElement("div");var tx=c.querySelector(".tx");if(tx)tx.insertBefore(badge,tx.firstChild);else c.appendChild(badge)}
+  badge.className="ldState "+cls;
+  if(badge.textContent!==txt)badge.textContent=txt;
+ })}
 function render(){
  var t=T[lang()];schedule=compute(delay);
- document.getElementById("ldT").textContent=t.ldT;document.getElementById("ldS").textContent=t.ldS;
  var dn=dhakaNow(),state=dn.date<"2026-12-24"?"before":dn.date==="2026-12-24"?"live":"after",isDay=state==="live";
- var card=document.querySelector(".ldCard");if(card)card.dataset.state=state;
- document.getElementById("ldBadge").textContent=state==="live"?t.live:state==="after"?t.doneBadge:t.prev;
- document.getElementById("ldClock").textContent=t.clock+" "+fmt(clockMin);
- var cdEl=document.getElementById("ldCount");
- if(state==="before"){
-  document.getElementById("ldTier").textContent=t.lockMsg;
-  var diff=Math.max(0,Date.UTC(2026,11,24,1,45)-Date.now());
-  if(new URLSearchParams(location.search).get("ldDate")){var dp=dn.date.split("-");diff=Math.max(0,Date.UTC(2026,11,24,1,45)-Date.UTC(+dp[0],+dp[1]-1,+dp[2],Math.floor(clockMin/60)-6,clockMin%60))}
-  var dd=Math.floor(diff/864e5),hh=Math.floor(diff%864e5/36e5),mm2=Math.floor(diff%36e5/6e4);
-  cdEl.hidden=false;
-  cdEl.innerHTML='<div class="ldCdGrid">'+[dd,hh,mm2].map(function(v,i){return '<div class="ldCd"><b>'+num(v)+'</b><small>'+t.cdUnits[i]+'</small></div>'}).join("")+'</div><p class="ldCdSub">'+t.cdLabel+" · "+t.lockSub+"</p>";
- }else if(state==="after"){
-  document.getElementById("ldTier").textContent=t.doneMsg;cdEl.hidden=true;cdEl.innerHTML="";
- }else{
-  document.getElementById("ldTier").textContent=t.tier(delay,fmt(ARR+delay));cdEl.hidden=true;cdEl.innerHTML="";
- }
- document.getElementById("ldNowGrid").hidden=!isDay;
- document.getElementById("ldProg").hidden=!isDay&&state!=="after";
- document.getElementById("ldDead").hidden=state==="after";
+ clockMin=dn.min;
  var kept=schedule.filter(function(x){return !x.skipped});
  var now=null,next=null;
  if(isDay)kept.forEach(function(x){if(clockMin>=x.start&&clockMin<x.end)now=x;if(!next&&x.start>clockMin)next=x});
- document.getElementById("ldNowT").textContent=t.nowT;document.getElementById("ldNextT").textContent=t.nextT;
- document.getElementById("ldNowName").textContent=now?(now.icon?now.icon+" ":"")+now[lang()]:clockMin<ARR+delay?t.before:clockMin>=TRAIN?t.after:t.travel;
- document.getElementById("ldNowTime").textContent=now?fmt(now.start)+" – "+fmt(now.end):"";
- document.getElementById("ldNextName").textContent=next?(next.icon?next.icon+" ":"")+next[lang()]:t.none;
- document.getElementById("ldNextMeta").textContent=next?fmt(next.start)+" · "+(lang()==="bn"?next.legBn:next.legEn):"";
- var leave="";
- if(now)leave=t.leaveIn(Math.round(now.end-clockMin));
- else if(next)leave=t.startsIn(Math.round(next.start-clockMin));
- document.getElementById("ldLeave").textContent=leave;
- var pct=state==="after"?100:Math.max(0,Math.min(100,(clockMin-ARR)/(TRAIN-ARR)*100));
- document.getElementById("ldProgBar").style.width=pct+"%";
- document.getElementById("ldList").innerHTML=schedule.map(function(x){
-  var cls=x.skipped?"skip":state==="after"?"done":!isDay?"":now&&x.id===now.id?"now":next&&x.id===next.id?"next":clockMin>=x.end?"done":"";
-  var time=x.skipped?"✕ "+t.skip:fmt(x.start)+" – "+fmt(x.end);
-  return '<li class="ldRow '+cls+'"><span class="ldDot"></span><b>'+(x.icon?x.icon+" ":"")+x[lang()]+'</b><span class="ldTime">'+time+"</span></li>"}).join("");
- document.getElementById("ldDead").textContent=lang()==="bn"
- ?"\u23f0 \u09a8\u09bf\u09b0\u09cd\u09a6\u09bf\u09b7\u09cd\u099f \u09a1\u09c7\u09a1\u09b2\u09be\u0987\u09a8: "+fmt(DEAD)+"\u098f \u09a7\u09b0\u09cd\u09ae\u09b8\u09be\u0997\u09b0 \u099b\u09be\u09a1\u09bc\u09c1\u09a8 \u00b7 \u0997\u09cb\u09a7\u09c2\u09b2\u09bf "+fmt(TRAIN)+"\u0964 \u098f\u099f\u09be \u0995\u0996\u09a8\u09cb \u09aa\u09bf\u099b\u09ac\u09c7 \u09a8\u09be\u0964"
- :"\u23f0 Fixed deadline: leave Dharmasagar by "+fmt(DEAD)+" \u00b7 Godhuli "+fmt(TRAIN)+". This never moves.";
- applyGrey();renderMapLabels()}
+ liveState={state:state,now:now,next:next};
+ var bar=document.getElementById("jrLive");
+ if(bar){
+  bar.hidden=state==="before";
+  if(state!=="before"){
+   document.getElementById("jrLiveBadge").textContent=state==="live"?t.live:t.doneBadge;
+   document.getElementById("jrLiveClock").textContent=t.clock+" "+fmt(clockMin);
+   document.getElementById("jrLiveTier").textContent=state==="after"?t.doneMsg:t.tier(delay,fmt(ARR+delay));
+   var nowName=state==="after"?t.after:now?(now.icon?now.icon+" ":"")+now[lang()]:clockMin<ARR+delay?t.before:clockMin>=TRAIN?t.after:t.travel;
+   document.getElementById("jrLiveNow").innerHTML="<small>"+t.nowT+"</small><b></b>";
+   document.querySelector("#jrLiveNow b").textContent=nowName+(now?" · "+fmt(now.start)+" – "+fmt(now.end):"");
+   var leave=next?t.startsIn(Math.max(0,Math.round(next.start-clockMin))):"";
+   document.getElementById("jrLiveNext").innerHTML="<small>"+t.nextT+"</small><b></b>";
+   document.querySelector("#jrLiveNext b").textContent=next?(next.icon?next.icon+" ":"")+next[lang()]+" · "+fmt(next.start)+(leave?" · "+leave:""):t.none;
+   var pct=state==="after"?100:Math.max(0,Math.min(100,(clockMin-ARR)/(TRAIN-ARR)*100));
+   document.getElementById("jrProgBar").style.width=pct+"%";
+   var dead=document.getElementById("jrLiveDead");
+   dead.hidden=state==="after";
+   dead.textContent=lang()==="bn"
+    ?"⏰ নির্দিষ্ট ডেডলাইন: "+fmt(DEAD)+"এ ধর্মসাগর ছাড়ুন · গোধূলি "+fmt(TRAIN)+"। এটা কখনো পিছবে না।"
+    :"⏰ Fixed deadline: leave Dharmasagar by "+fmt(DEAD)+" · Godhuli "+fmt(TRAIN)+". This never moves.";
+  }
+ }
+ applyJourney();renderMapLabels()}
 setInterval(function(){clockMin=dhakaNow().min;render()},30000);
 /* map */
 var map=null,markers=[],LF=window.L,mapWanted=false,mapLoading=false;
@@ -360,13 +350,23 @@ function renderMapLabels(){
 document.getElementById("mapLegend").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)showPin(+b.dataset.i)});
 if("IntersectionObserver"in window){var mio=new IntersectionObserver(function(es){if(es[0].isIntersecting){mapWanted=true;mio.disconnect();initMap()}},{rootMargin:"700px"});mio.observe(document.getElementById("mapSec"))}
 else{mapWanted=true;initMap()}
-render();
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(function(){render();initMap()},60)});
-var stopsEl=document.getElementById("stops");
-if(stopsEl&&window.MutationObserver)new MutationObserver(function(){applyGrey()}).observe(stopsEl,{childList:true});
+/* journey cards are later in the DOM than this script: boot once parsed,
+   then re-apply whenever the cards re-render (language switch) */
+function bootLive(){render();var stopsEl=document.getElementById("stops");
+if(stopsEl&&window.MutationObserver)new MutationObserver(function(){render()}).observe(stopsEl,{childList:true})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bootLive);else bootLive();
 })();
 </script>
-<section id="journey"><h2 class="s rv" id="rT"></h2><p class="sub rv" id="rS"></p><div class="jr" id="jr"><div class="eng">🚂</div><div id="stops"></div></div></section>
+<section id="journey"><h2 class="s rv" id="rT"></h2><p class="sub rv" id="rS"></p>
+<div class="jrLive" id="jrLive" hidden>
+<div class="jrLiveHead"><span class="jrLiveBadge"><i></i><span id="jrLiveBadge"></span></span><span class="jrLiveClock" id="jrLiveClock"></span></div>
+<p class="jrLiveTier" id="jrLiveTier" aria-live="polite"></p>
+<div class="jrLiveGrid"><p class="jrLiveNow" id="jrLiveNow"></p><p class="jrLiveNext" id="jrLiveNext"></p></div>
+<div class="jrProg" aria-hidden="true"><i id="jrProgBar"></i></div>
+<p class="jrLiveDead" id="jrLiveDead"></p>
+</div>
+<div class="jr" id="jr"><div class="eng">🚂</div><div id="stops"></div></div></section>
 <section id="pray"><h2 class="s" id="ptT"></h2><p class="sub" id="ptS"></p><p class="pt-v" id="ptV"></p><div class="pt-panel" id="ptP"><div class="pt-vis"><div class="pt-bar" aria-hidden="true"><div class="bands"></div></div></div><div class="pt-leg" id="ptL"></div><div class="pt-cols" id="ptC"></div></div><small class="pt-n" id="ptN"></small></section>
 
 <script>
