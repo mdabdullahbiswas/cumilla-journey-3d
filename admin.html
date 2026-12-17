@@ -348,7 +348,7 @@ var DEFAULTS={
 var T={
 bn:{title:"অ্যাডমিন প্যানেল",sub:"কুমিল্লা ভ্রমণ",
 
-tabs:["📣 নোটিশ ও হিরো","🎫 বোর্ডিং পাস","🚂 ট্রেন ও দেরি","📍 যাত্রাপথ","🕌 নামাজ ও প্যাকিং","👥 ভ্রমণের হিসাব","🗺 রুট ও মানচিত্র","🗂 ডেটা"],
+tabs:["📣 নোটিশ ও হিরো","🎫 বোর্ডিং পাস","🚂 ট্রেন ও দেরি","📍 যাত্রাপথ","🕌 নামাজ ও প্যাকিং","👥 ভ্রমণের হিসাব","🗂 ডেটা"],
 stArr:"কুমিল্লা পৌঁছানো",stDelay:"দেরি",stBudget:"বাজেট",stPlaces:"চালু জায়গা",min:"মিনিট",taka:"টাকা",
 trainT:"ট্রেনের সময়",
 outDep:"প্রভাতী ছাড়বে (ঢাকা)",outArr:"কুমিল্লা পৌঁছাবে",retDep:"গোধূলি ছাড়বে (কুমিল্লা)",retArr:"ঢাকা পৌঁছাবে",
@@ -389,7 +389,7 @@ syncFail:"⚠ Sheet-এ সেভ হয়নি — আবার সেভ ক
 syncOff:"শুধু এই ফোনে সেভ হয়েছে",pulled:"☁ সর্বশেষ সেটিংস লোড হয়েছে"},
 en:{title:"Admin Panel",sub:"Cumilla Trip",
 
-tabs:["📣 Notice & hero","🎫 Boarding passes","🚂 Train & delay","📍 Journey","🕌 Prayer & packing","👥 Trip accounts","🗺 Route & map","🗂 Data"],
+tabs:["📣 Notice & hero","🎫 Boarding passes","🚂 Train & delay","📍 Journey","🕌 Prayer & packing","👥 Trip accounts","🗂 Data"],
 stArr:"Arrive Cumilla",stDelay:"Delay",stBudget:"Budget",stPlaces:"Places on",min:"min",taka:"Tk",
 trainT:"Train times",
 outDep:"Provati departs (Dhaka)",outArr:"Arrives Cumilla",retDep:"Godhuli departs (Cumilla)",retArr:"Arrives Dhaka",
@@ -446,7 +446,7 @@ function stats(){normCfg();
  document.getElementById("stArr").textContent=num(cfg.train.outArr);
  document.getElementById("stDelay").textContent=cfg.train.delay?num(cfg.train.delay)+" "+t().min:t().onTime;
  document.getElementById("stBudget").textContent=num(cfg.budgetTotal)+" "+t().taka;
- document.getElementById("stPlaces").textContent=num(cfg.places.filter(function(p){return p.enabled}).length)+"/"+num(cfg.places.length)}
+ document.getElementById("stPlaces").textContent=num(cfg.places.filter(function(p){return p.enabled&&p.id!=="lunch"&&p.id!=="asr"}).length)+"/"+num(cfg.places.filter(function(p){return p.id!=="lunch"&&p.id!=="asr"}).length)}
 function field(label,path,type,val,extra){
  return '<label><span>'+label+'</span><input type="'+type+'" data-path="'+path+'" value="'+esc(val)+'" '+(extra||"")+'></label>'}
 
@@ -700,12 +700,10 @@ function ledgerHtml(x){
  +'<form class="ledForm wrap" id="payForm">'
  +'<label class="grow"><span>'+x.payName+'</span><input type="text" id="payName" list="travNames" maxlength="40" autocomplete="off"></label>'
  +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="payAmt" min="1" inputmode="numeric"></label>'
- +'<label><span>'+x.payWhen+'</span><input type="datetime-local" id="payAt" value="'+nowLocal()+'"></label>'
  +'<button type="submit" class="expAdd">'+x.payAdd+'</button></form>'
  +(cfg.payments.length?cfg.payments.map(function(py,i){
    return '<div class="ledRow wrap"><input data-pay="'+i+'" data-k="name" list="travNames" value="'+esc(py.name||"")+'" aria-label="'+esc(x.payName)+'">'
    +'<input type="number" min="0" data-pay="'+i+'" data-k="amt" value="'+(py.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
-   +'<input type="datetime-local" data-pay="'+i+'" data-k="at" value="'+esc(String(py.at||"").slice(0,16))+'" aria-label="'+esc(x.payWhen)+'">'
    +'<button type="button" class="expDel" data-paydel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
   :'<p class="expEmpty">'+x.payEmpty+'</p>')
  +'</section>'
@@ -715,7 +713,6 @@ function ledgerHtml(x){
  +'<label class="grow"><span>'+x.exTitle+'</span><input type="text" id="exTitle" maxlength="50" autocomplete="off"></label>'
  +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="exAmt2" min="1" inputmode="numeric"></label>'
  +'<label class="grow"><span>'+x.exBy+'</span><input type="text" id="exBy" list="travNames" maxlength="40" autocomplete="off"></label>'
- +'<label><span>'+x.payWhen+'</span><input type="datetime-local" id="exAt" value="'+nowLocal()+'"></label>'
  +'<label class="ownChk"><input type="checkbox" id="exOwn"><span>'+x.exOwn+'</span></label>'
  +'<button type="submit" class="expAdd">'+x.exAdd2+'</button></form>'
  +'<div class="expQuick">'+(cfg.quickFares||[]).map(function(q,i){
@@ -727,7 +724,6 @@ function ledgerHtml(x){
    return '<div class="ledRow wrap"><input data-exp2="'+i+'" data-k="title" value="'+esc(ex.title||ex.name||"")+'" aria-label="'+esc(x.exTitle)+'">'
    +'<input type="number" min="0" data-exp2="'+i+'" data-k="amt" value="'+(ex.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
    +'<input data-exp2="'+i+'" data-k="by" list="travNames" value="'+esc(ex.by||"")+'" aria-label="'+esc(x.exBy)+'">'
-   +'<input type="datetime-local" data-exp2="'+i+'" data-k="at" value="'+esc(String(ex.at||"").slice(0,16))+'" aria-label="'+esc(x.payWhen)+'">'
    +'<label class="ownChk"><input type="checkbox" data-exp2="'+i+'" data-k="own" '+(ex.own?"checked":"")+'><span>'+x.exOwn+'</span></label>'
    +'<button type="button" class="expDel" data-expdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
   :(passExpenses().length?"":'<p class="expEmpty">'+x.exEmpty2+'</p>'))
@@ -737,7 +733,7 @@ function ledgerHtml(x){
 /* boarding passes — synced in cfg.passes; demo until first real is added */
 function passHtml(x){
  if(!Array.isArray(cfg.passes))cfg.passes=clone(DEFAULTS.passes);
- var F=[["tag","text"],["name","text"],["from","text"],["fromCode","text"],["to","text"],["toCode","text"],
+ var F=[["tag","text"],["name","text"],["from","text"],["to","text"],
   ["dep","time"],["arr","time"],["boarding","time"],["date","date"],["train","text"],["trainNo","text"],
   ["coach","text"],["seat","text"],["cls","text"],["fare","text"],["fareNote","text"],["platform","text"],["note","text"]];
  return '<section class="card"><h3>'+x.passT+'</h3>'
@@ -833,9 +829,8 @@ function render(){
    +field(x.deadline,"train.deadline","time",cfg.train.deadline)
    +'</div></section>'
    +'<section class="card"><h3>'+x.delayT+'</h3>'
-   +'<div class="rangeRow"><input type="range" id="delayRange" min="0" max="180" step="5" value="'+cfg.train.delay+'">'
-   +'<span class="delayVal" id="delayVal"></span></div>'
-   +'<div style="margin-top:14px;max-width:220px">'+field(x.delayT,"train.delay","number",cfg.train.delay,'min="0" max="240" inputmode="numeric"')+"</div></section>";
+   +'<div class="rangeRow"><input type="range" id="delayRange" min="0" max="180" step="1" value="'+cfg.train.delay+'">'
+   +'<span class="delayVal" id="delayVal"></span></div></section>';
  }else if(tab===3){
   h='<section class="card"><h3>'+x.placesT+'</h3>'
    +cfg.places.map(function(p,i){
@@ -885,28 +880,12 @@ function render(){
    +'<label><span>English — one per line</span><textarea rows="13" data-path="packingEn">'+esc(cfg.packingEn)+'</textarea></label>'
    +'</div></section>';
  }else if(tab===5){
-  h=ledgerHtml(x)+'<section class="card"><h3>'+x.quick+"</h3>"
-   +cfg.quickFares.map(function(it,i){
-     return '<div class="rowItem"><input data-quick="'+i+'" data-k="bn" value="'+esc(it.bn)+'" aria-label="BN">'
-      +'<input data-quick="'+i+'" data-k="en" value="'+esc(it.en)+'" aria-label="EN">'
-      +'<input type="number" min="0" data-quick="'+i+'" data-k="amt" value="'+it.amt+'" aria-label="Tk"></div>'}).join("")
-   +"</section>";
- }else if(tab===6){
-  h='<section class="card"><h3>'+x.routeT+'</h3>'
-   +cfg.places.filter(function(p){return p.id!=="lunch"&&p.id!=="asr"}).map(function(p){
-     var i=cfg.places.indexOf(p);
-     return '<div class="place"><div class="pTop"><span class="num" style="background:'+esc(p.color||"#1b8a47")+'"></span><b>'+esc(lang==="bn"?p.bn:p.en)+'</b></div><div class="grid">'
-      +'<label><span>'+x.colorL+'</span><input type="color" data-place="'+i+'" data-k="color" value="'+esc(p.color||"#1b8a47")+'"></label>'
-      +'<label><span>'+x.routeFareBn+'</span><input data-place="'+i+'" data-k="routeFareBn" value="'+esc(p.routeFareBn||"")+'"></label>'
-      +'<label><span>'+x.routeFareEn+'</span><input data-place="'+i+'" data-k="routeFareEn" value="'+esc(p.routeFareEn||"")+'"></label>'
-      +'<label><span>'+x.fareBn+'</span><input data-place="'+i+'" data-k="fareBn" value="'+esc(p.fareBn)+'"></label>'
-      +'<label><span>'+x.fareEn+'</span><input data-place="'+i+'" data-k="fareEn" value="'+esc(p.fareEn)+'"></label>'
-      +'</div></div>'}).join("")+"</section>";
+  h=ledgerHtml(x);
  }else{
   h='<section class="card"><h3>'+x.dataT+'</h3><div class="btnRow">'
    +'<button type="button" class="btn btnGold" id="expBtn">'+x.exp+"</button>"
    +'<button type="button" class="btn btnG" id="impBtn">'+x.imp+"</button>"
-   +'<button type="button" class="btn btnRed" id="resetBtn">'+x.reset+"</button></div></section>";
+   +"</div></section>";
  }
  P.innerHTML=h;
  var dv=document.getElementById("delayVal");
@@ -977,7 +956,7 @@ document.getElementById("panels").addEventListener("submit",function(e){
    cfg.travellers.push(tv);
   markDirty();render();var f=document.getElementById("travName");if(f)f.focus();return}
  if(id==="payForm"){var pn=document.getElementById("payName").value.trim(),
-   pa=+document.getElementById("payAmt").value||0,pt=document.getElementById("payAt").value;
+   pa=+document.getElementById("payAmt").value||0,pt=nowLocal();
   if(!pn||pa<1)return;
   var py={id:uid(),name:pn,amt:Math.round(pa),at:pt||nowLocal()};
   setVariantsSync(py,"name",pn,"name");cfg.payments.push(py);
@@ -987,7 +966,7 @@ document.getElementById("panels").addEventListener("submit",function(e){
  var et=document.getElementById("exTitle").value.trim(),
   ea=+document.getElementById("exAmt2").value||0,
   eb=document.getElementById("exBy").value.trim(),
-  eat=document.getElementById("exAt").value,
+  eat=nowLocal(),
   eo=document.getElementById("exOwn").checked;
  if(!et||ea<1)return;
  var ex={id:uid(),title:et,amt:Math.round(ea),by:eb,at:eat||nowLocal(),own:eo};
@@ -1044,8 +1023,6 @@ document.getElementById("panels").addEventListener("click",function(e){
   a.download="cumilla-admin-config.json";a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href)},2000);return}
  if(e.target.id==="impBtn"){document.getElementById("importFile").click();return}
- if(e.target.id==="resetBtn"&&confirm(t().resetAsk)){
-  cfg=clone(DEFAULTS);markDirty();render();toast(t().reset)}
 });
 document.getElementById("importFile").addEventListener("change",function(e){
  var f=e.target.files[0];if(!f)return;
