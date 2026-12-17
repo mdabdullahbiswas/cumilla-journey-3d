@@ -2230,3 +2230,155 @@ h2.s.in::after{width:min(230px,58vw);transform:none}
  background:color-mix(in srgb,var(--rc) 24%,transparent);
  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 55%,transparent)}
 #mapSec .routeRow.skipped{filter:grayscale(.7)}
+
+/* ===== Journey cards compact + place details popup (2026-12-17) ===== */
+/* Front: photo, name, time, fare/entry only. History, warning and
+   Maps/Route buttons live inside the popup. */
+#stops .st{margin-bottom:24px}
+#stops .sign{font:inherit;font-weight:800;cursor:pointer;text-align:left;max-width:100%;
+ font-size:clamp(19px,3vw,24px);padding:5px 16px 5px 8px;margin-bottom:9px;border-radius:10px}
+#stops .sign:focus-visible,#stops .detailsBtn:focus-visible,#placePop .ppX:focus-visible{
+ outline:3px solid var(--gold);outline-offset:2px}
+#stops .cd{grid-template-columns:220px 1fr;border-radius:20px;cursor:pointer}
+#stops .ph{min-height:166px}
+#stops .cd .tx{padding:15px 18px;display:flex;flex-direction:column;justify-content:center;gap:11px;min-width:0}
+#stops .ldState{align-self:flex-start;margin:0}
+#stops .meta{gap:7px}
+#stops .meta span{padding:4px 13px;font-size:13.5px;font-weight:650;line-height:1.45}
+#stops .fareLine{display:flex;align-items:center;gap:8px;font-weight:750;font-size:14.5px;line-height:1.45;color:var(--ink)}
+#stops .fareIco{flex:none;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;
+ background:linear-gradient(145deg,#fbe7a6,var(--gold));color:#17351f;font-size:13px;
+ box-shadow:0 5px 12px -6px rgba(0,0,0,.5)}
+#stops .detailsBtn{align-self:flex-start;font:inherit;font-weight:800;font-size:14px;line-height:1;
+ display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 17px;border-radius:99px;cursor:pointer;
+ color:#ffe9a8;background:linear-gradient(120deg,#0a3d22,#0f5a2e 55%,#1b8a47);
+ border:1px solid rgba(245,196,67,.65);
+ box-shadow:inset 0 1px 0 rgba(255,233,168,.35),0 12px 24px -14px rgba(10,61,34,.85);
+ transition:transform .2s,box-shadow .2s}
+#stops .detailsBtn span{font-size:18px;line-height:.7;transition:transform .2s}
+#stops .detailsBtn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,233,168,.4),0 16px 30px -14px rgba(10,61,34,.9)}
+#stops .detailsBtn:hover span{transform:translateX(3px)}
+#stops .detailsBtn:active{transform:scale(.97)}
+
+/* popup */
+#placePop{position:fixed;inset:0;z-index:900;display:grid;place-items:center;
+ padding:18px}
+#placePop[hidden]{display:none!important}
+#placePop .ppBackdrop{position:absolute;inset:0;background:rgba(3,18,9,.72);
+ backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+ opacity:0;transition:opacity .28s ease}
+#placePop.open .ppBackdrop{opacity:1}
+#placePop .ppCard{position:relative;width:min(680px,100%);max-height:min(92dvh,860px);overflow-y:auto;
+ overscroll-behavior:contain;border-radius:28px;color:var(--ink);
+ background:
+  radial-gradient(520px 220px at 100% -40px,rgba(245,196,67,.20),transparent 65%),
+  radial-gradient(420px 240px at -80px 110%,color-mix(in srgb,var(--g2) 16%,transparent),transparent 65%),
+  linear-gradient(165deg,color-mix(in srgb,var(--surf) 92%,#f5c443 8%),var(--surf) 55%);
+ border:1px solid color-mix(in srgb,var(--gold) 52%,var(--line));
+ box-shadow:inset 0 1px 0 rgba(255,233,168,.4),0 40px 80px -32px rgba(0,0,0,.75);
+ opacity:0;transform:translateY(26px) scale(.975);
+ transition:opacity .3s ease,transform .38s cubic-bezier(.2,.9,.25,1.08);
+ scrollbar-width:thin}
+#placePop.open .ppCard{opacity:1;transform:none}
+#placePop .ppCard::before{content:"";position:sticky;top:0;display:block;height:5px;z-index:6;
+ background:linear-gradient(90deg,#0f5a2e,#1b8a47 30%,#f5c443 55%,#ffe9a8 68%,#1b8a47 88%,#0f5a2e)}
+#placePop .ppX{position:absolute;top:16px;right:16px;z-index:7;width:44px;height:44px;border-radius:50%;
+ border:1px solid rgba(245,196,67,.65);background:rgba(7,21,12,.62);color:#fbe7a6;
+ font:inherit;font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center;
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+ box-shadow:0 10px 22px -10px rgba(0,0,0,.7);transition:transform .2s,background .2s}
+#placePop .ppX:hover{transform:rotate(90deg);background:rgba(10,61,34,.85)}
+#placePop .ppX:active{transform:scale(.94)}
+#placePop .ph{height:258px;min-height:0}
+#placePop .ppTx{padding:20px 26px 26px}
+#placePop .ppHead{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+#placePop .ppHead i{flex:none;font-style:normal;font-weight:800;font-size:16px;display:grid;place-items:center;
+ width:38px;height:38px;border-radius:50%;color:#06210f;
+ background:linear-gradient(145deg,#fbe7a6,var(--gold) 60%,#d99a16);
+ border:2px solid rgba(255,244,200,.85);box-shadow:0 10px 20px -10px rgba(0,0,0,.6)}
+#placePop .ppHead h3{margin:0;font-size:clamp(23px,4.4vw,31px);line-height:1.25;font-weight:850}
+#placePop .meta{gap:7px}
+#placePop .meta span{padding:4px 13px;font-size:13.5px;font-weight:650;line-height:1.45}
+#placePop .ppHistT{display:flex;align-items:center;gap:11px;margin:20px 0 7px;font-size:19px;line-height:1.3}
+#placePop .ppHistT::before{content:"";flex:none;width:28px;height:4px;border-radius:99px;
+ background:linear-gradient(90deg,#c9961e,#f5c443,#ffe9a8);box-shadow:0 1px 8px rgba(245,196,67,.5)}
+#placePop .ppHistT::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 45%,var(--line)),transparent)}
+#placePop .ppHist{margin:0;font-size:16px;line-height:1.75;color:var(--ink)}
+html[lang=bn] #placePop .ppHist{font-size:16.5px;line-height:1.85}
+#placePop .ppDesc{margin:9px 0 0;color:var(--mute);font-size:15px;line-height:1.65}
+#placePop .alertchip{margin:15px 0 0}
+#placePop .ppRows{margin:17px 0 0;display:grid;gap:9px}
+#placePop .ppRows>div{display:flex;gap:14px;align-items:baseline;padding:11px 15px;border-radius:16px;
+ border:1px solid var(--hair2);
+ background:linear-gradient(155deg,color-mix(in srgb,var(--surf) 90%,#f5c443 10%),color-mix(in srgb,var(--surf) 97%,transparent));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+#placePop .ppRows dt{flex:0 0 104px;font-weight:800;font-size:13.5px;color:var(--br);line-height:1.45}
+#placePop .ppRows dd{margin:0;font-weight:650;font-size:15px;line-height:1.55;min-width:0}
+#placePop .loc{margin-top:18px;padding-top:18px}
+@media(max-width:720px){
+ #stops .st{margin-bottom:17px}
+ #stops .sign{font-size:19px;line-height:1.3;padding:6px 13px 6px 8px;margin-bottom:7px}
+ #stops .cd{grid-template-columns:1fr;border-radius:18px}
+ #stops .ph{height:122px;min-height:0}
+ #stops .cd .tx{padding:11px 13px 13px;gap:9px}
+ #stops .meta{gap:5px}
+ #stops .meta span{font-size:12.5px;padding:3px 10px;line-height:1.5;white-space:nowrap}
+ #stops .fareLine{font-size:13.5px;gap:7px}
+ #stops .fareIco{width:21px;height:21px;font-size:12px}
+ #stops .detailsBtn{min-height:38px;padding:8px 15px;font-size:13.5px}
+ /* popup as a bottom sheet on phones */
+ #placePop{padding:0;place-items:end stretch}
+ #placePop .ppCard{width:100%;max-height:93dvh;border-radius:28px 28px 0 0;border-bottom:0;
+  transform:translateY(48px)}
+ #placePop.open .ppCard{transform:none}
+ #placePop .ph{height:198px}
+ #placePop .ppTx{padding:17px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+ #placePop .ppHead{gap:10px;margin-bottom:11px}
+ #placePop .ppHead i{width:34px;height:34px;font-size:15px}
+ #placePop .ppHead h3{font-size:23px}
+ #placePop .ppHist{font-size:15.5px}
+ html[lang=bn] #placePop .ppHist{font-size:16px}
+ #placePop .ppRows dt{flex-basis:86px;font-size:13px}
+ #placePop .ppRows dd{font-size:14.5px}
+ #placePop .loc{flex-wrap:nowrap;gap:8px}
+ #placePop .loc .locb{flex:1 1 0;min-width:0;min-height:46px;justify-content:center;padding:8px 10px;font-size:14px}
+ #placePop .ppX{top:13px;right:13px;width:42px;height:42px}
+}
+@media(max-width:380px){
+ #stops .ph{height:112px}
+ #stops .sign{font-size:18px}
+ #placePop .ph{height:176px}
+}
+@media (prefers-reduced-motion:reduce){
+ #placePop .ppCard,#placePop .ppBackdrop{transition:none}
+}
+/* compact card balance + popup fit: wider photo on PC, Maps/Route sticky in popup */
+#stops .cd{grid-template-columns:320px 1fr;
+ background:radial-gradient(420px 180px at 100% 0,rgba(245,196,67,.14),transparent 65%),
+ linear-gradient(160deg,color-mix(in srgb,var(--surf) 94%,#f5c443 6%),var(--surf) 60%)}
+#stops .ph{min-height:178px}
+#stops .cd .tx{gap:13px;padding:17px 22px}
+#stops .meta span{font-size:14px;padding:5px 14px}
+#stops .fareLine{font-size:15.5px}
+#placePop .ph{height:214px}
+#placePop .ppTx{padding:17px 26px 22px}
+#placePop .ppHistT{margin-top:16px}
+#placePop .ppRows{gap:8px;margin-top:14px}
+#placePop .ppRows>div{padding:9px 15px}
+#placePop .loc{position:sticky;bottom:12px;z-index:5;margin-top:16px;padding:12px;
+ border:1px solid color-mix(in srgb,var(--gold) 48%,var(--line));border-radius:20px;
+ background:color-mix(in srgb,var(--surf) 90%,transparent);
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ box-shadow:0 18px 36px -20px rgba(6,33,15,.65)}
+#placePop .loc::before{display:none}
+#placePop .loc .locb{flex:1 1 0;justify-content:center;min-height:48px}
+@media(max-width:720px){
+ #stops .cd{grid-template-columns:1fr}
+ #stops .ph{min-height:0}
+ #stops .cd .tx{padding:11px 13px 13px;gap:9px}
+ #stops .meta span{font-size:12.5px;padding:3px 10px}
+ #stops .fareLine{font-size:13.5px}
+ #placePop .ph{height:190px}
+ #placePop .ppTx{padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+ #placePop .loc{bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:10px;border-radius:18px}
+}
