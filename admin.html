@@ -74,28 +74,6 @@ input[type=range]{accent-color:var(--g2);padding:0;border:0;background:transpare
 .note{font-size:13px;color:var(--mute);font-weight:600;line-height:1.65}
 .expForm{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.expForm .grow{flex:1;min-width:180px}.expAmt{width:130px}
 .expAdd{font:inherit;font-weight:800;cursor:pointer;border:none;border-radius:14px;padding:13px 22px;min-height:50px;background:linear-gradient(135deg,var(--g2),#0f5a2e);color:#fff8dd;box-shadow:0 12px 22px -12px rgba(15,90,46,.8)}
-.expQ{font:inherit;font-weight:700;cursor:pointer;border:1.5px dashed color-mix(in srgb,var(--gold) 65%,transparent);background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--ink);border-radius:99px;padding:9px 15px;min-height:42px}
-/* expense suggestions: dropdown under the field, not pills below (2026-12-18) */
-.exTitleWrap{position:relative}
-.expDrop{position:absolute;left:0;right:0;top:calc(100% + 7px);z-index:35;display:none;
- flex-direction:column;gap:2px;padding:6px;border-radius:18px;
- border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));
- background:var(--surf);box-shadow:0 26px 50px -22px rgba(6,40,22,.55);
- max-height:288px;overflow:auto;overscroll-behavior:contain}
-.exTitleWrap.open .expDrop{display:flex;animation:expDropIn .18s ease both}
-@keyframes expDropIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
-.expDrop .expQ{display:flex;align-items:center;justify-content:space-between;gap:12px;
- width:100%;text-align:left;border:none;background:transparent;border-radius:13px;
- padding:11px 13px;min-height:46px}
-.expDrop .expQ b{font-weight:700;overflow-wrap:anywhere}
-.expDrop .expQ span{flex:none;font-weight:800;color:var(--g);
- background:color-mix(in srgb,var(--gold) 22%,transparent);
- border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
- border-radius:99px;padding:3px 10px;font-size:13px}
-.expDrop .expQ:hover,.expDrop .expQ:focus-visible{
- background:color-mix(in srgb,var(--gold) 16%,transparent);outline:none}
-.expDrop .expQ[hidden]{display:none}
-@media(prefers-reduced-motion:reduce){.exTitleWrap.open .expDrop{animation:none}}
 .expList{list-style:none;margin:16px 0 0;padding:0}
 .expRow{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:16px;margin-top:8px;background:color-mix(in srgb,var(--surf) 82%,var(--bg))}
 .expRow b{flex:1;min-width:0;overflow-wrap:anywhere}.expRow span{font-weight:800;white-space:nowrap}
@@ -213,7 +191,6 @@ select{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);bo
  .delayVal{min-width:86px;padding:12px 8px}
  .expForm .grow{flex:1 1 100%}.expAmt{width:auto}
  .expAdd{min-height:52px;width:100%}
- .expQ{min-height:48px;padding:10px 15px}
  .expRow{padding:10px 12px;gap:10px}.expDel{width:44px;height:44px}
  .expSum{gap:10px}.expSum div{padding:12px}
  .ledSum{gap:8px;margin:12px 0}
@@ -490,6 +467,28 @@ html[data-theme=dark] .memAmt input{color:#ffe9a8}
 html[data-theme=dark] .memAmt em{color:#ffe9a8}
 .memCard .ledBar{margin-top:2px}
 .memCard .ledChip.up{color:#177245}.memCard .ledChip.dn{color:#b3261e}
+/* member cards collapsed: photo + name + amount + Edit only (2026-12-18) */
+.memCard{display:block;padding:0;overflow:hidden}
+.memSum{display:flex;align-items:center;gap:12px;padding:11px 12px}
+.memWho{flex:1;min-width:0}
+.memWho b{display:block;font-size:16.5px;line-height:1.3;overflow-wrap:anywhere}
+.memPaidTxt{display:block;margin-top:2px;font-weight:900;font-size:15px;color:#7a5600;
+ font-variant-numeric:tabular-nums}
+html[data-theme=dark] .memPaidTxt{color:#ffe9a8}
+.memCard.open .passEdit{color:#ffe9a8;border-color:rgba(245,196,67,.65);
+ background:linear-gradient(100deg,#072b17,#0f5a2e 55%,#1b8a47);box-shadow:0 12px 24px -14px rgba(7,43,23,.9)}
+.memBody{padding:13px 12px 14px;display:grid;gap:10px;
+ border-top:1.5px dashed color-mix(in srgb,var(--gold) 55%,var(--line));
+ animation:passIn .32s cubic-bezier(.2,.9,.3,1) both}
+.memBody>input{font-size:16px;font-weight:800;width:100%}
+.memBody .memDelBtn{margin-left:auto}
+@media(max-width:640px){
+ .memCard{padding:0}
+ .memSum{gap:10px;padding:10px 11px}
+ .memWho b{font-size:15.5px}
+ .memSum .passEdit{min-height:44px;padding:9px 13px}
+}
+@media(prefers-reduced-motion:reduce){.memBody{animation:none}}
 .ledDivider{height:1px;margin:24px 0 0;border:0;
  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 65%,var(--line)),transparent)}
 .ledCard .doneBox{margin-top:20px}
@@ -539,9 +538,6 @@ var DEFAULTS={
   {en:"CNG, auto and rickshaw",bn:"সিএনজি, অটো ও রিকশা",amt:180},
   {en:"Entry tickets",bn:"প্রবেশ টিকিট",amt:120},
   {en:"Water and miscellaneous",bn:"পানি ও ছোটখাটো",amt:60}],
- quickFares:[
-  {en:"CNG",bn:"সিএনজি",amt:40},{en:"Auto",bn:"অটো",amt:20},{en:"Ticket",bn:"টিকিট",amt:30},
-  {en:"Water",bn:"পানি",amt:20},{en:"Rickshaw",bn:"রিকশা",amt:30}],
  places:[
   {id:"war",en:"Mainamati War Cemetery",bn:"ময়নামতি ওয়ার সিমেট্রি",dur:30,travel:29,skipAt:31,enabled:true,fareEn:"≈9 km · CNG",fareBn:"প্রায় ৯ কিমি · সিএনজি"},
   {id:"rani",en:"Rani Mainamati's Palace",bn:"রাণী ময়নামতির প্রাসাদ",dur:25,travel:10,skipAt:31,enabled:true,fareEn:"≈1.2–3 km · auto",fareBn:"প্রায় ১.২–৩ কিমি · অটো"},
@@ -662,6 +658,7 @@ var lang=document.documentElement.lang==="en"?"en":"bn",tab=initialTab(),cfg=loa
 persistTab();
 var openPasses=new Set(); /* boarding passes start collapsed; Edit opens, new pass opens */
 var openPlaces=new Set(); /* journey places start collapsed; Edit opens details */
+var openMembers=new Set(); /* member cards start collapsed; Edit opens details */
 var pendingTravPhoto=null,pendingTravName="",pendingTravAmt="",travPhotoBusy=false;
 function captureTravDraft(){
  var n=document.getElementById("travName"),a=document.getElementById("travAmt");
@@ -723,6 +720,7 @@ function normCfg(){
  if(!Array.isArray(cfg.payments))cfg.payments=[];
  if(!Array.isArray(cfg.expenses))cfg.expenses=[];
  cfg.tripCompleted=!!cfg.tripCompleted;
+ delete cfg.quickFares; /* expense suggestions removed 2026-12-18 */
  if(!cfg.texts)cfg.texts=clone(DEFAULTS.texts);
  cfg.texts.noticeEn=cfg.texts.noticeBn||""; /* notice: Bangla only, same in both languages */
  if(!cfg.prayer)cfg.prayer=clone(DEFAULTS.prayer);
@@ -835,7 +833,7 @@ function fillAllTranslations(){
  (cfg.places||[]).forEach(function(pl){
   jobs.push(fillPair(pl,"bn","en","place"));
   ["fare","routeFare","entry","how","warn","desc","hist"].forEach(function(b){jobs.push(fillPair(pl,b+"Bn",b+"En","text"))})});
- (cfg.budgetItems||[]).concat(cfg.quickFares||[]).forEach(function(it){
+ (cfg.budgetItems||[]).forEach(function(it){
   jobs.push(fillPair(it,"bn","en","text"))});
  (cfg.passes||[]).forEach(function(ps){
   jobs.push(fillSingle(ps,"name","name"));
@@ -1020,39 +1018,47 @@ function ledgerHtml(x){
  +'<div><small>'+x.sumColl+'</small><b>'+money(c.collected)+'</b></div>'
  +'<div><small>'+x.sumSpent+'</small><b>'+money(c.totalExp)+'</b></div>'
  +'<div><small>'+x.sumShare+'</small><b>'+money(c.share)+'</b></div></div>'
- /* members: photo, name, paid (editable), delete — once each */
+ /* members collapsed: photo, name, amount, Edit — details inside Edit */
  +sub("🧑‍🤝‍🧑 "+x.travT,c.trav.length)
- +(c.rows.length?'<div class="memList">'+c.rows.map(function(r){
+ +(c.rows.length?'<div class="memList">'+c.rows.map(function(r,mi){
    var person=null;
    c.all.forEach(function(a){if(a.key===r.key)person=a});
    var ei=explicit[r.key],tv=ei!=null?cfg.travellers[ei]:null;
    var rname=dispName(r,"name");
+   var open=openMembers.has(r.key);
    var w=c.share>0?Math.min(100,Math.round(r.paid/c.share*100)):(r.paid>0?100:0);
    var src=person&&!person.explicit?person.sources.map(function(k){
     return k==="pass"?x.travFromPass:k==="pay"?x.travFromPay:x.travFromExp}).join(" · "):"";
-   return '<div class="memRow memCard'+(tv?"":" auto")+'">'+photoBtn(r.key,r.photo,rname)
-    +'<div class="memMain"><div class="memTop">'
-    +(tv?'<input data-trav="'+ei+'" data-k="name" data-oldkey="'+esc(r.key)+'" value="'+esc(tv.name)
-      +'" aria-label="'+esc(x.travPh)+'">'
-      :'<b class="memName">'+esc(rname)+'</b>')
-    +(tv?'<button type="button" class="expDel" data-memdel="'+esc(r.key)
-      +'" aria-label="'+esc(x.del+" · "+rname)+'">✕</button>':"")
-    +'</div>'
-    +'<div class="memPaidRow"><span>'+x.paidIn+'</span>'
-    +'<span class="memAmt"><input type="number" min="0" step="1" inputmode="numeric"'
-    +' data-memamt="'+esc(r.key)+'" value="'+Math.round(r.paid)+'"'
-    +' aria-label="'+esc(x.paidIn+" · "+rname)+'"><em>৳</em></span>'
-    +(cfg.tripCompleted?'<span class="ledChip '+(r.net>.5?"up":r.net<-.5?"dn":"")+'">'
-      +(r.net>.5?x.refund+money(r.net):r.net<-.5?x.owes+money(-r.net):x.settled)+'</span>':"")
-    +'</div>'
-    +'<span class="ledBar" aria-hidden="true"><i style="width:'+w+'%"></i></span>'
-    +'<div class="memActs">'
-    +(src?'<span class="travSrc">'+esc(src)+'</span>':"")
-    +'<button type="button" class="memBtn" data-photo="'+esc(r.key)+'">'
-    +(r.photo?x.photoChange:x.photoAdd)+'</button>'
-    +(tv&&tv.photo?'<button type="button" class="memBtn danger" data-photodel="'+ei+'">✕ '
-      +x.photoDel+'</button>':"")
-    +'</div></div></div>'}).join("")+'</div>'
+   return '<div class="memRow memCard'+(open?" open":"")+(tv?"":" auto")+'">'
+    +'<div class="memSum">'
+    +(open?photoBtn(r.key,r.photo,rname):avatarHtml(r.photo,rname,"ledAv big"))
+    +'<div class="memWho"><b>'+esc(rname)+'</b>'
+    +'<span class="memPaidTxt">'+money(r.paid)+'</span></div>'
+    +'<button type="button" class="passEdit" data-memedit="'+esc(r.key)
+    +'" aria-expanded="'+(open?"true":"false")+'" aria-controls="memBody'+mi+'">'
+    +(open?x.passClose:x.passEdit)+'</button></div>'
+    +(open?'<div class="memBody" id="memBody'+mi+'">'
+     +(tv?'<input data-trav="'+ei+'" data-k="name" data-oldkey="'+esc(r.key)+'" value="'+esc(tv.name)
+       +'" aria-label="'+esc(x.travPh)+'">'
+       :'<b class="memName">'+esc(rname)+'</b>')
+     +'<div class="memPaidRow"><span>'+x.paidIn+'</span>'
+     +'<span class="memAmt"><input type="number" min="0" step="1" inputmode="numeric"'
+     +' data-memamt="'+esc(r.key)+'" value="'+Math.round(r.paid)+'"'
+     +' aria-label="'+esc(x.paidIn+" · "+rname)+'"><em>৳</em></span>'
+     +(cfg.tripCompleted?'<span class="ledChip '+(r.net>.5?"up":r.net<-.5?"dn":"")+'">'
+       +(r.net>.5?x.refund+money(r.net):r.net<-.5?x.owes+money(-r.net):x.settled)+'</span>':"")
+     +'</div>'
+     +'<span class="ledBar" aria-hidden="true"><i style="width:'+w+'%"></i></span>'
+     +'<div class="memActs">'
+     +(src?'<span class="travSrc">'+esc(src)+'</span>':"")
+     +'<button type="button" class="memBtn" data-photo="'+esc(r.key)+'">'
+     +(r.photo?x.photoChange:x.photoAdd)+'</button>'
+     +(tv&&tv.photo?'<button type="button" class="memBtn danger" data-photodel="'+ei+'">✕ '
+       +x.photoDel+'</button>':"")
+     +(tv?'<button type="button" class="memBtn danger memDelBtn" data-memdel="'+esc(r.key)
+       +'" aria-label="'+esc(x.del+" · "+rname)+'">✕ '+x.del+'</button>':"")
+     +'</div></div>':"")
+    +'</div>'}).join("")+'</div>'
   :'<p class="expEmpty">'+x.travEmpty+'</p>')
  /* add member: name + photo + amount paid in one form */
  +sub("➕ "+x.addTravT,null)
@@ -1075,14 +1081,8 @@ function ledgerHtml(x){
  +'<hr class="ledDivider">'
  +sub("🧾 "+x.exT2,c.exps.length)
  +'<form class="ledForm wrap" id="expForm2">'
- +'<label class="grow exTitleWrap" id="exTitleWrap"><span>'+x.exTitle+'</span>'
- +'<input type="text" id="exTitle" maxlength="50" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="expDrop">'
- +((cfg.quickFares||[]).length?'<span class="expDrop" id="expDrop" role="listbox">'
-   +(cfg.quickFares||[]).map(function(q,i){
-     return '<button type="button" class="expQ" role="option" data-exq="'+i+'"><b>'
-      +esc(lang==="bn"?(q.bn||q.en):(q.en||q.bn))+'</b><span>'+money(q.amt)+'</span></button>'}).join("")
-   +'</span>':"")
- +'</label>'
+ +'<label class="grow"><span>'+x.exTitle+'</span>'
+ +'<input type="text" id="exTitle" maxlength="50" autocomplete="off"></label>'
  +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="exAmt2" min="1" inputmode="numeric"></label>'
  +'<button type="submit" class="expAdd">'+x.exAdd2+'</button></form>'
  +(passExpenses().length?'<ul class="expList">'+passExpenses().map(function(pe){
@@ -1299,7 +1299,7 @@ document.getElementById("panels").addEventListener("input",function(e){
   return}
  if(el.id==="tripDone"){cfg.tripCompleted=el.checked;markDirty();render();return}
  normCfg();
- var groups=[["place",cfg.places],["item",cfg.budgetItems],["quick",cfg.quickFares],["pass",cfg.passes||[]],["trav",cfg.travellers],["exp2",cfg.expenses]];
+ var groups=[["place",cfg.places],["item",cfg.budgetItems],["pass",cfg.passes||[]],["trav",cfg.travellers],["exp2",cfg.expenses]];
  for(var g=0;g<groups.length;g++){var key=groups[g][0];
   if(el.dataset[key]!=null){var idx=+el.dataset[key],obj=groups[g][1][idx],k=el.dataset.k;
    obj[k]=el.type==="checkbox"?el.checked:el.type==="number"?Math.max(0,+el.value||0):el.value;
@@ -1307,7 +1307,7 @@ document.getElementById("panels").addEventListener("input",function(e){
    if(key==="pass"&&k==="dep"){stationFill(obj,"dep")}
    /* auto BN <-> EN */
    var pairMap={place:{bn:"en",en:"bn",fareBn:"fareEn",fareEn:"fareBn",routeFareBn:"routeFareEn",routeFareEn:"routeFareBn",entryBn:"entryEn",entryEn:"entryBn",howBn:"howEn",howEn:"howBn",warnBn:"warnEn",warnEn:"warnBn",descBn:"descEn",descEn:"descBn",histBn:"histEn",histEn:"histBn"},
-    item:{bn:"en",en:"bn"},quick:{bn:"en",en:"bn"}};
+    item:{bn:"en",en:"bn"}};
    if(pairMap[key]&&pairMap[key][k]){
     if(el.value.trim())markManual(obj,k);else clearManual(obj,k);
     if(!el.value.trim())clearManual(obj,pairMap[key][k]);
@@ -1359,11 +1359,7 @@ document.getElementById("panels").addEventListener("submit",function(e){
  if(!et||ea<1)return;
  /* by stays in the data shape for compatibility with older expenses */
  var ex={id:uid(),title:et,amt:Math.round(ea),by:"",at:eat||nowLocal()};
- var tiEl=document.getElementById("exTitle");
- if(tiEl&&tiEl.dataset.titleBn&&tiEl.dataset.titleEn&&
-    (et===tiEl.dataset.titleBn||et===tiEl.dataset.titleEn)){
-  ex.titleBn=tiEl.dataset.titleBn;ex.titleEn=tiEl.dataset.titleEn}
- else{scheduleVariants("expNew"+ex.id,ex,"title",et,"text")}
+ scheduleVariants("expNew"+ex.id,ex,"title",et,"text");
  cfg.expenses.push(ex);
  markDirty();render()});
 var photoTargetKey=null;
@@ -1383,6 +1379,8 @@ document.getElementById("panels").addEventListener("change",function(e){
    cfg.expenses.forEach(function(ex){
     if(personKey(ex,"by")===oldKey){
      ex.by=tv.name;ex.byBn=tv.nameBn;ex.byEn=tv.nameEn}});
+   if(openMembers.has(oldKey)){openMembers.delete(oldKey);
+    openMembers.add(personKey(tv,"name"))} /* stay open after rename */
    markDirty();render()}
   return}
  if(e.target.id==="travPhotoFile"){
@@ -1420,31 +1418,7 @@ document.getElementById("panels").addEventListener("change",function(e){
    cfg.travellers.push(tv)}
   tv.photo=url;markDirty();render();toast(t().photoOk);
  }).catch(function(){toast(t().photoBad)})});
-/* expense suggestion dropdown: opens on field focus/click only */
-function setExpDrop(open){
- var w=document.getElementById("exTitleWrap"),ti=document.getElementById("exTitle");
- if(!w||!document.getElementById("expDrop"))return;
- w.classList.toggle("open",!!open);
- if(ti)ti.setAttribute("aria-expanded",open?"true":"false")}
-function filterExpDrop(){
- var ti=document.getElementById("exTitle"),drop=document.getElementById("expDrop");
- if(!ti||!drop)return;
- var v=ti.value.trim().toLowerCase(),any=false;
- drop.querySelectorAll("[data-exq]").forEach(function(b){
-  var show=!v||b.textContent.toLowerCase().indexOf(v)>-1;
-  b.hidden=!show;if(show)any=true});
- setExpDrop(any)}
-document.getElementById("panels").addEventListener("focusin",function(e){
- if(e.target.id==="exTitle")filterExpDrop()});
-document.getElementById("panels").addEventListener("input",function(e){
- if(e.target.id==="exTitle")filterExpDrop()});
-document.addEventListener("click",function(e){
- var w=document.getElementById("exTitleWrap");
- if(w&&!w.contains(e.target))setExpDrop(false)});
-document.addEventListener("keydown",function(e){
- if(e.key==="Escape")setExpDrop(false)});
 document.getElementById("panels").addEventListener("click",function(e){
- if(e.target.id==="exTitle"){filterExpDrop();return}
  if(e.target.closest("#travPhotoBtn,#travPhotoPickBtn")){
   var tpf=document.getElementById("travPhotoFile");if(tpf)tpf.click();return}
  if(e.target.closest("#travPhotoClear")){
@@ -1456,17 +1430,15 @@ document.getElementById("panels").addEventListener("click",function(e){
  var pdel=e.target.closest("[data-photodel]");
  if(pdel){var ptv=cfg.travellers[+pdel.dataset.photodel];
   if(ptv){delete ptv.photo;markDirty();render()}return}
- var q=e.target.closest("[data-exq]");
- if(q){var f=(cfg.quickFares||[])[+q.dataset.exq];
-  if(f){var ti=document.getElementById("exTitle"),ai=document.getElementById("exAmt2");
-   if(ti){ti.value=lang==="bn"?(f.bn||f.en):(f.en||f.bn);
-    ti.dataset.titleBn=f.bn||"";ti.dataset.titleEn=f.en||""}
-   if(ai){ai.value=f.amt;ai.focus();ai.select()}
-   setExpDrop(false)}return}
  normCfg();
+ var me=e.target.closest("[data-memedit]");
+ if(me){var mk=me.dataset.memedit;
+  if(openMembers.has(mk))openMembers.delete(mk);else openMembers.add(mk);
+  render();return}
  var md=e.target.closest("[data-memdel]");
  if(md){if(confirm(t().memDelAsk)){
    var mkey=md.dataset.memdel;
+   openMembers.delete(mkey);
    cfg.travellers=cfg.travellers.filter(function(tv){return personKey(tv,"name")!==mkey});
    cfg.payments=cfg.payments.filter(function(py){return personKey(py,"name")!==mkey});
    cfg.expenses.forEach(function(ex){
