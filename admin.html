@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
-<script>(function(){try{var t=localStorage.getItem("cumilla-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("cumilla-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("cumilla-lang");if(l==="bn"||l==="en")document.documentElement.lang=l}catch(e){}})();</script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 :root{--bg:#f2f8ea;--surf:#fffdf4;--ink:#0d2f1a;--mute:#4d6a56;--line:#d6e4c9;--g:#0f5a2e;--g2:#1b8a47;--gold:#f5c443;--sky:#9fd6f2;--red:#b3261e;--sh:0 22px 44px -26px rgba(15,90,46,.45)}
@@ -254,7 +254,7 @@ pwPrompt:"Enter the admin password (to save to Google Sheet):",syncing:"⏳ Savi
 syncSaved:"✓ Saved — will reach every phone",syncBadPw:"✕ Wrong password — press Save again",
 syncFail:"⚠ Saved on this phone only; Sheet not reached — check internet and save again",
 syncOff:"No password entered — saved on this phone only",pulled:"☁ Latest settings loaded from Sheet"}};
-var lang="bn",tab=0,cfg=load(),isDirty=false;
+var lang=document.documentElement.lang==="en"?"en":"bn",tab=0,cfg=load(),isDirty=false;
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var c=JSON.parse(localStorage.getItem(KEY)||"null");
  if(c&&c.train&&c.places)return Object.assign(clone(DEFAULTS),c)}catch(e){}
@@ -436,8 +436,9 @@ document.getElementById("importFile").addEventListener("change",function(e){
 document.getElementById("tabs").addEventListener("click",function(e){
  var b=e.target.closest("[data-tab]");if(!b)return;tab=+b.dataset.tab;render();
  window.scrollTo({top:0,behavior:"smooth"})});
-document.getElementById("lBN").onclick=function(){lang="bn";render()};
-document.getElementById("lEN").onclick=function(){lang="en";render()};
+function setLang(l){lang=l;try{localStorage.setItem("cumilla-lang",l)}catch(e){}render()}
+document.getElementById("lBN").onclick=function(){setLang("bn")};
+document.getElementById("lEN").onclick=function(){setLang("en")};
 document.getElementById("themeBtn").onclick=function(){
  var r=document.documentElement,n=r.getAttribute("data-theme")==="light"?"dark":"light";
  r.setAttribute("data-theme",n);try{localStorage.setItem("cumilla-theme",n)}catch(e){}};

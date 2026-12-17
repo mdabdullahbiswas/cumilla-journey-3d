@@ -13,7 +13,7 @@
 <meta name="claude:search" content="An animated bilingual (English and Bengali) one-day Cumilla and Mainamati trip guide built as a scroll-driven train journey: station-sign stops with swipeable photo galleries and a fullscreen lightbox, a boarding pass, a live countdown, Cumilla weather with fog warning, and a packing checklist. The hero sky follows the time of day with a moving sun, moon and stars. A prayer-times panel maps Zuhr, Asr and Maghrib onto the trip. Light and dark themes. Includes a trip budget section with planned cost.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
-<script>(function(){try{var t=localStorage.getItem("cumilla-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<script>(function(){try{var t=localStorage.getItem("cumilla-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("cumilla-lang");if(l==="bn"||l==="en")document.documentElement.lang=l}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
 
 <script>/*admin-config*/window.CUMILLA_CFG=(function(){try{return JSON.parse(localStorage.getItem("cumillaAdminConfig")||"null")}catch(e){return null}})();
 window.CFG_T=function(v,d){if(!v)return d;var a=String(v).split(":");return (+a[0])*60+(+a[1]||0)};
@@ -171,11 +171,12 @@ labels();document.addEventListener("click",function(e){if(e.target.closest&&e.ta
 <div class="ldCard rv">
 <div class="ldHead"><span class="ldBadge"><i></i><span id="ldBadge"></span></span><span class="ldClock" id="ldClock"></span></div>
 <p class="ldTier" id="ldTier" aria-live="polite"></p>
-<div class="ldNowGrid">
+<div class="ldCount" id="ldCount" hidden></div>
+<div class="ldNowGrid" id="ldNowGrid">
 <article class="ldNow"><small id="ldNowT"></small><b id="ldNowName"></b><span id="ldNowTime"></span></article>
 <article class="ldNext"><small id="ldNextT"></small><b id="ldNextName"></b><span id="ldNextMeta"></span><span class="ldLeave" id="ldLeave"></span></article>
 </div>
-<div class="ldProg" aria-hidden="true"><i id="ldProgBar"></i></div>
+<div class="ldProg" id="ldProg" aria-hidden="true"><i id="ldProgBar"></i></div>
 <ol class="ldList" id="ldList"></ol>
 <p class="ldDead" id="ldDead"></p>
 </div></section>
@@ -214,10 +215,10 @@ _cfg.places.forEach(function(o){var x=_by[o.id];if(!x)return;
 PLACES.forEach(function(x){if(x.id!=="station"&&x.id!=="return"&&_mid.indexOf(x)<0)_mid.push(x)});
 PLACES=_head.concat(_mid,_tail)}
 var T={
-en:{ldT:"Live Day Mode",ldS:"Live status from the admin panel — see where you should be now and what comes next.",live:"LIVE · 24 DEC",prev:"PREVIEW",clock:"Clock",tier:function(d,a){return d===0?"On time — full plan, all 9 places. Arrive Cumilla "+a+".":"Delay "+d+" min — arrive Cumilla "+a+". Schedule shifted, skipped places greyed."},
+en:{ldT:"Live Day Mode",ldS:"Live only on Thursday 24 December 2026 — on the day, see where you should be now and what comes next.",live:"LIVE · 24 DEC",prev:"🔒 LIVE ON 24 DEC",doneBadge:"✓ TRIP COMPLETED",clock:"Clock",lockMsg:"🔒 Live Day Mode turns on only on Thursday 24 December 2026. Until then this is a preview of the planned times — no place is live yet.",lockSub:"Train departs Kamalapur 7:45 AM · board at Airport station 8:12 AM",doneMsg:"✓ Trip completed — Thursday 24 December 2026. Alhamdulillah, the Cumilla day trip is finished. Safe journey home.",cdUnits:["Days","Hours","Minutes"],cdLabel:"until the train departs",planPreview:"Planned times for 24 December",tier:function(d,a){return d===0?"On time — full plan, all 9 places. Arrive Cumilla "+a+".":"Delay "+d+" min — arrive Cumilla "+a+". Schedule shifted, skipped places greyed."},
 nowT:"You should be at",nextT:"Next",travel:"On the way / waiting",before:"Not started yet",after:"Day finished — safe journey home",none:"—",leaveIn:function(m){return m<=0?"Leave now!":"Leave in "+m+" min"},startsIn:function(m){return "Starts in "+m+" min"},dead:"⏰ Fixed deadline: leave Dharmasagar by 4:50 PM · Maghrib 5:16 at station · Godhuli 5:29 PM. This never moves.",
 skip:"Skipped",mapT:"Route on the map",mapS:"Every place pinned in order. Tap a pin for its name and time.",mapNote:"Pins are approximate. Straight line shows order, not the road. Tap a number below to jump to that pin."},
-bn:{ldT:"লাইভ ডে মোড",ldS:"অ্যাডমিন প্যানেল থেকে হালনাগাদ অবস্থা — এখন কোথায় থাকার কথা আর এরপর কী, দেখুন।",live:"লাইভ · ২৪ ডিসেম্বর",prev:"প্রিভিউ",clock:"ঘড়ি",tier:function(d,a){return d===0?"সময়মতো — পুরো প্ল্যান, ৯টা জায়গাই। কুমিল্লা পৌঁছানো "+a+"।":"দেরি "+bn(d)+" মিনিট — কুমিল্লা পৌঁছানো "+a+"। সময় সরে গেছে, বাদ জায়গা ধূসর।"},
+bn:{ldT:"লাইভ ডে মোড",ldS:"শুধু বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬-এ লাইভ — সেদিন এখন কোথায় থাকার কথা আর এরপর কী, দেখুন।",live:"লাইভ · ২৪ ডিসেম্বর",prev:"🔒 ২৪ ডিসেম্বর লাইভ হবে",doneBadge:"✓ ভ্রমণ সম্পন্ন",clock:"ঘড়ি",lockMsg:"🔒 লাইভ ডে মোড শুধু বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬-এ চালু হবে। তার আগে এটা পরিকল্পিত সময়ের প্রিভিউ — এখন কোনো জায়গা লাইভ নয়।",lockSub:"ট্রেন কমলাপুর থেকে সকাল ৭:৪৫ · বিমানবন্দর স্টেশন থেকে উঠুন সকাল ৮:১২",doneMsg:"✓ ভ্রমণ সম্পন্ন — বৃহস্পতিবার ২৪ ডিসেম্বর ২০২৬। আলহামদুলিল্লাহ, কুমিল্লা ভ্রমণ শেষ। নিরাপদে বাড়ি ফিরুন।",cdUnits:["দিন","ঘণ্টা","মিনিট"],cdLabel:"ট্রেন ছাড়তে বাকি",planPreview:"২৪ ডিসেম্বরের পরিকল্পিত সময়",tier:function(d,a){return d===0?"সময়মতো — পুরো প্ল্যান, ৯টা জায়গাই। কুমিল্লা পৌঁছানো "+a+"।":"দেরি "+bn(d)+" মিনিট — কুমিল্লা পৌঁছানো "+a+"। সময় সরে গেছে, বাদ জায়গা ধূসর।"},
 nowT:"এখন থাকার কথা",nextT:"এরপর",travel:"পথে / অপেক্ষা",before:"এখনো শুরু হয়নি",after:"দিন শেষ — নিরাপদে বাড়ি ফিরুন",none:"—",leaveIn:function(m){return m<=0?"এখনই রওনা দিন!":"রওনা দিতে বাকি "+bn(m)+" মিনিট"},startsIn:function(m){return "শুরু হতে বাকি "+bn(m)+" মিনিট"},dead:"⏰ নির্দিষ্ট ডেডলাইন: বিকেল ৪:৫০-এ ধর্মসাগর ছাড়ুন · মাগরিব ৫:১৬ স্টেশনে · গোধূলি বিকেল ৫:২৯। এটা কখনো পিছবে না।",
 skip:"বাদ",mapT:"মানচিত্রে রুট",mapS:"সব জায়গা ক্রম অনুযায়ী পিন করা। পিনে চাপ দিলে নাম ও সময় দেখাবে।",mapNote:"পিন আনুমানিক জায়গায়। সরল রেখা শুধু ক্রম বোঝায়, রাস্তা নয়। নিচের নম্বরে চাপ দিলে সেই পিনে যাবে।",
 }};
@@ -227,7 +228,9 @@ function num(n){return lang()==="bn"?bn(n):String(n)}
 function fmt(m){m=Math.round(m);var h=Math.floor(m/60),mm=m%60,ap=h>=12?"PM":"AM",h12=h%12||12;
  if(lang()==="bn"){var part=h<12?"সকাল":h<16?"দুপুর":h<18?"বিকেল":"সন্ধ্যা";return part+" "+bn(h12)+":"+bn(mm<10?"0"+mm:mm)}
  return h12+":"+(mm<10?"0":"")+mm+" "+ap}
-function dhakaNow(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
+function dhakaNow(){try{var q=new URLSearchParams(location.search),qd=q.get("ldDate"),qt=q.get("ldTime");
+ if(qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd)){var m2=qt&&qt.match(/^(\d{1,2}):(\d{2})$/);return{date:qd,min:m2?(+m2[1]%24)*60+(+m2[2]):720}}
+ var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
  return{date:o.year+"-"+o.month+"-"+o.day,min:(+o.hour%24)*60+(+o.minute)}}catch(e){var d=new Date();return{date:"",min:d.getHours()*60+d.getMinutes()}}}
 var delay=Math.max(0,Math.min(240,+_tr.delay||0)),clockMin=dhakaNow().min;
 function compute(d){
@@ -259,13 +262,29 @@ function applyGrey(){var cards=document.querySelectorAll("#stops .st");
 function render(){
  var t=T[lang()];schedule=compute(delay);
  document.getElementById("ldT").textContent=t.ldT;document.getElementById("ldS").textContent=t.ldS;
- var dn=dhakaNow(),isDay=dn.date==="2026-12-24";
- document.getElementById("ldBadge").textContent=isDay?t.live:t.prev;
+ var dn=dhakaNow(),state=dn.date<"2026-12-24"?"before":dn.date==="2026-12-24"?"live":"after",isDay=state==="live";
+ var card=document.querySelector(".ldCard");if(card)card.dataset.state=state;
+ document.getElementById("ldBadge").textContent=state==="live"?t.live:state==="after"?t.doneBadge:t.prev;
  document.getElementById("ldClock").textContent=t.clock+" "+fmt(clockMin);
- document.getElementById("ldTier").textContent=t.tier(delay,fmt(ARR+delay));
+ var cdEl=document.getElementById("ldCount");
+ if(state==="before"){
+  document.getElementById("ldTier").textContent=t.lockMsg;
+  var diff=Math.max(0,Date.UTC(2026,11,24,1,45)-Date.now());
+  if(new URLSearchParams(location.search).get("ldDate")){var dp=dn.date.split("-");diff=Math.max(0,Date.UTC(2026,11,24,1,45)-Date.UTC(+dp[0],+dp[1]-1,+dp[2],Math.floor(clockMin/60)-6,clockMin%60))}
+  var dd=Math.floor(diff/864e5),hh=Math.floor(diff%864e5/36e5),mm2=Math.floor(diff%36e5/6e4);
+  cdEl.hidden=false;
+  cdEl.innerHTML='<div class="ldCdGrid">'+[dd,hh,mm2].map(function(v,i){return '<div class="ldCd"><b>'+num(v)+'</b><small>'+t.cdUnits[i]+'</small></div>'}).join("")+'</div><p class="ldCdSub">'+t.cdLabel+" · "+t.lockSub+"</p>";
+ }else if(state==="after"){
+  document.getElementById("ldTier").textContent=t.doneMsg;cdEl.hidden=true;cdEl.innerHTML="";
+ }else{
+  document.getElementById("ldTier").textContent=t.tier(delay,fmt(ARR+delay));cdEl.hidden=true;cdEl.innerHTML="";
+ }
+ document.getElementById("ldNowGrid").hidden=!isDay;
+ document.getElementById("ldProg").hidden=!isDay&&state!=="after";
+ document.getElementById("ldDead").hidden=state==="after";
  var kept=schedule.filter(function(x){return !x.skipped});
  var now=null,next=null;
- kept.forEach(function(x){if(clockMin>=x.start&&clockMin<x.end)now=x;if(!next&&x.start>clockMin)next=x});
+ if(isDay)kept.forEach(function(x){if(clockMin>=x.start&&clockMin<x.end)now=x;if(!next&&x.start>clockMin)next=x});
  document.getElementById("ldNowT").textContent=t.nowT;document.getElementById("ldNextT").textContent=t.nextT;
  document.getElementById("ldNowName").textContent=now?(now.icon?now.icon+" ":"")+now[lang()]:clockMin<ARR+delay?t.before:clockMin>=TRAIN?t.after:t.travel;
  document.getElementById("ldNowTime").textContent=now?fmt(now.start)+" – "+fmt(now.end):"";
@@ -275,17 +294,17 @@ function render(){
  if(now)leave=t.leaveIn(Math.round(now.end-clockMin));
  else if(next)leave=t.startsIn(Math.round(next.start-clockMin));
  document.getElementById("ldLeave").textContent=leave;
- var pct=Math.max(0,Math.min(100,(clockMin-ARR)/(TRAIN-ARR)*100));
+ var pct=state==="after"?100:Math.max(0,Math.min(100,(clockMin-ARR)/(TRAIN-ARR)*100));
  document.getElementById("ldProgBar").style.width=pct+"%";
  document.getElementById("ldList").innerHTML=schedule.map(function(x){
-  var cls=x.skipped?"skip":now&&x.id===now.id?"now":next&&x.id===next.id?"next":clockMin>=x.end?"done":"";
+  var cls=x.skipped?"skip":state==="after"?"done":!isDay?"":now&&x.id===now.id?"now":next&&x.id===next.id?"next":clockMin>=x.end?"done":"";
   var time=x.skipped?"✕ "+t.skip:fmt(x.start)+" – "+fmt(x.end);
   return '<li class="ldRow '+cls+'"><span class="ldDot"></span><b>'+(x.icon?x.icon+" ":"")+x[lang()]+'</b><span class="ldTime">'+time+"</span></li>"}).join("");
  document.getElementById("ldDead").textContent=lang()==="bn"
  ?"\u23f0 \u09a8\u09bf\u09b0\u09cd\u09a6\u09bf\u09b7\u09cd\u099f \u09a1\u09c7\u09a1\u09b2\u09be\u0987\u09a8: "+fmt(DEAD)+"\u098f \u09a7\u09b0\u09cd\u09ae\u09b8\u09be\u0997\u09b0 \u099b\u09be\u09a1\u09bc\u09c1\u09a8 \u00b7 \u0997\u09cb\u09a7\u09c2\u09b2\u09bf "+fmt(TRAIN)+"\u0964 \u098f\u099f\u09be \u0995\u0996\u09a8\u09cb \u09aa\u09bf\u099b\u09ac\u09c7 \u09a8\u09be\u0964"
  :"\u23f0 Fixed deadline: leave Dharmasagar by "+fmt(DEAD)+" \u00b7 Godhuli "+fmt(TRAIN)+". This never moves.";
  applyGrey();renderMapLabels()}
-setInterval(function(){var m=dhakaNow().min;if(m!==clockMin){clockMin=m;render()}},30000);
+setInterval(function(){clockMin=dhakaNow().min;render()},30000);
 /* map */
 var map=null,markers=[],LF=window.L,mapWanted=false,mapLoading=false;
 function mapPlaces(){return PLACES.filter(function(p){return p.id!=="lunch"&&p.id!=="asr"})}
@@ -522,7 +541,7 @@ one:[["কমলাপুর","ট্রেন"],["কুমিল্লা স�
 out:[["কমলাপুর","সকাল ৭:৪৫"],["বিমানবন্দর স্টেশন","সকাল ৮:১২"],["নরসিংদী","সকাল ৮:৫১"],["ভৈরব বাজার","সকাল ৯:১৬"],["ব্রাহ্মণবাড়িয়া","সকাল ৯:৪০"],["আখাউড়া","সকাল ১০:০৫"],["কসবা","সকাল ১০:২১"],["কুমিল্লা","সকাল ১০:৫১"]],
 back:[["কুমিল্লা","বিকেল ৫:২৯"],["আখাউড়া","সন্ধ্যা ৬:২৩"],["ব্রাহ্মণবাড়িয়া","সন্ধ্যা ৬:৪৫"],["ভৈরব বাজার","সন্ধ্যা ৭:০৮"],["নরসিংদী","সন্ধ্যা ৭:৩৮"],["বিমানবন্দর স্টেশন","রাত ৮:১৮"],["ঢাকা","রাত ৮:৪৫"]],
 pack:["টিকিট","পাওয়ারব্যাংক","পানির বোতল","হালকা শীতের কাপড়","টিস্যু","এনআইডি বা পরিচয়পত্র","খুচরা নোটে নগদ টাকা","হাঁটার আরামদায়ক জুতো","হালকা শুকনো খাবার","নিজের প্রয়োজনীয় ওষুধ","টুপি বা সানগ্লাস","কুয়াশা-ধুলোর জন্য মাফলার বা মাস্ক","জায়নামাজ"],pkg:[["জরুরি জিনিস",[0,5,6,1,12]],["পোশাক ও হাঁটা",[3,7,10,11]],["খাবার ও স্বাস্থ্য",[2,8,9,4]]],cur:" টাকা",ret:"ঢাকা ফেরা রাত ৮:৪৫"}};
-var lang="en",$=function(i){return document.getElementById(i)},chk={};
+var lang=document.documentElement.lang==="bn"?"bn":"en",$=function(i){return document.getElementById(i)},chk={};
 var MQ={s:"Shalban Vihara, Cumilla, Bangladesh",m:"Mainamati Museum, Cumilla, Bangladesh",r:"Rupban Mura, Cumilla, Bangladesh",w:"Mainamati War Cemetery, Cumilla, Bangladesh",p:"Rani Mainamati Palace, Cumilla, Bangladesh",d:"Dharmasagar, Cumilla, Bangladesh",n:"Nab Shalban Vihara, Kotbari, Cumilla, Bangladesh",i2:"Itakhola Mura, Kotbari, Cumilla, Bangladesh",u:"Comilla University, Kotbari, Cumilla, Bangladesh"},ST_Q="Cumilla Railway Station, Bangladesh",KM_Q="Kamalapur Railway Station, Dhaka, Bangladesh";
 var PIN='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',ARW='<svg class="arw" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg>';
 function gSearch(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
@@ -677,7 +696,7 @@ addEventListener("scroll",progQ,{passive:true});
 addEventListener("resize",function(){jrMeasure();progQ()},{passive:true});
 window.jrMeasure=jrMeasure;
 $("pack").addEventListener("change",function(e){chk[e.target.dataset.i]=e.target.checked});
-$("bEN").onclick=function(){lang="en";render()};$("bBN").onclick=function(){lang="bn";render()};
+function setLang(l){lang=l;try{localStorage.setItem("cumilla-lang",l)}catch(e){}render()}$("bEN").onclick=function(){setLang("en")};$("bBN").onclick=function(){setLang("bn")};
 $("bTh").onclick=function(){var r=document.documentElement,n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("cumilla-theme",n)}catch(e){}render()};
 
 /* Hero slideshow: best photo of each place */
