@@ -507,8 +507,7 @@ function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=fu
   var ex=c.exps.slice().sort(function(a,b2){return String(b2.at).localeCompare(String(a.at))});
   h+='<h3 class="bgx-h">'+t.expenses+'</h3><ul class="bgx-li bgx-exp">'+ex.map(function(x){
    var title=x.auto?t.autoPass+" · "+esc((x.pass.fromCode||"")+" → "+(x.pass.toCode||"")):esc(dispV(x,"title",b)||x.title);
-   return'<li><span>'+title+'<small>'+(x.by?t.by+': '+esc(dispV(x,"by",b)):t.fund)
-    +(x.own?' · '+t.own:'')+(x.at?' · '+when(x.at,b):'')+'</small></span><em class="bgx-dots"></em><b>'+fm(x.amt,b)+'</b></li>'}).join("")+'</ul>';
+   return'<li><span>'+title+'</span><em class="bgx-dots"></em><b>'+fm(x.amt,b)+'</b></li>'}).join("")+'</ul>';
  }
  L.innerHTML=h}
 draw();
