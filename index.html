@@ -24,7 +24,7 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 <script src="translate.js"></script>
 <script>if(window.CumillaSync)CumillaSync.watch();</script>
 <link rel="preload" as="image" href="assets/hero-station.webp" fetchpriority="high" media="(min-width:721px)">
-<link rel="stylesheet" href="style.css?v=7ad67eea">
+<link rel="stylesheet" href="style.css?v=8b6c26e4">
 </head>
 <body>
 <div class="bar" id="topBar"><a class="brandL" href="#home" aria-label="Home"><b id="logo"></b></a><span class="bctl" id="ctlPanel"><span class="ctlRow"><span class="ctlLab">ভাষা · Language</span><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span></span><span class="ctlRow"><span class="ctlLab">থিম · Theme</span><button id="bTh" aria-label="Toggle theme"></button></span></span><button id="bSet" type="button" aria-label="ভাষা ও থিম / Language and theme" aria-expanded="false" aria-controls="ctlPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="15" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
@@ -93,6 +93,51 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 </header>
 <main class="wrap">
 
+<div class="gpsLiveCard" id="gpsLive" hidden role="status" aria-live="polite"></div>
+<script>
+/* GPS live state synced from the admin panel: nearest place name +
+   advice only, never exact coordinates. Hidden when stale (>15 min). */
+(function(){
+"use strict";
+var el=document.getElementById("gpsLive");if(!el)return;
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function lang(){return document.documentElement.lang==="bn"?"bn":"en"}
+function num(n){return lang()==="bn"?bn(n):String(n)}
+function dist(m){if(m==null||!isFinite(m))return "";
+ if(m<1000)return num(Math.round(m/10)*10)+" "+(lang()==="bn"?"মিটার":"m");
+ var km=Math.round(m/100)/10;
+ return num(km%1===0?km.toFixed(0):km.toFixed(1))+" "+(lang()==="bn"?"কিমি":"km")}
+function draw(){
+ var cfg=window.CUMILLA_CFG||{},g=cfg.liveLoc;
+ if(!g||!g.on||!g.at||Date.now()-g.at>15*60*1000){el.hidden=true;return}
+ var L=lang(),place=L==="bn"?(g.placeBn||g.placeEn||""):(g.placeEn||g.placeBn||""),
+  advice=L==="bn"?(g.adviceBn||g.adviceEn||""):(g.adviceEn||g.adviceBn||""),
+  agoMin=Math.floor((Date.now()-g.at)/60000);
+ el.textContent="";
+ var head=document.createElement("div");head.className="gpsLiveHead";
+ var badge=document.createElement("span");badge.className="gpsLiveBadge";
+ var dot=document.createElement("i");badge.appendChild(dot);
+ badge.appendChild(document.createTextNode(
+  L==="bn"?"লাইভ লোকেশন":"LIVE LOCATION"));
+ var pl=document.createElement("span");pl.className="gpsLivePlace";
+ pl.textContent=(g.distM<=250?(L==="bn"?"এখন ":"Now at ")
+   :g.distM<=1000?(L==="bn"?"কাছেই ":"Close to "):(L==="bn"?"সবচেয়ে কাছে ":"Nearest: "))
+  +place;
+ var meta=document.createElement("span");meta.className="gpsLiveMeta";
+ meta.textContent=dist(g.distM)+(agoMin>0?" · "+num(agoMin)+" "+
+  (L==="bn"?"মিনিট আগে":"min ago"):"");
+ head.appendChild(badge);head.appendChild(pl);head.appendChild(meta);
+ el.appendChild(head);
+ if(advice){var ad=document.createElement("p");
+  ad.className="gpsLiveAdvice "+(g.level||"ok");
+  ad.textContent=advice;el.appendChild(ad)}
+ el.hidden=false;
+}
+draw();setInterval(draw,30000);
+document.addEventListener("click",function(e){
+ if(e.target.closest&&e.target.closest("#bEN,#bBN"))setTimeout(draw,60)});
+})();
+</script>
 <section class="liveSec" aria-labelledby="liveT"><h2 class="s rv" id="liveT"></h2><p class="sub rv" id="liveS"></p>
 <div class="liveCard rv">
 <div class="liveHead"><span class="liveBadge"><i></i><span id="liveBadge"></span></span><span class="liveTarget" id="liveTarget"></span></div>
