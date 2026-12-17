@@ -24,7 +24,7 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 <script src="translate.js"></script>
 <script>if(window.CumillaSync)CumillaSync.watch();</script>
 <link rel="preload" as="image" href="assets/hero-station.webp" fetchpriority="high" media="(min-width:721px)">
-<link rel="stylesheet" href="style.css?v=dbe24202">
+<link rel="stylesheet" href="style.css?v=4566d720">
 </head>
 <body>
 <div class="bar" id="topBar"><a class="brandL" href="#home" aria-label="Home"><b id="logo"></b></a><span class="bctl" id="ctlPanel"><span class="ctlRow"><span class="ctlLab">ভাষা · Language</span><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span></span><span class="ctlRow"><span class="ctlLab">থিম · Theme</span><button id="bTh" aria-label="Toggle theme"></button></span></span><button id="bSet" type="button" aria-label="ভাষা ও থিম / Language and theme" aria-expanded="false" aria-controls="ctlPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="15" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
@@ -427,15 +427,15 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (function(){var P=document.getElementById("ptP");if(!P)return;
 var T={en:{h:"Prayer times",sub:"",v:"",
 pin:["Zuhr Kotbari","Asr 3:40","Train 5:29"],leg:["Zuhr 11:55 AM to 3:35 PM","Asr 3:35 to 5:16 PM","Maghrib from 5:16 PM"],
-cols:[{n:"Zuhr",t:"≈ 11:55 AM",w:"until Asr begins, ≈ 3:35 PM",p:"<b>Plan: </b>At Kotbari after Rani’s Palace, with lunch (museum break 1:00–1:30 PM)."},
-{n:"Asr",tag:"Before the train",hot:1,t:"≈ 3:35 PM",w:"until sunset, ≈ 5:15 PM",p:"<b>Plan: </b>3:40 PM after Itakhola Mura, then Dharmasagar 4:15–4:50 PM. ⚠️ Leave by 4:50 PM."},
-{n:"Maghrib",t:"≈ 5:16 PM",w:"starts at sunset",p:"<b>Plan: </b>5:16 PM at Cumilla station. Make wudu beforehand."}],
+cols:[{n:"Zuhr",t:"≈ 11:55 AM",w:"until Asr begins, ≈ 3:35 PM",p:"<b>Plan: </b>Kotbari after Rani’s Palace, with lunch."},
+{n:"Asr",tag:"Before the train",hot:1,t:"≈ 3:35 PM",w:"until sunset, ≈ 5:15 PM",p:"<b>Plan: </b>3:40 PM after Itakhola. ⚠️ Leave Dharmasagar by 4:50 PM."},
+{n:"Maghrib",t:"≈ 5:16 PM",w:"starts at sunset",p:"<b>Plan: </b>At Cumilla station — wudu beforehand."}],
 n:""},
 bn:{h:"নামাজের সময়",sub:"",v:"",
 pin:["যোহর কোটবাড়ি","আসর ৩:৪০","ট্রেন ৫:২৯"],leg:["যোহর ১১:৫৫ থেকে ৩:৩৫","আসর ৩:৩৫ থেকে ৫:১৬","মাগরিব ৫:১৬ থেকে"],
-cols:[{n:"যোহর",t:"≈ সকাল ১১:৫৫",w:"আসর শুরু পর্যন্ত, ≈ বিকেল ৩:৩৫",p:"<b>পরিকল্পনা: </b>রাণীর প্রাসাদের পর কোটবাড়িতে, খাবারসহ (জাদুঘর বিরতি ১:০০–১:৩০)।"},
-{n:"আসর",tag:"ট্রেনের আগে",hot:1,t:"≈ বিকেল ৩:৩৫",w:"সূর্যাস্ত পর্যন্ত, ≈ বিকেল ৫:১৫",p:"<b>পরিকল্পনা: </b>বিকেল ৩:৪০, ইটাখোলার পর। তারপর ধর্মসাগর ৪:১৫–৪:৫০। ⚠️ ৪:৫০-এর মধ্যে রওনা।"},
-{n:"মাগরিব",t:"≈ বিকেল ৫:১৬",w:"সূর্যাস্তের সঙ্গে শুরু",p:"<b>পরিকল্পনা: </b>বিকেল ৫:১৬, কুমিল্লা স্টেশনে। আগে ওজু করে নিন।"}],
+cols:[{n:"যোহর",t:"≈ সকাল ১১:৫৫",w:"আসর শুরু পর্যন্ত, ≈ বিকেল ৩:৩৫",p:"<b>পরিকল্পনা: </b>রাণীর প্রাসাদের পর কোটবাড়িতে, খাবারসহ।"},
+{n:"আসর",tag:"ট্রেনের আগে",hot:1,t:"≈ বিকেল ৩:৩৫",w:"সূর্যাস্ত পর্যন্ত, ≈ বিকেল ৫:১৫",p:"<b>পরিকল্পনা: </b>বিকেল ৩:৪০, ইটাখোলার পর। ⚠️ ধর্মসাগর থেকে ৪:৫০-এ রওনা।"},
+{n:"মাগরিব",t:"≈ বিকেল ৫:১৬",w:"সূর্যাস্তের সঙ্গে শুরু",p:"<b>পরিকল্পনা: </b>কুমিল্লা স্টেশনে — আগে ওজু করে নিন।"}],
 n:""}};
 var M0=630,SP=450,pc=function(m){return(m-M0)/SP*100};
 var bands=[[715,935,"var(--g2)"],[935,1035,"var(--gold)"],[1035,1080,"var(--br)"]];
