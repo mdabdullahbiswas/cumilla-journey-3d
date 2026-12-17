@@ -282,6 +282,41 @@ header .tabs.open .tab:hover{transform:none}
  header .tabs.open .tab{min-height:52px;font-size:15.5px;padding:12px 16px}
 }
 @media(prefers-reduced-motion:reduce){header .tabs.open{animation:none}.menuBtn span{transition:none}}
+
+/* boarding passes: collapsed summary rows, Edit opens details (2026-12-17) */
+.passCard{padding:0;overflow:hidden}
+.passSum{position:relative;display:flex;align-items:center;gap:11px;padding:13px 14px 13px 18px;
+ background:linear-gradient(120deg,color-mix(in srgb,var(--surf) 88%,var(--gold)),var(--surf) 62%,color-mix(in srgb,var(--surf) 90%,var(--sky)))}
+.passSum:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+ background:linear-gradient(180deg,var(--gold),var(--g2) 60%,var(--g))}
+.passCard.open .passSum{background:linear-gradient(120deg,color-mix(in srgb,var(--surf) 80%,var(--gold)),var(--surf) 70%)}
+.passWho{flex:1;min-width:0}
+.passWho b{display:block;font-size:16.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.passWho small{display:block;color:var(--mute);font-weight:700;font-size:13px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.passChips{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px}
+.passChip{border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:999px;padding:2px 9px;
+ font-size:11.5px;font-weight:800;color:var(--mute);background:color-mix(in srgb,var(--surf) 82%,var(--bg));white-space:nowrap}
+.passEdit{flex:none;min-height:44px;padding:10px 16px;border-radius:999px;cursor:pointer;font:inherit;font-weight:800;font-size:14.5px;
+ color:#4a3600;border:1px solid rgba(217,165,31,.75);
+ background:linear-gradient(100deg,#ffe9a8,var(--gold) 60%,#e3ac1e);
+ box-shadow:0 12px 24px -14px rgba(146,104,0,.85),inset 0 1px 0 #fff8dd;transition:.18s}
+.passEdit:hover{transform:translateY(-1px)}
+.passEdit:active{transform:scale(.96)}
+.passEdit:focus-visible{outline:3px solid rgba(245,196,67,.9);outline-offset:2px}
+.passCard.open .passEdit{color:#ffe9a8;border-color:rgba(245,196,67,.65);
+ background:linear-gradient(100deg,#072b17,#0f5a2e 55%,#1b8a47);box-shadow:0 12px 24px -14px rgba(7,43,23,.9)}
+.passBody{padding:14px;border-top:1.5px dashed color-mix(in srgb,var(--gold) 55%,var(--line));animation:passIn .32s cubic-bezier(.2,.9,.3,1) both}
+@keyframes passIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.passTools{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.passTools span{flex:1;color:var(--mute);font-weight:800;font-size:13px}
+@media(max-width:640px){
+ .passSum{gap:9px;padding:12px 11px 12px 15px}
+ .passSum .num{width:32px;height:32px;font-size:14px}
+ .passWho b{font-size:15.5px}.passWho small{font-size:12.5px}
+ .passEdit{min-height:44px;padding:9px 13px;font-size:14px}
+ .passBody{padding:13px 12px}
+}
+@media(prefers-reduced-motion:reduce){.passBody{animation:none}.passEdit{transition:none}}
 </style>
 </head>
 <body>
@@ -365,7 +400,7 @@ expNameL:"খরচের নাম",expAmtL:"টাকা",expAdd:"＋ যো�
 expSpent:"খরচ হয়েছে",expLeft:"বাজেটের বাকি",expOver:function(n){return "⚠ বাজেটের চেয়ে "+bn(n)+" টাকা বেশি!"},expOk:function(n){return bn(n)+" টাকা বাকি — বাজেটের মধ্যে আছে।"},
 textsT:"নোটিশ",
 passT:"বোর্ডিং পাস",
-passAdd:"＋ নতুন পাস",passDel:"মুছুন",passDup:"কপি",passReal:"✓ রিয়েল করুন",passDemo:"ডেমো",passRealB:"রিয়েল",
+passAdd:"＋ নতুন পাস",passDel:"মুছুন",passDup:"কপি",passReal:"✓ রিয়েল করুন",passDemo:"ডেমো",passRealB:"রিয়েল",passEdit:"✎ এডিট",passClose:"বন্ধ করুন",passOrder:"ক্রম",
 passEmpty:"কোনো পাস নেই।",
 passDelAsk:"এই বোর্ডিং পাসটা মুছে যাবে। নিশ্চিত?",passAdded:"✓ পাস যোগ হয়েছে — সেভ করুন",
 passAdded2:"✓ পাস যোগ হয়েছে — সেভ করুন",passMadeReal:"✓ রিয়েল করা হয়েছে — সেভ করুন",
@@ -405,7 +440,7 @@ expNameL:"Expense name",expAmtL:"Amount ৳",expAdd:"＋ Add",expDel:"Delete",ex
 expSpent:"Spent",expLeft:"Left of budget",expOver:function(n){return "⚠ ৳"+n+" over budget!"},expOk:function(n){return "৳"+n+" left — within budget."},
 textsT:"Notice",
 passT:"Boarding passes",
-passAdd:"＋ New pass",passDel:"Delete",passDup:"Copy",passReal:"✓ Make real",passDemo:"DEMO",passRealB:"REAL",
+passAdd:"＋ New pass",passDel:"Delete",passDup:"Copy",passReal:"✓ Make real",passDemo:"DEMO",passRealB:"REAL",passEdit:"✎ Edit",passClose:"Close",passOrder:"Order",
 passEmpty:"No passes.",
 passDelAsk:"This boarding pass will be deleted. Sure?",passAdded:"✓ Pass added — press Save",
 passAdded2:"✓ Pass added — press Save",passMadeReal:"✓ Made real — press Save",
@@ -430,6 +465,8 @@ syncSaved:"✓ Saved",syncBadPw:"✕ Wrong password — press Save again",
 syncFail:"⚠ Sheet save failed — save again",
 syncOff:"Saved on this phone only",pulled:"☁ Latest settings loaded"}};
 var lang=document.documentElement.lang==="en"?"en":"bn",tab=0,cfg=load(),isDirty=false;
+var openPasses=new Set(); /* boarding passes start collapsed; Edit opens, new pass opens */
+function passKey(p,i){return p&&p.id?String(p.id):"idx"+i}
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var c=JSON.parse(localStorage.getItem(KEY)||"null");
  if(c&&c.train&&c.places)return Object.assign(clone(DEFAULTS),c)}catch(e){}
@@ -760,11 +797,24 @@ function passHtml(x){
  return '<section class="card"><h3>'+x.passT+'</h3>'
  +'<div class="btnRow" style="margin-bottom:16px"><button type="button" class="btn btnGold" data-passadd="1">'+x.passAdd+'</button></div>'
  +(cfg.passes.length?cfg.passes.map(function(p,i){
-   return '<div class="place"><div class="pTop"><span class="num">'+num(i+1)+'</span><b>'
-    +esc((p.fromCode||"?")+" → "+(p.toCode||"?")+(p.seat?" · "+(p.coach?p.coach+"-":"")+p.seat:""))+'</b>'
-    +'<span class="passBadge '+(p.demo?"demo":"real")+'">'+(p.demo?x.passDemo:x.passRealB)+'</span><span class="sp"></span>'
-    +'<button type="button" class="mini" data-passmove="-1" data-i="'+i+'" '+(i===0?"disabled":"")+' aria-label="Up">↑</button>'
-    +'<button type="button" class="mini" data-passmove="1" data-i="'+i+'" '+(i===cfg.passes.length-1?"disabled":"")+' aria-label="Down">↓</button></div>'
+   var open=openPasses.has(passKey(p,i));
+   var who=(lang==="bn"?(p.nameBn||p.name):(p.nameEn||p.name))||"";
+   var route=(p.fromCode||"?")+" \u2192 "+(p.toCode||"?");
+   var seat=p.seat?((p.coach?p.coach+"-":"")+p.seat):"";
+   var chips=[p.date?num(p.date):"",p.dep?num(p.dep):"",p.fare||"",p.tag||""].filter(Boolean);
+   return '<div class="place passCard'+(open?" open":"")+'">'
+    +'<div class="passSum"><span class="num">'+num(i+1)+'</span>'
+    +'<div class="passWho"><b>'+esc(who||route)+'</b>'
+    +'<small>'+esc(who?route+(seat?" \u00b7 "+seat:""):(seat||p.train||""))+'</small>'
+    +'<div class="passChips"><span class="passBadge '+(p.demo?"demo":"real")+'">'+(p.demo?x.passDemo:x.passRealB)+'</span>'
+    +chips.map(function(c){return '<span class="passChip">'+esc(c)+'</span>'}).join("")
+    +'</div></div>'
+    +'<button type="button" class="passEdit" data-passedit="'+i+'" aria-expanded="'+(open?"true":"false")+'" aria-controls="passBody'+i+'">'
+    +(open?x.passClose:x.passEdit)+'</button></div>'
+    +(open?'<div class="passBody" id="passBody'+i+'">'
+    +'<div class="passTools"><span>'+x.passOrder+'</span>'
+    +'<button type="button" class="mini" data-passmove="-1" data-i="'+i+'" '+(i===0?"disabled":"")+' aria-label="Up">\u2191</button>'
+    +'<button type="button" class="mini" data-passmove="1" data-i="'+i+'" '+(i===cfg.passes.length-1?"disabled":"")+' aria-label="Down">\u2193</button></div>'
     +travDatalist()
     +'<datalist id="coachList">'+COACHES.map(function(c){return '<option value="'+esc(c)+'">'}).join("")+'</datalist>'
     +'<datalist id="seatList"><option value="Standing"><option value="স্ট্যান্ডিং">'
@@ -775,7 +825,7 @@ function passHtml(x){
       if(k==="from"||k==="to"){
        var cur=p[k]||"",known=STATIONS.some(function(s){return s[0]===cur});
        return '<label><span>'+x.pf[k]+'</span><select data-pass="'+i+'" data-k="'+k+'" data-station="1">'
-        +(known?"":'<option value="'+esc(cur)+'" selected>'+esc(cur||"—")+'</option>')
+        +(known?"":'<option value="'+esc(cur)+'" selected>'+esc(cur||"\u2014")+'</option>')
         +STATIONS.map(function(s){return '<option value="'+esc(s[0])+'"'+(s[0]===cur?" selected":"")+'>'
           +esc(s[0])+" ("+s[1]+")</option>"}).join("")+'</select></label>'}
       var list=k==="name"?' list="travNames"':k==="coach"?' list="coachList"':k==="seat"?' list="seatList"':k==="cls"?' list="clsList"':"";
@@ -785,7 +835,8 @@ function passHtml(x){
     +(p.demo?'<button type="button" class="btn btnP" data-passreal="'+i+'">'+x.passReal+'</button>':"")
     +'<button type="button" class="btn btnG" data-passdup="'+i+'">'+x.passDup+'</button>'
     +'<button type="button" class="btn btnRed" data-passdel="'+i+'">'+x.passDel+'</button>'
-    +'</div></div>'}).join("")
+    +'</div></div>':"")
+    +'</div>'}).join("")
   :'<p class="expEmpty">'+x.passEmpty+'</p>')
  +'</section>'}
 function newPass(){
@@ -1000,19 +1051,31 @@ document.getElementById("panels").addEventListener("click",function(e){
  var ed=e.target.closest("[data-expdel]");
  if(ed){cfg.expenses.splice(+ed.dataset.expdel,1);markDirty();render();return}
 
+ var pe=e.target.closest("[data-passedit]");
+ if(pe){var ei=+pe.dataset.passedit,ek=passKey(cfg.passes[ei],ei);
+  if(openPasses.has(ek))openPasses.delete(ek);else openPasses.add(ek);
+  render();return}
  if(e.target.closest("[data-passadd]")){
   if(!Array.isArray(cfg.passes))cfg.passes=[];
   var hadDemo=cfg.passes.some(function(p){return p.demo});
   cfg.passes=cfg.passes.filter(function(p){return !p.demo});
-  cfg.passes.push(newPass());markDirty();render();
+  var np=newPass();cfg.passes.push(np);
+  openPasses.add(passKey(np,cfg.passes.length-1));
+  markDirty();render();
+  var nb=document.getElementById("passBody"+(cfg.passes.length-1));
+  if(nb&&nb.parentElement)nb.parentElement.scrollIntoView({behavior:"smooth",block:"start"});
   toast(hadDemo?t().passAdded:t().passAdded2);return}
  var pr=e.target.closest("[data-passreal]");
  if(pr){cfg.passes[+pr.dataset.passreal].demo=false;markDirty();render();toast(t().passMadeReal);return}
  var pd=e.target.closest("[data-passdel]");
- if(pd){if(confirm(t().passDelAsk)){cfg.passes.splice(+pd.dataset.passdel,1);markDirty();render()}return}
+ if(pd){if(confirm(t().passDelAsk)){var di=+pd.dataset.passdel;
+   openPasses.delete(passKey(cfg.passes[di],di));
+   cfg.passes.splice(di,1);markDirty();render()}return}
  var pu=e.target.closest("[data-passdup]");
  if(pu){var cp=clone(cfg.passes[+pu.dataset.passdup]);cp.id="p"+Date.now();cp.demo=false;
-  cfg.passes.splice(+pu.dataset.passdup+1,0,cp);markDirty();render();return}
+  cfg.passes.splice(+pu.dataset.passdup+1,0,cp);
+  openPasses.add(passKey(cp,+pu.dataset.passdup+1));
+  markDirty();render();return}
  var pm=e.target.closest("[data-passmove]");
  if(pm){var pi=+pm.dataset.i,pj=pi+(+pm.dataset.passmove);
   var pt=cfg.passes[pi];cfg.passes[pi]=cfg.passes[pj];cfg.passes[pj]=pt;
