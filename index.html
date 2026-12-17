@@ -409,13 +409,13 @@ var CFG=window.CUMILLA_CFG||{};
 var last="";
 var T={en:{h:"Trip accounts",
  travellers:"Travellers",collected:"Total collected",spent:"Total spent",balance:"Balance in hand",minus:"Minus — more spent than collected",
- whoPaid:"Who paid how much",paidIn:"Paid in total",dep:"Deposited",own:"Paid from own pocket",expenses:"Expenses",payments:"Payments received",
+ whoPaid:"Who paid how much",paidIn:"Paid in total",dep:"Deposited",own:"Paid from own pocket",expenses:"Expenses",
  by:"by",fund:"From the fund",autoPass:"Boarding pass fare (auto)",shareEach:"Share each",settlement:"Final settlement — trip completed",
  refund:"Gets back ",owes:"Owes ",settled:"Settled",completed:"✓ Trip completed",notYet:"Accounts are live. Final who-owes / who-gets-back shows when the trip is marked completed.",
  empty:"Travellers, payments and expenses added in the admin panel will show here live for everyone."},
 bn:{h:"ভ্রমণের হিসাব",
  travellers:"যাত্রী",collected:"মোট জমা",spent:"মোট খরচ",balance:"হাতে আছে",minus:"মাইনাস — জমার চেয়ে খরচ বেশি",
- whoPaid:"কে কত টাকা দিয়েছেন",paidIn:"মোট দিয়েছেন",dep:"জমা",own:"নিজের পকেট থেকে",expenses:"কোথায় কত খরচ",payments:"কার কাছ থেকে কখন টাকা এসেছে",
+ whoPaid:"কে কত টাকা দিয়েছেন",paidIn:"মোট দিয়েছেন",dep:"জমা",own:"নিজের পকেট থেকে",expenses:"কোথায় কত খরচ",
  by:"খরচ করেছেন",fund:"ফান্ড থেকে",autoPass:"বোর্ডিং পাসের ভাড়া (অটো)",shareEach:"জনপ্রতি ভাগ",settlement:"শেষ হিসাব — ভ্রমণ সম্পন্ন",
  refund:"ফেরত পাবেন ",owes:"দিতে হবে ",settled:"মেটানো",completed:"✓ ভ্রমণ সম্পন্ন",notYet:"হিসাব লাইভ চলছে। কে কত দেবেন আর কে কত ফেরত পাবেন — ভ্রমণ সম্পন্ন হলেই শেষ হিসাব দেখাবে।",
  empty:"অ্যাডমিন প্যানেলে যাত্রী, জমা আর খরচ যোগ করলেই এখানে সবার জন্য লাইভ দেখাবে।"}};
@@ -509,12 +509,6 @@ function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=fu
    var title=x.auto?t.autoPass+" · "+esc((x.pass.fromCode||"")+" → "+(x.pass.toCode||"")):esc(dispV(x,"title",b)||x.title);
    return'<li><span>'+title+'<small>'+(x.by?t.by+': '+esc(dispV(x,"by",b)):t.fund)
     +(x.own?' · '+t.own:'')+(x.at?' · '+when(x.at,b):'')+'</small></span><em class="bgx-dots"></em><b>'+fm(x.amt,b)+'</b></li>'}).join("")+'</ul>';
- }
- if(c.pays.length){
-  var py=c.pays.slice().sort(function(a,b2){return String(b2.at).localeCompare(String(a.at))});
-  h+='<details class="bgx-det"><summary>'+t.payments+' ('+(b?dg(py.length):py.length)+')</summary><ul class="bgx-li">'
-   +py.map(function(x){return'<li><span>'+esc(dispV(x,"name",b)||"—")+(x.at?'<small>'+when(x.at,b)+'</small>':'')
-     +'</span><em class="bgx-dots"></em><b>+'+fm(amt(x.amt),b)+'</b></li>'}).join("")+'</ul></details>';
  }
  L.innerHTML=h}
 draw();
