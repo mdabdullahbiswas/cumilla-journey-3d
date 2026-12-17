@@ -356,9 +356,7 @@ header .tabs.open .tab:hover{transform:none}
 .ledHeadIco{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:20px;
  background:linear-gradient(145deg,#0a3d22,#1b8a47);border:1px solid rgba(245,196,67,.65);
  box-shadow:0 12px 24px -14px rgba(10,61,34,.85),inset 0 1px 0 rgba(255,233,168,.4)}
-.ledCount{flex:none;min-width:34px;height:34px;padding:0 10px;border-radius:999px;display:grid;place-items:center;
- font-weight:900;color:#4a3600;background:linear-gradient(100deg,#ffe9a8,var(--gold));
- border:1px solid rgba(217,165,31,.7);box-shadow:inset 0 1px 0 #fff8dd}
+/* count badges removed (2026-12-18): no gold count circles beside headings */
 .ledHero{background:radial-gradient(520px 220px at 100% -60px,rgba(245,196,67,.28),transparent 65%),
  linear-gradient(165deg,color-mix(in srgb,var(--surf) 90%,var(--gold)),var(--surf) 58%)}
 .ledSum{grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
@@ -479,7 +477,6 @@ html[data-theme=dark] .ledChip{color:#ffe9a8}
 .ledSub:before{content:"";flex:none;width:26px;height:4px;border-radius:99px;
  background:linear-gradient(90deg,var(--gold),var(--g2))}
 .ledSub h4{margin:0;flex:1;min-width:0;font-size:17px;color:var(--g)}
-.ledSub .ledCount{min-width:30px;height:30px;font-size:14px}
 .memCard{align-items:flex-start}
 .memTop{display:flex;align-items:center;gap:8px;min-width:0}
 .memTop input{flex:1;min-width:0}
@@ -621,9 +618,6 @@ html[data-theme=dark] .memPaidTxt{color:#ffe9a8}
 /* packing item editor (2026-12-18): premium rows instead of textarea */
 .packHead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .packHead h3{flex:1;margin:0}
-.packCount{flex:none;font-size:12.5px;font-weight:900;color:#5a4300;
- background:linear-gradient(100deg,#ffe9a8,var(--gold));border:1px solid rgba(217,165,31,.55);
- border-radius:999px;padding:5px 13px;box-shadow:0 8px 18px -12px rgba(217,165,31,.9)}
 .packSub{color:var(--mute);font-weight:650;font-size:13.5px;margin:0 0 14px}
 .packList{display:flex;flex-direction:column;gap:10px}
 .packRow{display:flex;align-items:center;gap:9px;padding:10px 10px 10px 13px;
@@ -741,7 +735,7 @@ outDep:"প্রভাতী ছাড়বে (ঢাকা)",outArr:"কু�
 deadline:"ধর্মসাগর ছাড়ার ডেডলাইন",delayT:"দেরি (মিনিট)",
 onTime:"সময়মতো",placesT:"যাত্রাপথ",
 nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"থাকার সময় (মিনিট)",travel:"যেতে সময় (মিনিট)",skipAt:"দেরিতে বাদ (মিনিট)",
-fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"রুট ও পিনের রঙ",internal:"ভেতরের স্টপ",prayerT:"নামাজের সময়",packT:"প্যাকিং",packLine:"বাংলায় লিখুন — ইংরেজি নিজে থেকে হবে",packAdd:"＋ নতুন আইটেম যোগ করুন",packPh:"আইটেমের নাম",packEmpty:"কোনো আইটেম নেই।",packDel:"মুছুন",packUp:"উপরে নিন",packDown:"নিচে নিন",packCount:function(n){return bn(n)+"টি আইটেম"},routeT:"রুট ও মানচিত্র",
+fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"রুট ও পিনের রঙ",internal:"ভেতরের স্টপ",prayerT:"নামাজের সময়",packT:"প্যাকিং",packLine:"বাংলায় লিখুন — ইংরেজি নিজে থেকে হবে",packAdd:"＋ নতুন আইটেম যোগ করুন",packPh:"আইটেমের নাম",packEmpty:"কোনো আইটেম নেই।",packDel:"মুছুন",packUp:"উপরে নিন",packDown:"নিচে নিন",routeT:"রুট ও মানচিত্র",
 items:"বাজেটের ভাগ",quick:"দ্রুত খরচ বাটন",sum:"ভাগগুলোর যোগফল",
 expT:"খরচ হিসাব",
 expNameL:"খরচের নাম",expAmtL:"টাকা",expAdd:"＋ যোগ করুন",expDel:"মুছুন",expEmpty:"কোনো খরচ নেই।",
@@ -782,7 +776,7 @@ outDep:"Provati departs (Dhaka)",outArr:"Arrives Cumilla",retDep:"Godhuli depart
 deadline:"Leave Dharmasagar deadline",delayT:"Delay (minutes)",
 onTime:"On time",placesT:"Journey",
 nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"Stay (minutes)",travel:"Travel (minutes)",skipAt:"Skip when late (min)",
-fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"Route & pin colour",internal:"Internal stop",prayerT:"Prayer times",packT:"Packing",packLine:"Type in Bangla — English fills itself",packAdd:"＋ Add new item",packPh:"Item name (Bangla)",packEmpty:"No items yet.",packDel:"Delete",packUp:"Move up",packDown:"Move down",packCount:function(n){return n+(n===1?" item":" items")},routeT:"Route & map",
+fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"Route & pin colour",internal:"Internal stop",prayerT:"Prayer times",packT:"Packing",packLine:"Type in Bangla — English fills itself",packAdd:"＋ Add new item",packPh:"Item name (Bangla)",packEmpty:"No items yet.",packDel:"Delete",packUp:"Move up",packDown:"Move down",routeT:"Route & map",
 items:"Budget breakdown",quick:"Quick expense buttons",sum:"Breakdown total",
 expT:"Expense tracker",
 expNameL:"Expense name",expAmtL:"Amount ৳",expAdd:"＋ Add",expDel:"Delete",expEmpty:"No expenses.",
@@ -1032,8 +1026,7 @@ function paintPackEn(){
  els.forEach(function(el){
   var i=+el.dataset.packen;
   el.textContent=(rows[i]&&rows[i].trim()&&en[k])?("EN · "+en[k++]):""});
- var c=document.getElementById("packCount");
- if(c)c.textContent=t().packCount(rows.filter(function(l){return l.trim()}).length)}
+}
 function packHtml(x){
  var rows=packRows(),en=packEnLines(),k=0;
  var body=rows.length?rows.map(function(l,i){
@@ -1048,8 +1041,7 @@ function packHtml(x){
    +'<button type="button" class="packBtn del" data-packdel="'+i+'" aria-label="'+esc(x.packDel)+'">✕</button>'
    +'</div></div>'}).join("")
   :'<p class="packEmpty">'+x.packEmpty+'</p>';
- return '<section class="card"><div class="packHead"><h3>'+x.packT+'</h3>'
-  +'<span class="packCount" id="packCount">'+x.packCount(rows.filter(function(l){return l.trim()}).length)+'</span></div>'
+ return '<section class="card"><div class="packHead"><h3>'+x.packT+'</h3></div>'
   +'<p class="packSub">'+x.packLine+'</p>'
   +'<div class="packList">'+body+'</div>'
   +'<button type="button" class="packAdd" data-packadd>'+x.packAdd+'</button></section>'}
@@ -1219,12 +1211,10 @@ function setMemberPaid(key,target){
  markDirty();return true}
 function ledgerHtml(x){
  normCfg();var c=ledgerCalc();
- function head(icon,title,count){
-  return '<div class="ledHead"><span class="ledHeadIco">'+icon+'</span><h3>'+title+'</h3>'
-   +(count!=null?'<span class="ledCount">'+num(count)+'</span>':"")+'</div>'}
- function sub(title,count){
-  return '<div class="ledSub"><h4>'+title+'</h4>'
-   +(count!=null?'<span class="ledCount">'+num(count)+'</span>':"")+'</div>'}
+ function head(icon,title){
+  return '<div class="ledHead"><span class="ledHeadIco">'+icon+'</span><h3>'+title+'</h3></div>'}
+ function sub(title){
+  return '<div class="ledSub"><h4>'+title+'</h4></div>'}
  function photoBtn(key,photo,name){
   return '<button type="button" class="photoBtn'+(photo?" has":"")+'" data-photo="'+esc(key)
    +'" aria-label="'+esc((photo?x.photoChange:x.photoAdd)+" · "+name)+'">'
@@ -1235,7 +1225,7 @@ function ledgerHtml(x){
  var h=travDatalist()
  +'<input type="file" id="photoFile" accept="image/*" hidden>'
  /* one card: summary, expenses, members, add member, settlement toggle */
- +'<section class="card ledCard ledHero">'+head("👥",x.ledT,c.trav.length)
+ +'<section class="card ledCard ledHero">'+head("👥",x.ledT)
  +'<div class="ledSum">'
  +'<div class="ledBal"><small>'+x.sumBal+'</small><b class="'+(c.balance<0?"neg":"")+'">'+money(c.balance)
  +(c.balance<0?' <em>'+x.sumMinus+'</em>':"")+'</b></div>'
@@ -1244,7 +1234,7 @@ function ledgerHtml(x){
  +'<div><small>'+x.sumSpent+'</small><b>'+money(c.totalExp)+'</b></div>'
  +'<div><small>'+x.sumShare+'</small><b>'+money(c.share)+'</b></div></div>';
  /* expenses first (above travellers) */
- var expensesHtml=sub("🧾 "+x.exT2,c.exps.length)
+ var expensesHtml=sub("🧾 "+x.exT2)
  +'<form class="ledForm wrap" id="expForm2">'
  +'<label class="grow"><span>'+x.exTitle+'</span>'
  +'<input type="text" id="exTitle" maxlength="50" autocomplete="off"></label>'
@@ -1259,7 +1249,7 @@ function ledgerHtml(x){
    +'<button type="button" class="expDel" data-expdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")+'</div>'
   :(passExpenses().length?"":'<p class="expEmpty">'+x.exEmpty2+'</p>'));
  /* members collapsed: photo, name, amount, Edit — details inside Edit */
- var membersHtml=sub("🧑‍🤝‍🧑 "+x.travT,c.trav.length)
+ var membersHtml=sub("🧑‍🤝‍🧑 "+x.travT)
  +(c.rows.length?'<div class="memList">'+c.rows.map(function(r,mi){
    var person=null;
    c.all.forEach(function(a){if(a.key===r.key)person=a});
