@@ -303,6 +303,8 @@ setInterval(function(){clockMin=dhakaNow().min;render()},30000);
 /* map */
 var map=null,markers=[],LF=window.L,mapWanted=false,mapLoading=false,routeLine=null;
 var PIN_COLORS=["#c9961e","#1b8a47","#0f8b8d","#3a7ca5","#5a67b8","#7c5cbf","#9b4d8f","#bf4e6d","#c96a3b","#7d942e","#0f5a2e"];
+(function(){var ids=["war","rani","uni","shalban","museum","nab","rupban","itakhola","dharma"];
+ (_cfg.places||[]).forEach(function(p){var i=ids.indexOf(p.id);if(i>=0&&p.color)PIN_COLORS[i+1]=p.color})})();
 function mapPlaces(){return PLACES.filter(function(p){return p.id!=="lunch"&&p.id!=="asr"})}
 /* road-following dotted line: OSRM driving route per leg, straight line per leg if it fails */
 function osrmLeg(a,b){
@@ -389,8 +391,9 @@ function renderMapLabels(){
   var leg=p.id==="station"?(bnL?"ট্রেনে পৌঁছানো":"Arrive by train")
     :p.id==="uni"?(bnL?"প্রায় ৮ কিমি · সিএনজি":"≈8 km · CNG")
     :(s?(bnL?s.legBn:s.legEn):(bnL?p.kmBn:p.kmEn))||"";
-  var fare=FARE[p.id]?(bnL?FARE[p.id][1]:FARE[p.id][0]):"";
-  return '<button type="button" class="routeRow'+(s&&s.skipped?" skipped":"")+'" data-i="'+i+'"><i>'+(i===0?"◆":num(i))+'</i><span class="rrMain"><b>'+p[lang()]+'</b><small>'+leg+'</small></span><span class="rrSide"><span class="rrTime">'+time+'</span>'+(fare?'<em class="rrFare">'+fare+'</em>':"")+"</span></button>"}).join("");
+  var _cp=(_cfg.places||[]).filter(function(x){return x.id===p.id})[0]||{};
+  var fare=(_cp.routeFareBn||_cp.routeFareEn)?(bnL?(_cp.routeFareBn||_cp.routeFareEn):(_cp.routeFareEn||_cp.routeFareBn)).replace(/^ভাড়া জনপ্রতি\s*/,"").replace(/^Fare\s*/i,""):(FARE[p.id]?(bnL?FARE[p.id][1]:FARE[p.id][0]):"");
+  return '<button type="button" class="routeRow'+(s&&s.skipped?" skipped":"")+'" style="--rc:'+PIN_COLORS[i%PIN_COLORS.length]+'" data-i="'+i+'"><i>'+(i===0?"◆":num(i))+'</i><span class="rrMain"><b>'+p[lang()]+'</b><small>'+leg+'</small></span><span class="rrSide"><span class="rrTime">'+time+'</span>'+(fare?'<em class="rrFare">'+fare+'</em>':"")+"</span></button>"}).join("");
  markers.forEach(function(mk,i){var p=mapPlaces()[i],s=sched[p.id];
   var time=p.id==="station"?fmt(ARR+delay):s?(s.skipped?"✕ "+t.skip:fmt(s.start)+" – "+fmt(s.end)):"";
   mk.bindPopup("<b>"+p[lang()]+"</b><br>"+time)})}
@@ -437,6 +440,19 @@ cols:[{n:"যোহর",t:"≈ সকাল ১১:৫৫",w:"আসর শু�
 {n:"আসর",tag:"ট্রেনের আগে",hot:1,t:"≈ বিকেল ৩:৩৫",w:"সূর্যাস্ত পর্যন্ত, ≈ বিকেল ৫:১৫",p:"<b>পরিকল্পনা: </b>বিকেল ৩:৪০, ইটাখোলার পর। ⚠️ ধর্মসাগর থেকে ৪:৫০-এ রওনা।"},
 {n:"মাগরিব",t:"≈ বিকেল ৫:১৬",w:"সূর্যাস্তের সঙ্গে শুরু",p:"<b>পরিকল্পনা: </b>কুমিল্লা স্টেশনে — আগে ওজু করে নিন।"}],
 n:""}};
+try{var _pr=(window.CUMILLA_CFG||{}).prayer;if(_pr){
+ T.bn.cols[0].t=_pr.zuhrBn||T.bn.cols[0].t;T.en.cols[0].t=_pr.zuhrEn||T.en.cols[0].t;
+ T.bn.cols[1].t=_pr.asrBn||T.bn.cols[1].t;T.en.cols[1].t=_pr.asrEn||T.en.cols[1].t;
+ T.bn.cols[2].t=_pr.maghribBn||T.bn.cols[2].t;T.en.cols[2].t=_pr.maghribEn||T.en.cols[2].t;
+ if(_pr.zuhrPlanBn)T.bn.cols[0].p="<b>পরিকল্পনা: </b>"+_pr.zuhrPlanBn;
+ if(_pr.zuhrPlanEn)T.en.cols[0].p="<b>Plan: </b>"+_pr.zuhrPlanEn;
+ if(_pr.asrPlanBn)T.bn.cols[1].p="<b>পরিকল্পনা: </b>"+_pr.asrPlanBn;
+ if(_pr.asrPlanEn)T.en.cols[1].p="<b>Plan: </b>"+_pr.asrPlanEn;
+ if(_pr.maghribPlanBn)T.bn.cols[2].p="<b>পরিকল্পনা: </b>"+_pr.maghribPlanBn;
+ if(_pr.maghribPlanEn)T.en.cols[2].p="<b>Plan: </b>"+_pr.maghribPlanEn;
+ T.bn.leg=["যোহর "+String(T.bn.cols[0].t).replace("≈ ",""),"আসর "+String(T.bn.cols[1].t).replace("≈ ",""),"মাগরিব "+String(T.bn.cols[2].t).replace("≈ ","")];
+ T.en.leg=["Zuhr "+String(T.en.cols[0].t).replace("≈ ",""),"Asr "+String(T.en.cols[1].t).replace("≈ ",""),"Maghrib "+String(T.en.cols[2].t).replace("≈ ","")];
+}}catch(e){}
 var M0=630,SP=450,pc=function(m){return(m-M0)/SP*100};
 var bands=[[715,935,"var(--g2)"],[935,1035,"var(--gold)"],[1035,1080,"var(--br)"]];
 var bar=P.querySelector(".pt-bar"),bd=bar.querySelector(".bands");
@@ -660,6 +676,24 @@ stops:[
 out:[["কমলাপুর","সকাল ৭:৪৫"],["বিমানবন্দর স্টেশন","সকাল ৮:১২"],["নরসিংদী","সকাল ৮:৫১"],["ভৈরব বাজার","সকাল ৯:১৬"],["ব্রাহ্মণবাড়িয়া","সকাল ৯:৪০"],["আখাউড়া","সকাল ১০:০৫"],["কসবা","সকাল ১০:২১"],["কুমিল্লা","সকাল ১০:৫১"]],
 back:[["কুমিল্লা","বিকেল ৫:২৯"],["আখাউড়া","সন্ধ্যা ৬:২৩"],["ব্রাহ্মণবাড়িয়া","সন্ধ্যা ৬:৪৫"],["ভৈরব বাজার","সন্ধ্যা ৭:০৮"],["নরসিংদী","সন্ধ্যা ৭:৩৮"],["বিমানবন্দর স্টেশন","রাত ৮:১৮"],["ঢাকা","রাত ৮:৪৫"]],
 pack:["টিকিট","পাওয়ারব্যাংক","পানির বোতল","হালকা শীতের কাপড়","টিস্যু","এনআইডি বা পরিচয়পত্র","খুচরা নোটে নগদ টাকা","হাঁটার আরামদায়ক জুতো","হালকা শুকনো খাবার","নিজের প্রয়োজনীয় ওষুধ","টুপি বা সানগ্লাস","কুয়াশা-ধুলোর জন্য মাফলার বা মাস্ক","জায়নামাজ"],pkg:[["জরুরি জিনিস",[0,5,6,1,12]],["পোশাক ও হাঁটা",[3,7,10,11]],["খাবার ও স্বাস্থ্য",[2,8,9,4]]],cur:" টাকা",ret:"ঢাকা ফেরা রাত ৮:৪৫"}};
+try{var _ac=window.CUMILLA_CFG||{},_ids=["war","rani","uni","shalban","museum","nab","rupban","itakhola","dharma"];
+ (_ac.places||[]).forEach(function(p){var i=_ids.indexOf(p.id);if(i<0)return;
+  [["bn","n","bn"],["en","n","en"]].forEach(function(m){});
+  if(p.bn)D.bn.stops[i].n=p.bn;if(p.en)D.en.stops[i].n=p.en;
+  if(p.howBn)D.bn.stops[i].h=p.howBn;if(p.howEn)D.en.stops[i].h=p.howEn;
+  if(p.routeFareBn)D.bn.stops[i].r=p.routeFareBn;if(p.routeFareEn)D.en.stops[i].r=p.routeFareEn;
+  if(p.descBn)D.bn.stops[i].d=p.descBn;if(p.descEn)D.en.stops[i].d=p.descEn;
+  if(p.entryBn)D.bn.stops[i].f=p.entryBn;if(p.entryEn)D.en.stops[i].f=p.entryEn;
+  if(p.warnBn&&D.bn.stops[i].a)D.bn.stops[i].a[2]=p.warnBn;
+  if(p.warnEn&&D.en.stops[i].a)D.en.stops[i].a[2]=p.warnEn;
+  var hk=D.bn.stops[i].i;if(p.histBn||p.histEn){window.__histOverride=window.__histOverride||{};window.__histOverride[hk]={bn:p.histBn,en:p.histEn}}});
+ if(_ac.texts){if(_ac.texts.leadBn)D.bn.lead=_ac.texts.leadBn;if(_ac.texts.leadEn)D.en.lead=_ac.texts.leadEn}
+ if(_ac.budgetTotal){D.bn.chips[1][1]=String(_ac.budgetTotal).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})+" টাকা (খাবার বাদে)";D.en.chips[1][1]="৳"+_ac.budgetTotal+" (excl. food)"}
+ if(_ac.packingBn){var _pb=_ac.packingBn.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean);
+  if(_pb.length){D.bn.pack=_pb;D.bn.pkg=[["জরুরি জিনিস",_pb.map(function(_,i){return i})]]}}
+ if(_ac.packingEn){var _pe=_ac.packingEn.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean);
+  if(_pe.length){D.en.pack=_pe;D.en.pkg=[["Essentials",_pe.map(function(_,i){return i})]]}}
+}catch(e){}
 var lang=document.documentElement.lang==="bn"?"bn":"en",$=function(i){return document.getElementById(i)},chk={};
 var MQ={s:"Shalban Vihara, Cumilla, Bangladesh",m:"Mainamati Museum, Cumilla, Bangladesh",r:"Rupban Mura, Cumilla, Bangladesh",w:"Mainamati War Cemetery, Cumilla, Bangladesh",p:"Rani Mainamati Palace, Cumilla, Bangladesh",d:"Dharmasagar, Cumilla, Bangladesh",n:"Nab Shalban Vihara, Kotbari, Cumilla, Bangladesh",i2:"Itakhola Mura, Kotbari, Cumilla, Bangladesh",u:"Comilla University, Kotbari, Cumilla, Bangladesh"},ST_Q="Cumilla Railway Station, Bangladesh",KM_Q="Kamalapur Railway Station, Dhaka, Bangladesh";
 var PIN='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',ARW='<svg class="arw" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg>';
@@ -871,7 +905,7 @@ var ppIdx=-1,ppLast=null;
 function ppEsc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function ppBuild(i){
  var t=D[lang],s=t.stops[i],L=PPL[lang];if(!s)return;
- var hist=(HIST[s.i]||{})[lang]||s.d;
+ var hist=((window.__histOverride||{})[s.i]||{})[lang]||(HIST[s.i]||{})[lang]||s.d;
  var rows=[[L.time,s.m.join(" · ")],[L.how,s.h]];
  if(s.r)rows.push([L.fare,s.r]);
  rows.push([L.entry,s.f]);
@@ -1128,6 +1162,19 @@ var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 (function(){
 var P=document.getElementById("ptP");if(!P)return;
 var D=document.createElement("div");D.className="pt-dial";D.setAttribute("aria-hidden","true");P.insertBefore(D,P.firstChild);
+try{var _pr=(window.CUMILLA_CFG||{}).prayer;if(_pr){
+ T.bn.cols[0].t=_pr.zuhrBn||T.bn.cols[0].t;T.en.cols[0].t=_pr.zuhrEn||T.en.cols[0].t;
+ T.bn.cols[1].t=_pr.asrBn||T.bn.cols[1].t;T.en.cols[1].t=_pr.asrEn||T.en.cols[1].t;
+ T.bn.cols[2].t=_pr.maghribBn||T.bn.cols[2].t;T.en.cols[2].t=_pr.maghribEn||T.en.cols[2].t;
+ if(_pr.zuhrPlanBn)T.bn.cols[0].p="<b>পরিকল্পনা: </b>"+_pr.zuhrPlanBn;
+ if(_pr.zuhrPlanEn)T.en.cols[0].p="<b>Plan: </b>"+_pr.zuhrPlanEn;
+ if(_pr.asrPlanBn)T.bn.cols[1].p="<b>পরিকল্পনা: </b>"+_pr.asrPlanBn;
+ if(_pr.asrPlanEn)T.en.cols[1].p="<b>Plan: </b>"+_pr.asrPlanEn;
+ if(_pr.maghribPlanBn)T.bn.cols[2].p="<b>পরিকল্পনা: </b>"+_pr.maghribPlanBn;
+ if(_pr.maghribPlanEn)T.en.cols[2].p="<b>Plan: </b>"+_pr.maghribPlanEn;
+ T.bn.leg=["যোহর "+String(T.bn.cols[0].t).replace("≈ ",""),"আসর "+String(T.bn.cols[1].t).replace("≈ ",""),"মাগরিব "+String(T.bn.cols[2].t).replace("≈ ","")];
+ T.en.leg=["Zuhr "+String(T.en.cols[0].t).replace("≈ ",""),"Asr "+String(T.en.cols[1].t).replace("≈ ",""),"Maghrib "+String(T.en.cols[2].t).replace("≈ ","")];
+}}catch(e){}
 var M0=630,SP=450,CX=400,CY=310,R=270,W=800,H=340;
 function pt(m,r){var a=Math.PI*(1-(m-M0)/SP);return[CX+r*Math.cos(a),CY-r*Math.sin(a)]}
 function at(x,y){return"left:"+(x/W*100).toFixed(2)+"%;top:"+(y/H*100).toFixed(2)+"%"}
