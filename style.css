@@ -2436,3 +2436,9 @@ html[lang=bn] #placePop .ppHist{font-size:16.5px;line-height:1.85}
  #bgSec .bgx-mm li{grid-template-columns:50px 1fr auto}
  #bgSec .bgx-av{width:50px;height:50px}
 }
+
+/* ===== numbering badges removed (2026-12-18): journey/route/map ===== */
+#stops .sign{padding-left:16px}
+.mapPin{width:20px;height:20px;border-width:3px}
+.fbPin{width:22px;height:22px;border-width:3px}
+@media(max-width:720px){#stops .sign{padding-left:14px}.fbPin{width:24px;height:24px}}
