@@ -301,19 +301,55 @@ function render(){
  applyJourney();renderMapLabels()}
 setInterval(function(){clockMin=dhakaNow().min;render()},30000);
 /* map */
-var map=null,markers=[],LF=window.L,mapWanted=false,mapLoading=false;
+var map=null,markers=[],LF=window.L,mapWanted=false,mapLoading=false,routeLine=null;
 var PIN_COLORS=["#c9961e","#1b8a47","#0f8b8d","#3a7ca5","#5a67b8","#7c5cbf","#9b4d8f","#bf4e6d","#c96a3b","#7d942e","#0f5a2e"];
 function mapPlaces(){return PLACES.filter(function(p){return p.id!=="lunch"&&p.id!=="asr"})}
+/* road-following dotted line: OSRM driving route per leg, straight line per leg if it fails */
+function osrmLeg(a,b){
+ if(!window.fetch||!window.Promise)return Promise.resolve(null);
+ var url="https://router.project-osrm.org/route/v1/driving/"+a.lng+","+a.lat+";"+b.lng+","+b.lat+"?overview=full&geometries=geojson";
+ var ctl=("AbortController"in window)?new AbortController():null;
+ var timer=ctl?setTimeout(function(){ctl.abort()},9000):null;
+ return fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(r){
+  if(timer)clearTimeout(timer);if(!r.ok)throw new Error("osrm");return r.json()})
+ .then(function(j){
+  var c=j&&j.routes&&j.routes[0]&&j.routes[0].geometry&&j.routes[0].geometry.coordinates;
+  if(!c||c.length<2)return null;
+  var pts=c.map(function(x){return[x[1],x[0]]});
+  return[[a.lat,a.lng]].concat(pts,[[b.lat,b.lng]])})
+ .catch(function(){if(timer)clearTimeout(timer);return null})}
+function roadLegs(places){
+ var key="osrmRoute:"+places.map(function(p){return p.lat+","+p.lng}).join(";");
+ try{var hit=localStorage.getItem(key);if(hit){var legs=JSON.parse(hit);
+  if(legs&&legs.length===places.length-1)return Promise.resolve(legs)}}catch(e){}
+ var jobs=[];
+ for(var i=0;i<places.length-1;i++)(function(a,b){
+  jobs.push(osrmLeg(a,b).then(function(c){return c||[[a.lat,a.lng],[b.lat,b.lng]]}))})(places[i],places[i+1]);
+ return Promise.all(jobs).then(function(legs){
+  var road=legs.some(function(c){return c.length>2});
+  if(road)try{localStorage.setItem(key,JSON.stringify(legs.map(function(c){
+   return c.map(function(p){return[Math.round(p[0]*1e5)/1e5,Math.round(p[1]*1e5)/1e5]})})))}catch(e){}
+  return legs})}
 function fallbackMap(){
  var el=document.getElementById("routeMap");if(el.dataset.fb)return;el.dataset.fb="1";
  var pts=mapPlaces(),lats=pts.map(function(p){return p.lat}),lngs=pts.map(function(p){return p.lng});
  var la0=Math.min.apply(null,lats),la1=Math.max.apply(null,lats),ln0=Math.min.apply(null,lngs),ln1=Math.max.apply(null,lngs);
+ var padLa=(la1-la0)*.12,padLn=(ln1-ln0)*.12;la0-=padLa;la1+=padLa;ln0-=padLn;ln1+=padLn;
  var OFF={station:[-4,-5],dharma:[2,4],return:[5,-6],uni:[7,2],shalban:[-6,-1],museum:[5,0],nab:[6,-4],rupban:[-6,-3],itakhola:[3,-7]};
- function xy(p){var o=OFF[p.id]||[0,0];return[8+(p.lng-ln0)/(ln1-ln0)*84+o[0],92-(p.lat-la0)/(la1-la0)*84+o[1]]}
+ function xyLL(lat,lng){return[8+(lng-ln0)/(ln1-ln0)*84,92-(lat-la0)/(la1-la0)*84]}
+ function xy(p){var o=OFF[p.id]||[0,0],c=xyLL(p.lat,p.lng);return[c[0]+o[0],c[1]+o[1]]}
  var line=pts.map(function(p){var c=xy(p);return c[0]+","+c[1]}).join(" ");
- el.innerHTML='<svg class="fbSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+line+'" fill="none" stroke="#0f5a2e" stroke-width="1.1" stroke-dasharray="2.4 2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
+ el.innerHTML='<svg class="fbSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="fbLine" points="'+line+'" fill="none" stroke="#0f5a2e" stroke-width="1.1" stroke-dasharray="2.4 2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
  +pts.map(function(p,i){var c=xy(p);return '<button type="button" class="fbPin'+(i===0||i===pts.length-1?" end":"")+'" data-i="'+i+'" style="left:'+c[0]+'%;top:'+c[1]+'%;--rc:'+PIN_COLORS[i%PIN_COLORS.length]+'" aria-label="'+p[lang()]+'">'+(i===0?"◆":i)+"</button>"}).join("");
- el.addEventListener("click",function(e){var b=e.target.closest(".fbPin");if(b)showPin(+b.dataset.i)})}
+ el.addEventListener("click",function(e){var b=e.target.closest(".fbPin");if(b)showPin(+b.dataset.i)});
+ roadLegs(pts).then(function(legs){
+  var el2=document.getElementById("fbLine");if(!el2)return;
+  var out=[];
+  legs.forEach(function(c,i){c.forEach(function(p,j){
+   var xy2=j===0?xy(pts[i]):j===c.length-1?xy(pts[i+1]):xyLL(p[0],p[1]);
+   if(out.length&&j===0)return;
+   out.push(Math.max(0,Math.min(100,xy2[0])).toFixed(2)+","+Math.max(0,Math.min(100,xy2[1])).toFixed(2))})});
+  if(out.length>1)el2.setAttribute("points",out.join(" "))})}
 function showPin(i){var p=mapPlaces()[i],sched={};schedule.forEach(function(x){sched[x.id]=x});
  var s=sched[p.id],time=p.id==="station"?fmt(ARR+delay):s?(s.skipped?"✕ "+T[lang()].skip:fmt(s.start)+" – "+fmt(s.end)):"";
  document.getElementById("mapInfo").textContent=(i===0?"◆":num(i))+" · "+p[lang()]+" · "+time;
@@ -329,9 +365,14 @@ function initMap(){
   sc.onerror=function(){mapLoading=false;fallbackMap()};
   document.head.appendChild(sc);return}
  map=LF.map("routeMap",{scrollWheelZoom:false});
- LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(map);
- var pts=mapPlaces().map(function(p){return[p.lat,p.lng]});
- LF.polyline(pts,{color:"#0f5a2e",weight:4,opacity:.85,dashArray:"2 8",lineCap:"round"}).addTo(map);
+ LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors · Routing OSRM",maxZoom:18}).addTo(map);
+ var places=mapPlaces(),pts=places.map(function(p){return[p.lat,p.lng]});
+ routeLine=LF.polyline(pts,{color:"#0f5a2e",weight:4,opacity:.85,dashArray:"2 8",lineCap:"round"}).addTo(map);
+ roadLegs(places).then(function(legs){
+  if(!routeLine)return;
+  var out=[];
+  legs.forEach(function(c){c.forEach(function(p,j){if(out.length&&j===0)return;out.push(p)})});
+  if(out.length>1)routeLine.setLatLngs(out)});
  mapPlaces().forEach(function(p,i){
   var icon=LF.divIcon({className:"mapPinWrap",html:'<span class="mapPin" style="--rc:'+PIN_COLORS[i%PIN_COLORS.length]+'">'+(i===0?"◆":i)+"</span>",iconSize:[30,30],iconAnchor:[15,15]});
   var mk=LF.marker([p.lat,p.lng],{icon:icon}).addTo(map);markers.push(mk)});
