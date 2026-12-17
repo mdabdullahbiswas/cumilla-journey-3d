@@ -148,6 +148,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(24
 .travSrc{flex:none;font-size:12px;font-weight:800;color:#177245;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .ownChk{display:flex!important;flex-direction:row!important;align-items:center;gap:7px;font-weight:700;padding-bottom:10px}
 .ownChk input{width:20px;height:20px;accent-color:#0f5a2e}
+.ledRow .ownChk input{flex:none;min-width:0;width:20px;height:20px}
 .expRow.auto{opacity:.85}
 input.autoBusy,textarea.autoBusy{opacity:.55;border-color:var(--gold)}
 .autoNote{display:inline-block;background:color-mix(in srgb,var(--gold) 20%,transparent);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:99px;padding:3px 11px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:middle}
@@ -212,6 +213,8 @@ select{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);bo
  .ledRow.wrap input:first-child{flex:1 1 100%}
  .ownChk{min-height:52px;padding-bottom:0}
  .ownChk input{width:26px;height:26px;flex:none}
+ .ledRow.wrap .ownChk{flex:1 1 44%}
+ .ledRow.wrap .ownChk input{flex:none;width:26px;height:26px}
  .travAuto{flex-wrap:wrap}
  .bar{padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
  .barIn{gap:8px}
@@ -317,6 +320,15 @@ header .tabs.open .tab:hover{transform:none}
  .passBody{padding:13px 12px}
 }
 @media(prefers-reduced-motion:reduce){.passBody{animation:none}.passEdit{transition:none}}
+
+/* journey places: collapsed summary rows, Edit opens details (2026-12-17) */
+.placeCard .passSum:before{background:linear-gradient(180deg,var(--pc,var(--gold)),color-mix(in srgb,var(--pc,var(--g2)) 55%,var(--g)))}
+.placeCard .passSum .num{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc,#1b8a47) 55%,#fff),var(--pc,#1b8a47));
+ color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.placeCard.open .passSum{background:linear-gradient(120deg,color-mix(in srgb,var(--surf) 84%,var(--pc,var(--gold))),var(--surf) 70%)}
+.placeTools{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.placeTools>span:first-child{flex:1;color:var(--mute);font-weight:800;font-size:13px}
+.placeTools .switch{flex:none}
 </style>
 </head>
 <body>
@@ -408,7 +420,7 @@ pf:{tag:"ট্যাগ",name:"যাত্রীর নাম",from:"কোথ
 ledT:"যাত্রী ও হিসাব",
 travT:"যাত্রী",travPh:"যাত্রীর নাম",travAdd:"＋ যোগ করুন",travEmpty:"কোনো যাত্রী নেই।",travFromPass:"🎫 বোর্ডিং পাস থেকে",travFromPay:"টাকা জমা থেকে",travFromExp:"খরচ থেকে",
 payT:"টাকা জমা",payName:"কে দিলেন",payAmt:"টাকা",payWhen:"কখন",payAdd:"＋ যোগ করুন",payEmpty:"কোনো জমা নেই।",
-exT2:"খরচ",exTitle:"কীসে খরচ",exBy:"কে খরচ করলেন",exOwn:"নিজের পকেট থেকে",exAdd2:"＋ যোগ করুন",exEmpty2:"কোনো খরচ নেই।",
+exT2:"খরচ",exTitle:"কীসে খরচ",exOwn:"নিজের পকেট থেকে",exAdd2:"＋ যোগ করুন",exEmpty2:"কোনো খরচ নেই।",
 sumT:"হিসাবের সারাংশ",sumTrav:"যাত্রী",sumColl:"মোট জমা",sumSpent:"মোট খরচ",sumBal:"হাতে আছে",sumShare:"জনপ্রতি ভাগ",sumMinus:"মাইনাস!",
 doneT:"ভ্রমণ সম্পন্ন",
 doneOn:"✓ শেষ হিসাব পাবলিকে দেখাচ্ছে",doneOff:"শেষ হিসাব এখনো দেখাচ্ছে না",
@@ -448,7 +460,7 @@ pf:{tag:"Tag",name:"Passenger name",from:"From",fromCode:"Code",to:"To",toCode:"
 ledT:"Travellers & accounts",
 travT:"Travellers",travPh:"Traveller name",travAdd:"＋ Add",travEmpty:"No travellers.",travFromPass:"🎫 From boarding pass",travFromPay:"From payment",travFromExp:"From expense",
 payT:"Payments",payName:"Who paid",payAmt:"Amount ৳",payWhen:"When",payAdd:"＋ Add",payEmpty:"No payments.",
-exT2:"Expenses",exTitle:"What for",exBy:"Who paid it",exOwn:"From own pocket",exAdd2:"＋ Add",exEmpty2:"No expenses.",
+exT2:"Expenses",exTitle:"What for",exOwn:"From own pocket",exAdd2:"＋ Add",exEmpty2:"No expenses.",
 sumT:"Summary",sumTrav:"Travellers",sumColl:"Collected",sumSpent:"Spent",sumBal:"Balance",sumShare:"Share each",sumMinus:"Minus!",
 doneT:"Trip completed",
 doneOn:"✓ Final settlement is public",doneOff:"Final settlement not shown yet",
@@ -466,7 +478,9 @@ syncFail:"⚠ Sheet save failed — save again",
 syncOff:"Saved on this phone only",pulled:"☁ Latest settings loaded"}};
 var lang=document.documentElement.lang==="en"?"en":"bn",tab=0,cfg=load(),isDirty=false;
 var openPasses=new Set(); /* boarding passes start collapsed; Edit opens, new pass opens */
+var openPlaces=new Set(); /* journey places start collapsed; Edit opens details */
 function passKey(p,i){return p&&p.id?String(p.id):"idx"+i}
+function placeKey(p,i){return p&&p.id?String(p.id):"idx"+i}
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var c=JSON.parse(localStorage.getItem(KEY)||"null");
  if(c&&c.train&&c.places)return Object.assign(clone(DEFAULTS),c)}catch(e){}
@@ -770,7 +784,6 @@ function ledgerHtml(x){
  +'<form class="ledForm wrap" id="expForm2">'
  +'<label class="grow"><span>'+x.exTitle+'</span><input type="text" id="exTitle" maxlength="50" autocomplete="off"></label>'
  +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="exAmt2" min="1" inputmode="numeric"></label>'
- +'<label class="grow"><span>'+x.exBy+'</span><input type="text" id="exBy" list="travNames" maxlength="40" autocomplete="off"></label>'
  +'<label class="ownChk"><input type="checkbox" id="exOwn"><span>'+x.exOwn+'</span></label>'
  +'<button type="submit" class="expAdd">'+x.exAdd2+'</button></form>'
  +'<div class="expQuick">'+(cfg.quickFares||[]).map(function(q,i){
@@ -781,7 +794,6 @@ function ledgerHtml(x){
  +(cfg.expenses.length?cfg.expenses.map(function(ex,i){
    return '<div class="ledRow wrap"><input data-exp2="'+i+'" data-k="title" value="'+esc(ex.title||ex.name||"")+'" aria-label="'+esc(x.exTitle)+'">'
    +'<input type="number" min="0" data-exp2="'+i+'" data-k="amt" value="'+(ex.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
-   +'<input data-exp2="'+i+'" data-k="by" list="travNames" value="'+esc(ex.by||"")+'" aria-label="'+esc(x.exBy)+'">'
    +'<label class="ownChk"><input type="checkbox" data-exp2="'+i+'" data-k="own" '+(ex.own?"checked":"")+'><span>'+x.exOwn+'</span></label>'
    +'<button type="button" class="expDel" data-expdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")
   :(passExpenses().length?"":'<p class="expEmpty">'+x.exEmpty2+'</p>'))
@@ -892,14 +904,30 @@ function render(){
    +'<div class="rangeRow"><input type="range" id="delayRange" min="0" max="180" step="1" value="'+cfg.train.delay+'">'
    +'<span class="delayVal" id="delayVal"></span></div></section>';
  }else if(tab===3){
+  normCfg();
   h='<section class="card"><h3>'+x.placesT+'</h3>'
    +cfg.places.map(function(p,i){
-    return '<div class="place'+(p.enabled?"":" off")+'"><div class="pTop"><span class="num">'+num(i+1)+"</span><b>"
-     +esc(lang==="bn"?p.bn:p.en)+'</b><span class="sp"></span>'
-     +'<button type="button" class="mini" data-move="-1" data-i="'+i+'" '+(i===0?"disabled":"")+' aria-label="Up">↑</button>'
-     +'<button type="button" class="mini" data-move="1" data-i="'+i+'" '+(i===cfg.places.length-1?"disabled":"")+' aria-label="Down">↓</button>'
+    var open=openPlaces.has(placeKey(p,i));
+    var internal=(p.id==="lunch"||p.id==="asr");
+    var pc=/^#[0-9a-f]{6}$/i.test(p.color||"")?p.color:"#1b8a47";
+    var sub=lang==="bn"?(p.fareBn||""):(p.fareEn||"");
+    var chips=[num(p.dur||0)+" "+x.min,
+     internal?x.internal:(lang==="bn"?(p.entryBn||""):(p.entryEn||""))].filter(Boolean);
+    return '<div class="place passCard placeCard'+(open?" open":"")+(p.enabled?"":" off")+'" style="--pc:'+pc+'">'
+     +'<div class="passSum"><span class="num">'+num(i+1)+'</span>'
+     +'<div class="passWho"><b>'+esc(lang==="bn"?p.bn:p.en)+'</b>'
+     +(sub?'<small>'+esc(sub)+'</small>':"")
+     +'<div class="passChips">'
+     +chips.map(function(c){return '<span class="passChip">'+esc(c)+'</span>'}).join("")
+     +'</div></div>'
+     +'<button type="button" class="passEdit" data-placeedit="'+i+'" aria-expanded="'+(open?"true":"false")+'" aria-controls="placeBody'+i+'">'
+     +(open?x.passClose:x.passEdit)+'</button></div>'
+     +(open?'<div class="passBody" id="placeBody'+i+'">'
+     +'<div class="placeTools"><span>'+x.passOrder+'</span>'
+     +'<button type="button" class="mini" data-move="-1" data-i="'+i+'" '+(i===0?"disabled":"")+' aria-label="Up">\u2191</button>'
+     +'<button type="button" class="mini" data-move="1" data-i="'+i+'" '+(i===cfg.places.length-1?"disabled":"")+' aria-label="Down">\u2193</button>'
      +'<span class="switch"><input type="checkbox" data-place="'+i+'" data-k="enabled" '+(p.enabled?"checked":"")+'><i></i></span></div>'
-     +'<div class="grid">'
++'<div class="grid">'
      +'<label><span>'+x.nameBn+'</span><input data-place="'+i+'" data-k="bn" value="'+esc(p.bn)+'"></label>'
      +'<label><span>'+x.nameEn+'</span><input data-place="'+i+'" data-k="en" value="'+esc(p.en)+'"></label>'
      +'<label><span>'+x.dur+'</span><input type="number" min="0" max="240" data-place="'+i+'" data-k="dur" value="'+p.dur+'"></label>'
@@ -921,7 +949,8 @@ function render(){
        +'<label><span>'+x.histBn+'</span><textarea data-place="'+i+'" data-k="histBn">'+esc(p.histBn||"")+'</textarea></label>'
        +'<label><span>'+x.histEn+'</span><textarea data-place="'+i+'" data-k="histEn">'+esc(p.histEn||"")+'</textarea></label>'
        +'<label><span>'+x.colorL+'</span><input type="color" data-place="'+i+'" data-k="color" value="'+esc(p.color||"#1b8a47")+'"></label>')
-     +"</div></div>"}).join("")+"</section>";
+     +'</div></div>':"")
+     +'</div>'}).join("")+"</section>";
  }else if(tab===4){
   normCfg();
   h='<section class="card"><h3>'+x.prayerT+'</h3><div class="grid">'
@@ -995,8 +1024,6 @@ document.getElementById("panels").addEventListener("input",function(e){
     scheduleVariants("pay"+idx,obj,"name",el.value,"name");
    else if(key==="exp2"&&k==="title")
     scheduleVariants("expT"+idx,obj,"title",el.value,"text");
-   else if(key==="exp2"&&k==="by")
-    scheduleVariants("expBy"+idx,obj,"by",el.value,"name");
    markDirty();normCfg();
    if(key==="trav"||key==="pay"||key==="exp2")return;
    if(key==="place"&&k==="enabled")render();
@@ -1020,20 +1047,17 @@ document.getElementById("panels").addEventListener("submit",function(e){
   markDirty();render();return}
  var et=document.getElementById("exTitle").value.trim(),
   ea=+document.getElementById("exAmt2").value||0,
-  eb=document.getElementById("exBy").value.trim(),
   eat=nowLocal(),
   eo=document.getElementById("exOwn").checked;
  if(!et||ea<1)return;
- var ex={id:uid(),title:et,amt:Math.round(ea),by:eb,at:eat||nowLocal(),own:eo};
+ /* by stays in the data shape for compatibility with older expenses */
+ var ex={id:uid(),title:et,amt:Math.round(ea),by:"",at:eat||nowLocal(),own:eo};
  var tiEl=document.getElementById("exTitle");
  if(tiEl&&tiEl.dataset.titleBn&&tiEl.dataset.titleEn&&
     (et===tiEl.dataset.titleBn||et===tiEl.dataset.titleEn)){
   ex.titleBn=tiEl.dataset.titleBn;ex.titleEn=tiEl.dataset.titleEn}
  else{scheduleVariants("expNew"+ex.id,ex,"title",et,"text")}
- if(eb)setVariantsSync(ex,"by",eb,"name");
  cfg.expenses.push(ex);
- if(eb&&!cfg.travellers.some(function(x){return personKey(x,"name")===personKey(ex,"by")})){
-  var tv3={id:uid(),name:eb};setVariantsSync(tv3,"name",eb,"name");cfg.travellers.push(tv3)}
  markDirty();render()});
 document.getElementById("panels").addEventListener("click",function(e){
  var q=e.target.closest("[data-exq]");
@@ -1041,8 +1065,7 @@ document.getElementById("panels").addEventListener("click",function(e){
   if(f){var ti=document.getElementById("exTitle"),ai=document.getElementById("exAmt2");
    if(ti){ti.value=lang==="bn"?(f.bn||f.en):(f.en||f.bn);
     ti.dataset.titleBn=f.bn||"";ti.dataset.titleEn=f.en||""}
-   if(ai)ai.value=f.amt;
-   var by=document.getElementById("exBy");if(by)by.focus()}return}
+   if(ai){ai.value=f.amt;ai.focus();ai.select()}}return}
  normCfg();
  var td=e.target.closest("[data-travdel]");
  if(td){cfg.travellers.splice(+td.dataset.travdel,1);markDirty();render();return}
@@ -1080,6 +1103,10 @@ document.getElementById("panels").addEventListener("click",function(e){
  if(pm){var pi=+pm.dataset.i,pj=pi+(+pm.dataset.passmove);
   var pt=cfg.passes[pi];cfg.passes[pi]=cfg.passes[pj];cfg.passes[pj]=pt;
   markDirty();render();return}
+ var ple=e.target.closest("[data-placeedit]");
+ if(ple){var li=+ple.dataset.placeedit,lk=placeKey(cfg.places[li],li);
+  if(openPlaces.has(lk))openPlaces.delete(lk);else openPlaces.add(lk);
+  render();return}
  var mv=e.target.closest("[data-move]");
  if(mv){var i=+mv.dataset.i,j=i+(+mv.dataset.move);
   var tmp=cfg.places[i];cfg.places[i]=cfg.places[j];cfg.places[j]=tmp;
