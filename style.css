@@ -2442,3 +2442,31 @@ html[lang=bn] #placePop .ppHist{font-size:16.5px;line-height:1.85}
 .mapPin{width:20px;height:20px;border-width:3px}
 .fbPin{width:22px;height:22px;border-width:3px}
 @media(max-width:720px){#stops .sign{padding-left:14px}.fbPin{width:24px;height:24px}}
+
+/* GPS live location from admin (2026-12-18): nearest place + advice only */
+.gpsLiveCard{position:relative;overflow:hidden;border-radius:22px;padding:16px 18px;
+ margin:0 0 26px;color:#fff8dd;border:1px solid rgba(245,196,67,.7);
+ background:radial-gradient(460px 210px at 100% -60px,rgba(245,196,67,.34),transparent 65%),
+ linear-gradient(150deg,#072b17,#0f5a2e 58%,#176b3a);
+ box-shadow:0 26px 50px -30px rgba(7,43,23,.9),inset 0 1px 0 rgba(255,233,168,.4)}
+.gpsLiveCard[hidden]{display:none!important}
+.gpsLiveHead{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px}
+.gpsLiveBadge{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;
+ border-radius:999px;background:linear-gradient(100deg,#ffe9a8,var(--gold));
+ color:#07351b;font-size:12.5px;font-weight:900;letter-spacing:.07em}
+.gpsLiveBadge i{width:8px;height:8px;border-radius:50%;background:#d92d20;
+ animation:pulse 1.5s ease-in-out infinite}
+.gpsLivePlace{flex:1;min-width:160px;font-size:19px;font-weight:900;color:#fff;line-height:1.35}
+.gpsLiveMeta{font-weight:800;color:#cfe8c9;white-space:nowrap;font-size:14px}
+.gpsLiveAdvice{margin:12px 0 0;padding:12px 14px;border-radius:15px;font-weight:800;
+ line-height:1.65;color:#07351b;background:linear-gradient(120deg,#eaf6e2,#fff3cf);
+ border:1px solid rgba(255,233,168,.8)}
+.gpsLiveAdvice.warn{background:linear-gradient(120deg,#ffe9a8,#ffd27a)}
+.gpsLiveAdvice.bad{color:#fff;background:linear-gradient(120deg,#b3261e,#7d1610);
+ border-color:rgba(255,255,255,.45)}
+@media(max-width:640px){
+ .gpsLiveCard{padding:14px;border-radius:18px;margin-bottom:20px}
+ .gpsLivePlace{font-size:17px}
+ .gpsLiveAdvice{font-size:14.5px;padding:11px 12px}
+}
+@media(prefers-reduced-motion:reduce){.gpsLiveBadge i{animation:none}}
