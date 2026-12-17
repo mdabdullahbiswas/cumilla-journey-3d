@@ -114,7 +114,7 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 <small class="wxSource" id="wxSource"></small>
 </div></section>
 <span id="train" class="anchorPt" aria-hidden="true"></span>
-<section id="bpSec"><h2 class="s rv" id="bpT"></h2><div class="pass rv" id="pass"></div><h3 class="prevPassT rv" id="prevPassT"></h3><div class="pass prevPass rv" id="passPrev"></div></section>
+<section id="bpSec"><h2 class="s rv" id="bpT"></h2><div id="passList"></div><p class="bpHint rv" id="bpHint"></p></section>
 <section id="trainHub" aria-labelledby="hubT"><h2 class="s rv" id="hubT"></h2><p class="sub rv" id="hubS"></p>
 <div class="hubCard rv">
 <div class="hubTabs" role="tablist" aria-label="Train"><button class="hubTab on" type="button" role="tab" aria-selected="true" aria-controls="panel-times" data-tab="times" id="tab-times"></button><button class="hubTab" type="button" role="tab" aria-selected="false" aria-controls="panel-track" data-tab="track" id="tab-track"></button><button class="hubTab" type="button" role="tab" aria-selected="false" aria-controls="panel-delay" data-tab="delay" id="tab-delay"></button></div>
@@ -261,6 +261,7 @@ function applyGrey(){var cards=document.querySelectorAll("#stops .st");
  var order=["war","rani","uni","shalban","museum","nab","rupban","itakhola","dharma"];
  cards.forEach(function(c,i){var it=schedule.filter(function(x){return x.id===order[i]})[0];
   c.classList.toggle("ld-skip",!!(it&&it.skipped))})}
+
 function render(){
  var t=T[lang()];schedule=compute(delay);
  document.getElementById("ldT").textContent=t.ldT;document.getElementById("ldS").textContent=t.ldS;
@@ -652,57 +653,91 @@ function loadWeather(){
  .catch(function(){wxFallback();setTimeout(loadWeather,30000)})
  .then(function(){wxLoading=false;clearTimeout(slow);clearTimeout(hard)});
 }
+/* ===== Boarding passes: admin-controlled (cfg.passes, synced via Google Sheet).
+   Demo passes show until a real pass is added in admin (adding the first
+   real pass removes the demos there); empty/missing list = demo again. ===== */
+var BP_DEMO=[{id:"demo-tha",demo:true,tag:"",name:"",from:"Dhaka \u00b7 Kamalapur",fromCode:"DAC",to:"Cumilla",toCode:"CUM",dep:"07:45",arr:"10:51",boarding:"07:15",date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"THA",seat:"43\u201344",cls:"S_CHAIR",fare:"Tk 540",fareNote:"2 seats \u00b7 Tk 270 per person",platform:"TBA",note:""},
+{id:"demo-dha",demo:true,tag:"\u0986\u0997\u09c7\u09b0 \u099f\u09bf\u0995\u09bf\u099f \u00b7 Previous ticket",name:"",from:"Dhaka \u00b7 Kamalapur",fromCode:"DAC",to:"Akhaura",toCode:"AKH",dep:"07:45",arr:"10:05",boarding:"07:15",date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"DHA",seat:"55",cls:"S_CHAIR",fare:"Tk 215",fareNote:"1 seat \u00b7 Dhaka \u2192 Akhaura",platform:"TBA",note:""}];
+function bpEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function bpList(){var c=window.CUMILLA_CFG;
+ if(c&&Array.isArray(c.passes)&&c.passes.length)return c.passes;
+ return BP_DEMO}
+function bpQr(seed){var N=29,d="",h0=2166136261;seed=String(seed||"cumilla");
+ for(var i=0;i<seed.length;i++){h0^=seed.charCodeAt(i);h0=Math.imul(h0,16777619)}
+ function hash(x,y){var h=(x*374761393+y*668265263+(h0>>>0))>>>0;h=Math.imul(h^(h>>>13),1274126177)>>>0;return ((h^(h>>>16))&1)===1}
+ function finder(x,y,ex,ey){var dx=x-ex,dy=y-ey;if(dx<-1||dx>7||dy<-1||dy>7)return -1;if(dx===-1||dx===7||dy===-1||dy===7)return 0;return (dx===0||dx===6||dy===0||dy===6||(dx>=2&&dx<=4&&dy>=2&&dy<=4))?1:0}
+ for(var y=0;y<N;y++)for(var x=0;x<N;x++){var on=null,f=[finder(x,y,0,0),finder(x,y,N-7,0),finder(x,y,0,N-7)];
+  for(var k=0;k<3;k++)if(f[k]>=0)on=f[k]===1;
+  if(on===null&&(x===6||y===6))on=(x+y)%2===0;
+  if(on===null&&x>=20&&x<=24&&y>=20&&y<=24){var ax=x-22,ay=y-22;on=Math.max(Math.abs(ax),Math.abs(ay))!==1}
+  if(on===null)on=hash(x,y);
+  if(on)d+="M"+x+" "+y+"h1v1h-1z"}
+ return '<svg viewBox="-2 -2 33 33" role="img" aria-label="QR"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="'+d+'" fill="#0b2e1a"/></svg>'}
+function bpTime(v,b_){if(!v)return "—";var s=CFG_F(CFG_T(v,0),b_?1:0);
+ var m=s.match(/^(.*?)\s*(AM|PM)$/);return m?bpEsc(m[1])+' <span>'+m[2]+'</span>':bpEsc(s)}
+function bpDate(v,b_){var m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return bpEsc(v||"—");
+ var dt=new Date(+m[1],+m[2]-1,+m[3]),mon=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],
+ monBn=["জানু","ফেব্রু","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টে","অক্টো","নভে","ডিসে"],
+ day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],dayBn=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+ return b_?{d:bn(+m[3])+" "+monBn[+m[2]-1],s:dayBn[dt.getDay()]+" "+bn(m[1])}
+        :{d:(+m[3])+" "+mon[+m[2]-1],s:day[dt.getDay()]+" "+m[1]}}
+function bpDur(p,b_){var a=CFG_T(p.dep,0),c=CFG_T(p.arr,0);if(!p.dep||!p.arr)return "";
+ var d=c-a;if(d<0)d+=1440;var h=Math.floor(d/60),mm=d%60;
+ return b_?bn(h)+" ঘণ্টা "+bn(mm)+" মিনিট":h+"h "+(mm<10?"0":"")+mm+"m"}
+function bpCard(p,i,b_,big){
+ var L=b_?{bp:"বোর্ডিং পাস",from:"থেকে · FROM",to:"গন্তব্য · TO",dep:"ছাড়বে · DEPARTURE",arr:"পৌঁছাবে · ARRIVAL",
+  pax:"যাত্রীর নাম · PASSENGER",paxPh:"আপনার নাম",train:"ট্রেন · TRAIN",date:"তারিখ · DATE",boarding:"বোর্ডিং · BOARDING",
+  plat:"প্ল্যাটফর্ম · PLATFORM",coach:"কোচ · COACH",seat:"আসন · SEAT",cls:"শ্রেণি · CLASS",fare:"ভাড়া · FARE",
+  demo:"ডেমো",note:"যাত্রায় NID বা ছবিসহ পরিচয়পত্র সঙ্গে রাখুন।",beAt:"স্টেশনে থাকুন",disp:"ডিসপ্লেতে দেখুন"}
+ :{bp:"BOARDING PASS",from:"FROM",to:"TO",dep:"DEPARTURE",arr:"ARRIVAL",pax:"PASSENGER NAME",paxPh:"Your name",
+  train:"TRAIN",date:"DATE",boarding:"BOARDING",plat:"PLATFORM",coach:"COACH",seat:"SEAT",cls:"CLASS",fare:"FARE",
+  demo:"DEMO",note:"Carry your NID or photo ID while travelling.",beAt:"be at station",disp:"check display"};
+ var dt=bpDate(p.date,b_),seatFull=bpEsc((p.coach?p.coach+"-":"")+(p.seat||"—")),
+  code=(p.fromCode||"—")+" → "+(p.toCode||"—"),
+  seed=[p.trainNo,p.date,p.fromCode,p.toCode,p.coach,p.seat,p.name].join("|");
+ function fld(l,v,s,hl){return '<div'+(hl?' class="hl"':'')+'><dt>'+l+'</dt><dd>'+v+'</dd>'+(s?'<small>'+s+'</small>':'')+'</div>'}
+ return '<article class="pass bpCard'+(p.demo?" isDemo":"")+(big?" bpBig":"")+'"'+(big?'':' tabindex="0" role="button" data-bp="'+i+'" aria-label="'+L.bp+" "+bpEsc(code)+'"')+'>'
+ +'<div class="al-head"><span class="al-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2"/><circle cx="9" cy="14" r=".9" fill="currentColor"/><circle cx="15" cy="14" r=".9" fill="currentColor"/></svg></span>'
+ +'<div class="al-brand"><b>'+(b_?"বাংলাদেশ রেলওয়ে":"BANGLADESH RAILWAY")+'</b><small>'+bpEsc(p.train||"")+(p.trainNo?" · "+bpEsc(p.trainNo):"")+'</small></div>'
+ +'<div class="al-head-r"><span class="al-bp">'+L.bp+'</span><span class="al-class">'+bpEsc(p.cls||"")+'</span></div></div>'
+ +'<div class="bpPax"><div><small>'+L.pax+'</small><b'+(p.name?'':' class="bpPh"')+'>'+bpEsc(p.name||L.paxPh)+'</b></div>'
+ +(p.tag?'<span class="bpTag">'+bpEsc(p.tag)+'</span>':"")
+ +(p.demo?'<span class="bpDemoBadge">'+L.demo+'</span>':"")+'</div>'
+ +'<div class="al-body"><div class="al-main">'
+ +(p.demo?'<span class="bpWatermark" aria-hidden="true">'+L.demo+'</span>':"")
+ +'<div class="al-route"><div class="al-city"><small>'+L.from+'</small><div class="al-code">'+bpEsc(p.fromCode||"—")+'</div><b>'+bpEsc(p.from||"")+'</b><div class="al-time">'+bpTime(p.dep,b_)+'</div><small class="al-sub">'+L.dep+'</small></div>'
+ +'<div class="al-mid" aria-hidden="true"><svg class="al-arc" viewBox="0 0 120 44" fill="none"><path d="M4 38 Q60 -6 116 38" stroke="currentColor" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="4" cy="38" r="3.5" fill="currentColor"/><circle cx="116" cy="38" r="3.5" fill="currentColor"/></svg><span class="al-train-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2"/></svg></span>'+(bpDur(p,b_)?'<span class="al-dur">'+bpDur(p,b_)+'</span>':"")+'</div>'
+ +'<div class="al-city end"><small>'+L.to+'</small><div class="al-code">'+bpEsc(p.toCode||"—")+'</div><b>'+bpEsc(p.to||"")+'</b><div class="al-time">'+bpTime(p.arr,b_)+'</div><small class="al-sub">'+L.arr+'</small></div></div>'
+ +'<dl class="al-fields">'
+ +fld(L.train,bpEsc(p.trainNo||"—"),bpEsc(p.train||""))
+ +fld(L.date,dt.d,dt.s)
+ +fld(L.boarding,bpTime(p.boarding,b_).replace(/ <span>.*?<\/span>/,""),L.beAt,1)
+ +fld(L.plat,bpEsc(p.platform||"TBA"),L.disp,1)
+ +fld(L.coach,bpEsc(p.coach||"—"),"")
+ +fld(L.seat,seatFull,"",1)
+ +fld(L.cls,bpEsc(p.cls||"—"),"")
+ +fld(L.fare,bpEsc(p.fare||"—"),bpEsc(p.fareNote||""))
+ +'</dl><p class="al-note">'+bpEsc(p.note||L.note)+'</p></div>'
+ +'<aside class="al-stub"><div class="al-stub-top"><span>'+L.bp+'</span><b>'+bpEsc(code)+'</b></div>'
+ +'<div class="al-qr" aria-hidden="true">'+bpQr(seed)+'</div>'
+ +'<dl class="al-stub-f"><div><dt>'+L.train+'</dt><dd>'+bpEsc(p.trainNo||"—")+'</dd></div>'
+ +'<div><dt>'+L.date+'</dt><dd>'+dt.d+'</dd></div>'
+ +'<div><dt>'+L.seat+'</dt><dd class="big">'+seatFull+'</dd></div>'
+ +'<div><dt>'+L.boarding+'</dt><dd>'+bpTime(p.boarding,b_).replace(/ <span>.*?<\/span>/,"")+'</dd></div></dl>'
+ +'<div class="al-bar" aria-hidden="true"></div><small class="al-code2">'+bpEsc([p.trainNo,p.date,(p.fromCode||"")+"-"+(p.toCode||""),seatFull.replace(/&[^;]+;/g,"")].filter(Boolean).join(" · "))+'</small></aside></div></article>'}
+function renderPasses(b_){
+ var list=bpList();
+ $("passList").innerHTML=list.map(function(p,i){return bpCard(p,i,b_,false)}).join("");
+ $("bpHint").textContent=b_?"বোর্ডিং পাসে ট্যাপ করলে বড় করে দেখা যাবে।":"Tap a boarding pass to view it large.";
+ window.__bpList=list;window.__bpBn=b_;
+}
+
 function render(){var t=D[lang];document.documentElement.lang=lang;document.title=lang==="en"?"Cumilla · Day Trip":"কুমিল্লা · ভ্রমণ";
 $("bEN").setAttribute("aria-pressed",lang==="en");$("bBN").setAttribute("aria-pressed",lang==="bn");
 ["logo","tag","h1","lead","bpT","rT","rS","oT","pT","pS","fT","fS"].forEach(function(k){$(k).textContent=t[k]});
 if(window.heroLang)heroLang();
 $("chips").innerHTML=t.chips.map(function(c){return '<div class="chip'+(c[2]?' y':'')+'">'+c[0]+'<b>'+c[1]+'</b></div>'}).join("");
-var b_=lang==="bn",dur=b_?bn(3)+" ঘণ্টা "+bn(6)+" মিনিট":"3h 06m",qr=(function(){var N=29,d="";function hash(x,y){var h=(x*374761393+y*668265263+2246822519)>>>0;h=Math.imul(h^(h>>>13),1274126177)>>>0;return ((h^(h>>>16))&1)===1}function finder(x,y,ex,ey){var dx=x-ex,dy=y-ey;if(dx<-1||dx>7||dy<-1||dy>7)return -1;if(dx===-1||dx===7||dy===-1||dy===7)return 0;return (dx===0||dx===6||dy===0||dy===6||(dx>=2&&dx<=4&&dy>=2&&dy<=4))?1:0}for(var y=0;y<N;y++)for(var x=0;x<N;x++){var on=null,f=[finder(x,y,0,0),finder(x,y,N-7,0),finder(x,y,0,N-7)];for(var k=0;k<3;k++)if(f[k]>=0)on=f[k]===1;if(on===null&&(x===6||y===6))on=(x+y)%2===0;if(on===null&&x>=20&&x<=24&&y>=20&&y<=24){var ax=x-22,ay=y-22;on=Math.max(Math.abs(ax),Math.abs(ay))!==1}if(on===null&&((y===8&&(x<9||x>=N-8))||(x===8&&(y<9||y>=N-7))))on=hash(x*3+1,y*5+2);if(x===8&&y===N-8)on=true;if(on===null)on=hash(x,y);if(on)d+="M"+x+" "+y+"h1v1h-1z"}return '<svg viewBox="-2 -2 33 33" role="img" aria-label="QR code"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="'+d+'" fill="#0b2e1a"/></svg>'})();
-$("pass").innerHTML=
-'<div class="al-head"><span class="al-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2"/><circle cx="9" cy="14" r=".9" fill="currentColor"/><circle cx="15" cy="14" r=".9" fill="currentColor"/></svg></span>'
-+'<div class="al-brand"><b>'+t.tkBrand+'</b><small>'+(b_?"মহানগর প্রভাতী · ইন্টারসিটি":"MAHANAGAR PROVATI · INTERCITY")+'</small></div>'
-+'<div class="al-head-r"><span class="al-bp">'+(b_?"বোর্ডিং পাস":"BOARDING PASS")+'</span><span class="al-class">'+(b_?"শো.চেয়ার":"S_CHAIR")+'</span></div></div>'
-+'<div class="al-body"><div class="al-main">'
-+'<div class="al-route"><div class="al-city"><small>'+(b_?"থেকে · FROM":"FROM")+'</small><div class="al-code">DAC</div><b>'+t.from+'</b><div class="al-time">7:45 <span>AM</span></div><small class="al-sub">'+(b_?"ছাড়বে":"DEPARTURE")+'</small>'+locMini(KM_Q)+'</div>'
-+'<div class="al-mid" aria-hidden="true"><svg class="al-arc" viewBox="0 0 120 44" fill="none"><path d="M4 38 Q60 -6 116 38" stroke="currentColor" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="4" cy="38" r="3.5" fill="currentColor"/><circle cx="116" cy="38" r="3.5" fill="currentColor"/></svg><span class="al-train-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2"/></svg></span><span class="al-dur">'+dur+'</span></div>'
-+'<div class="al-city end"><small>'+(b_?"গন্তব্য · TO":"TO")+'</small><div class="al-code">CUM</div><b>'+t.to+'</b><div class="al-time">10:51 <span>AM</span></div><small class="al-sub">'+(b_?"পৌঁছাবে":"ARRIVAL")+'</small>'+locMini(ST_Q)+'</div></div>'
-+'<dl class="al-fields">'
-+'<div><dt>'+(b_?"ট্রেন":"TRAIN")+'</dt><dd>704</dd><small>'+(b_?"মহানগর প্রভাতী":"Mahanagar Provati")+'</small></div>'
-+'<div><dt>'+(b_?"তারিখ":"DATE")+'</dt><dd>'+(b_?"২৪ ডিসে":"24 DEC")+'</dd><small>'+(b_?"বৃহস্পতিবার ২০২৬":"Thu 2026")+'</small></div>'
-+'<div class="hl"><dt>'+(b_?"বোর্ডিং":"BOARDING")+'</dt><dd>'+(b_?"৭:১৫":"7:15")+'</dd><small>'+(b_?"সকাল · স্টেশনে থাকুন":"AM · be at station")+'</small></div>'
-+'<div class="hl"><dt>'+(b_?"প্ল্যাটফর্ম":"PLATFORM")+'</dt><dd>'+(b_?"ঘোষণা হবে":"TBA")+'</dd><small>'+(b_?"ডিসপ্লেতে দেখুন":"check display")+'</small></div>'
-+'<div><dt>'+(b_?"কোচ":"COACH")+'</dt><dd>THA</dd><small>'+(b_?"আন্তঃনগর":"Intercity")+'</small></div>'
-+'<div class="hl"><dt>'+(b_?"আসন (২টি)":"SEATS (2)")+'</dt><dd>'+(b_?bn(43)+"–"+bn(44):"43–44")+'</dd><small>'+(b_?"কোচ THA · ২ আসন":"Coach THA · 2 seats")+'</small></div>'
-+'<div><dt>'+(b_?"শ্রেণি":"CLASS")+'</dt><dd>'+(b_?"শো.চেয়ার":"S_CHAIR")+'</dd><small>'+(b_?"S_CHAIR":"Shovon Chair")+'</small></div>'
-+'<div><dt>'+(b_?"মোট ভাড়া":"FARE")+'</dt><dd>'+t.tkFareT+'</dd><small>'+t.tkFareB+'</small></div>'
-+'</dl><p class="al-note">'+t.tkNote+'</p></div>'
-+'<aside class="al-stub"><div class="al-stub-top"><span>'+(b_?"বোর্ডিং পাস":"BOARDING PASS")+'</span><b>DAC → CUM</b></div>'
-+'<div class="al-qr" aria-hidden="true">'+qr+'</div>'
-+'<dl class="al-stub-f"><div><dt>'+(b_?"ট্রেন":"TRAIN")+'</dt><dd>704</dd></div><div><dt>'+(b_?"তারিখ":"DATE")+'</dt><dd>'+(b_?"২৪ ডিসে":"24 DEC")+'</dd></div><div><dt>'+(b_?"আসন (২টি)":"SEATS (2)")+'</dt><dd class="big">THA-'+(b_?bn(43)+"–"+bn(44):"43–44")+'</dd></div><div><dt>'+(b_?"প্ল্যাটফর্ম":"PLATFORM")+'</dt><dd>'+(b_?"ঘোষণা হবে":"TBA")+'</dd></div></dl>'
-+'<div class="al-bar" aria-hidden="true"></div><small class="al-code2">704 · 24-12-2026 · DAC-CUM · THA-43/44</small></aside></div>';
-$("prevPassT").textContent=b_?"আগের টিকিট":"Previous ticket";
-$("passPrev").innerHTML=
-'<div class="al-head prev-head"><span class="al-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2"/><circle cx="9" cy="14" r=".9" fill="currentColor"/><circle cx="15" cy="14" r=".9" fill="currentColor"/></svg></span>'
-+'<div class="al-brand"><b>'+t.tkBrand+'</b><small>'+(b_?"মহানগর প্রভাতী · ইন্টারসিটি":"MAHANAGAR PROVATI · INTERCITY")+'</small></div>'
-+'<div class="al-head-r"><span class="prev-badge">'+(b_?"আগের টিকিট":"PREVIOUS TICKET")+'</span><span class="al-class">'+(b_?"শো.চেয়ার":"S_CHAIR")+'</span></div></div>'
-+'<div class="al-body"><div class="al-main">'
-+'<div class="al-route"><div class="al-city"><small>'+(b_?"থেকে · FROM":"FROM")+'</small><div class="al-code">DAC</div><b>'+t.from+'</b><div class="al-time">7:45 <span>AM</span></div><small class="al-sub">'+(b_?"ছাড়বে":"DEPARTURE")+'</small></div>'
-+'<div class="al-mid" aria-hidden="true"><svg class="al-arc" viewBox="0 0 120 44" fill="none"><path d="M4 38 Q60 -6 116 38" stroke="currentColor" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="4" cy="38" r="3.5" fill="currentColor"/><circle cx="116" cy="38" r="3.5" fill="currentColor"/></svg><span class="al-train-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2"/></svg></span><span class="al-dur">'+(b_?bn(2)+" ঘণ্টা "+bn(20)+" মিনিট":"2h 20m")+'</span></div>'
-+'<div class="al-city end"><small>'+(b_?"গন্তব্য · TO":"TO")+'</small><div class="al-code">AKH</div><b>'+(b_?"আখাউড়া":"Akhaura")+'</b><div class="al-time">10:05 <span>AM</span></div><small class="al-sub">'+(b_?"পৌঁছাবে":"ARRIVAL")+'</small></div></div>'
-+'<dl class="al-fields">'
-+'<div><dt>'+(b_?"ট্রেন":"TRAIN")+'</dt><dd>704</dd><small>'+(b_?"মহানগর প্রভাতী":"Mahanagar Provati")+'</small></div>'
-+'<div><dt>'+(b_?"তারিখ":"DATE")+'</dt><dd>'+(b_?"২৪ ডিসে":"24 DEC")+'</dd><small>'+(b_?"বৃহস্পতিবার ২০২৬":"Thu 2026")+'</small></div>'
-+'<div class="hl"><dt>'+(b_?"বোর্ডিং":"BOARDING")+'</dt><dd>'+(b_?"৭:১৫":"7:15")+'</dd><small>'+(b_?"সকাল · স্টেশনে থাকুন":"AM · be at station")+'</small></div>'
-+'<div class="hl"><dt>'+(b_?"প্ল্যাটফর্ম":"PLATFORM")+'</dt><dd>'+(b_?"ঘোষণা হবে":"TBA")+'</dd><small>'+(b_?"ডিসপ্লেতে দেখুন":"check display")+'</small></div>'
-+'<div><dt>'+(b_?"কোচ":"COACH")+'</dt><dd>DHA</dd><small>'+(b_?"আন্তঃনগর":"Intercity")+'</small></div>'
-+'<div class="hl"><dt>'+(b_?"আসন":"SEAT")+'</dt><dd>DHA-'+(b_?bn(55):"55")+'</dd><small>'+(b_?"কোচ DHA · ১ আসন":"Coach DHA · 1 seat")+'</small></div>'
-+'<div><dt>'+(b_?"শ্রেণি":"CLASS")+'</dt><dd>'+(b_?"শো.চেয়ার":"S_CHAIR")+'</dd><small>'+(b_?"S_CHAIR":"Shovon Chair")+'</small></div>'
-+'<div><dt>'+(b_?"মোট ভাড়া":"FARE")+'</dt><dd>'+(b_?"২১৫ টাকা":"Tk 215")+'</dd><small>'+(b_?"১ আসন · ঢাকা → আখাউড়া":"1 seat · Dhaka → Akhaura")+'</small></div>'
-+'</dl><p class="al-note">'+(b_?"এটি আগের টিকিট, আলাদা করে রাখা হয়েছে।":"This is the previous ticket, kept separately.")+'</p></div>'
-+'<aside class="al-stub"><div class="al-stub-top"><span>'+(b_?"আগের টিকিট":"PREVIOUS TICKET")+'</span><b>DAC → AKH</b></div>'
-+'<div class="al-qr" aria-hidden="true">'+qr+'</div>'
-+'<dl class="al-stub-f"><div><dt>'+(b_?"ট্রেন":"TRAIN")+'</dt><dd>704</dd></div><div><dt>'+(b_?"তারিখ":"DATE")+'</dt><dd>'+(b_?"২৪ ডিসে":"24 DEC")+'</dd></div><div><dt>'+(b_?"আসন":"SEAT")+'</dt><dd class="big">DHA-'+(b_?bn(55):"55")+'</dd></div><div><dt>'+(b_?"ভাড়া":"FARE")+'</dt><dd>'+(b_?"২১৫ টাকা":"Tk 215")+'</dd></div></dl>'
-+'<div class="al-bar" aria-hidden="true"></div><small class="al-code2">704 · 24-12-2026 · DAC-AKH · DHA-55</small></aside></div>';
+var b_=lang==="bn";renderPasses(b_);
 $("dOut").innerHTML='<summary>'+t.tOut+'</summary><small>'+t.tr+'</small>'+tbl(t.out);
 $("dBack").className="rv in";$("dBack").innerHTML='<summary>'+t.tBack+'</summary>'+tbl(t.back);
 $("stops").innerHTML=t.stops.map(function(s,i){return '<div class="st rv"><span class="dot"></span><div class="sign"><i>'+(lang==="bn"?bn(i+1):i+1)+'</i>'+s.n+'</div><div class="cd">'+gal(s.i,s.n)+'<div class="tx"><div class="hop">'+s.h+'</div>'+(s.r?'<div class="farechip">'+s.r+'</div>':'')+'<p>'+s.d+'</p>'+(s.a?'<div class="alertchip '+s.a[0]+'" role="note"><span class="al-ico" aria-hidden="true">'+s.a[1]+'</span><span>'+s.a[2]+'</span></div>':'')+'<div class="meta">'+s.m.map(function(x){return '<span>'+x+'</span>'}).join("")+'<span class="fee">'+s.f+'</span></div>'+loc(s,t.stops[i-1])+'</div></div></div>'}).join("");
@@ -823,6 +858,7 @@ setInterval(function(){if(!document.hidden)paint(nowH())},30000);
 paint(nowH());
 })();
 </script>
+<div id="bpLb" role="dialog" aria-modal="true" aria-label="Boarding pass"><button class="bpX" type="button" aria-label="Close">&#10005;</button><button class="bpPv" type="button" aria-label="Previous">&#8249;</button><button class="bpNx" type="button" aria-label="Next">&#8250;</button><div class="bpLbWrap"><div id="bpLbCard"></div><p class="bpLbCnt" id="bpLbCnt"></p></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" type="button" aria-label="Close">&#10005;</button><button class="pv" type="button" aria-label="Previous">&#8249;</button><button class="nx" type="button" aria-label="Next">&#8250;</button><div class="lt"></div><div class="lc"></div></div>
 <script>
 (function(){var lb=document.getElementById("lb"),lt=lb.querySelector(".lt"),lc=lb.querySelector(".lc"),last=null;
@@ -962,5 +998,40 @@ pkUpd();
 
 <script>/*stripDrag*/(function(){var el=document.getElementById("strip");if(!el)return;var down=false,sx=0,sl=0,moved=false;el.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;down=true;moved=false;sx=e.clientX;sl=el.scrollLeft;el.classList.add("drag")});window.addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>3)moved=true;el.scrollLeft=sl-dx},{passive:true});window.addEventListener("pointerup",function(){down=false;el.classList.remove("drag")},{passive:true});el.addEventListener("click",function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)})();</script>
 
+
+<script>/*boarding-pass lightbox: tap a pass (mobile or PC) to view it large*/
+(function(){var lb=document.getElementById("bpLb");if(!lb)return;
+var card=document.getElementById("bpLbCard"),cnt=document.getElementById("bpLbCnt"),cur=0,last=null;
+function show(i){var list=window.__bpList||[];if(!list.length)return;
+ cur=(i+list.length)%list.length;
+ card.innerHTML=bpCard(list[cur],cur,window.__bpBn,true);
+ cnt.textContent=list.length>1?(cur+1)+" / "+list.length:"";
+ lb.querySelector(".bpPv").style.display=list.length>1?"":"none";
+ lb.querySelector(".bpNx").style.display=list.length>1?"":"none"}
+function open(i){last=document.activeElement;show(i);lb.classList.add("open");
+ document.body.style.overflow="hidden";lb.querySelector(".bpX").focus()}
+function close(){lb.classList.remove("open");document.body.style.overflow="";
+ if(last&&last.focus)last.focus()}
+document.addEventListener("click",function(e){
+ var c=e.target.closest&&e.target.closest("[data-bp]");
+ if(c&&!lb.contains(c)){open(+c.dataset.bp);return}
+ if(e.target===lb)close()});
+document.addEventListener("keydown",function(e){
+ if(lb.classList.contains("open")){
+  if(e.key==="Escape")close();
+  if(e.key==="ArrowLeft")show(cur-1);
+  if(e.key==="ArrowRight")show(cur+1);return}
+ var c=e.target.closest&&e.target.closest("[data-bp]");
+ if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(+c.dataset.bp)}});
+lb.querySelector(".bpX").onclick=close;
+lb.querySelector(".bpPv").onclick=function(){show(cur-1)};
+lb.querySelector(".bpNx").onclick=function(){show(cur+1)};
+var tx=null;
+lb.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener("touchend",function(e){if(tx==null)return;
+ var dx=e.changedTouches[0].clientX-tx;tx=null;
+ if(Math.abs(dx)>48)show(cur+(dx<0?1:-1))},{passive:true});
+})();
+</script>
 </body>
 </html>

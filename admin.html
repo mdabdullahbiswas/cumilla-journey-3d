@@ -134,6 +134,9 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(24
 @keyframes admSpin{to{transform:rotate(360deg)}}
 @media(max-width:640px){.tabs{top:63px}.hero{padding:20px;border-radius:24px}.card{padding:17px;border-radius:22px}.bar .dirty{display:none}}
 @media(prefers-reduced-motion:reduce){.card,.hero:before{animation:none}.tab{transition:none}}
+.place .pTop b{flex:1;min-width:0}.pTop .sp{display:none}.passBadge{flex:none;padding:3px 12px;border-radius:99px;font-size:11.5px;font-weight:900;letter-spacing:.08em}
+.passBadge.demo{background:linear-gradient(100deg,#c2410c,#e07b2a);color:#fff}
+.passBadge.real{background:linear-gradient(100deg,#0f5a2e,#1b8a47);color:#ffe9a8;border:1px solid rgba(245,196,67,.65)}
 </style>
 </head>
 <body>
@@ -197,12 +200,14 @@ var DEFAULTS={
   {id:"itakhola",en:"Itakhola Mura",bn:"ইটাখোলা মুড়া",dur:15,travel:5,skipAt:999,enabled:true,fareEn:"cross the road · walk",fareBn:"রাস্তা পার · হেঁটে"},
   {id:"asr",en:"Asr prayer",bn:"আসরের নামাজ",dur:15,travel:5,skipAt:999,enabled:true,fareEn:"nearby",fareBn:"কাছেই"},
   {id:"dharma",en:"Dharmasagar Lake",bn:"ধর্মসাগর দিঘি",dur:35,travel:20,skipAt:999,enabled:true,fareEn:"≈7–8 km · CNG",fareBn:"প্রায় ৭–৮ কিমি · সিএনজি"}],
+ passes:[{id:"demo-tha",demo:true,tag:"",name:"",from:"Dhaka \u00b7 Kamalapur",fromCode:"DAC",to:"Cumilla",toCode:"CUM",dep:"07:45",arr:"10:51",boarding:"07:15",date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"THA",seat:"43\u201344",cls:"S_CHAIR",fare:"Tk 540",fareNote:"2 seats \u00b7 Tk 270 per person",platform:"TBA",note:""},
+{id:"demo-dha",demo:true,tag:"\u0986\u0997\u09c7\u09b0 \u099f\u09bf\u0995\u09bf\u099f \u00b7 Previous ticket",name:"",from:"Dhaka \u00b7 Kamalapur",fromCode:"DAC",to:"Akhaura",toCode:"AKH",dep:"07:45",arr:"10:05",boarding:"07:15",date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"DHA",seat:"55",cls:"S_CHAIR",fare:"Tk 215",fareNote:"1 seat \u00b7 Dhaka \u2192 Akhaura",platform:"TBA",note:""}],
  texts:{noticeBn:"",noticeEn:""}
 };
 var T={
 bn:{title:"অ্যাডমিন প্যানেল",sub:"কুমিল্লা ভ্রমণ · সব কন্ট্রোল এক জায়গায়",heroT:"যা বদলাবেন, মূল সাইটে প্রয়োগ হবে",
 heroS:"সময়, দেরি, জায়গা, ভাড়া, বাজেট — বদলে “সেভ করুন” চাপলেই এই ফোন/ব্রাউজারে সাইট আপডেট হয়ে যাবে।",
-tabs:["🚂 ট্রেন ও দেরি","📍 জায়গা","💰 বাজেট ও ভাড়া","🧾 খরচ হিসাব","✍️ লেখা","🗂 ডেটা"],
+tabs:["🚂 ট্রেন ও দেরি","📍 জায়গা","💰 বাজেট ও ভাড়া","🎫 বোর্ডিং পাস","🧾 খরচ হিসাব","✍️ লেখা","🗂 ডেটা"],
 stArr:"কুমিল্লা পৌঁছানো",stDelay:"দেরি",stBudget:"বাজেট",stPlaces:"চালু জায়গা",min:"মিনিট",taka:"টাকা",
 trainT:"ট্রেনের সময়",trainS:"কমলাপুর অনুযায়ী সময় রাখুন। বিমানবন্দর থেকে উঠলেও এই সময়ই সাইটে দেখাবে।",
 outDep:"প্রভাতী ছাড়বে (ঢাকা)",outArr:"কুমিল্লা পৌঁছাবে",retDep:"গোধূলি ছাড়বে (কুমিল্লা)",retArr:"ঢাকা পৌঁছাবে",
@@ -216,6 +221,12 @@ expT:"খরচ হিসাব",expS:"প্রতিটা খরচ লিখ
 expNameL:"খরচের নাম",expAmtL:"টাকা",expAdd:"＋ যোগ করুন",expNamePh:"যেমন: সিএনজি ভাড়া",expDel:"মুছুন",expEmpty:"এখনো কোনো খরচ নেই। উপরে প্রথমটা যোগ করুন।",
 expSpent:"খরচ হয়েছে",expLeft:"বাজেটের বাকি",expOver:function(n){return "⚠ বাজেটের চেয়ে "+bn(n)+" টাকা বেশি!"},expOk:function(n){return bn(n)+" টাকা বাকি — বাজেটের মধ্যে আছে।"},
 textsT:"সাইটের লেখা",textsS:"শুধু এখানে লেখা নোটিশই মূল সাইটের উপরে লাল NOTICE টিকারে স্ক্রল করে দেখাবে, অন্য কোনো লেখা বা ট্যাগ থাকবে না। খালি রাখলে টিকার দেখাবে না। একাধিক নোটিশ হলে প্রতি লাইনে একটা লিখুন।",
+passT:"বোর্ডিং পাস",passS:"এখানে যতগুলো পাস যোগ করবেন, মূল সাইটে ততগুলোই দেখাবে। এখন ডেমো পাস দেখাচ্ছে — প্রথম রিয়েল পাস যোগ করলেই ডেমো চলে যাবে, রিয়েলটা বসবে। ডেমোটা রেখে দিতে চাইলে আগে “রিয়েল করুন” চাপুন। বদলে “সেভ করুন” চাপলেই Google Sheet হয়ে সবার ফোনে পৌঁছাবে।",
+passAdd:"＋ নতুন বোর্ডিং পাস যোগ করুন",passDel:"মুছুন",passDup:"কপি",passReal:"✓ রিয়েল করুন",passDemo:"ডেমো",passRealB:"রিয়েল",
+passEmpty:"কোনো পাস নেই — মূল সাইটে ডেমো পাস দেখাবে। উপরে প্রথম রিয়েল পাস যোগ করুন।",
+passDelAsk:"এই বোর্ডিং পাসটা মুছে যাবে। নিশ্চিত?",passAdded:"✓ রিয়েল পাস যোগ হয়েছে — ডেমো সরিয়ে দেওয়া হয়েছে, এখন সেভ করুন",
+passAdded2:"✓ নতুন পাস যোগ হয়েছে, এখন সেভ করুন",passMadeReal:"✓ রিয়েল করা হয়েছে, এখন সেভ করুন",
+pf:{tag:"ট্যাগ / লেবেল (ঐচ্ছিক)",name:"যাত্রীর নাম (ঐচ্ছিক)",from:"কোথা থেকে",fromCode:"কোড (যেমন DAC)",to:"কোথায়",toCode:"কোড (যেমন CUM)",dep:"ছাড়ার সময়",arr:"পৌঁছানোর সময়",boarding:"বোর্ডিং সময়",date:"তারিখ",train:"ট্রেনের নাম",trainNo:"ট্রেন নম্বর",coach:"কোচ",seat:"আসন নম্বর",cls:"শ্রেণি",fare:"ভাড়া",fareNote:"ভাড়ার নোট (ঐচ্ছিক)",platform:"প্ল্যাটফর্ম",note:"নোট (ঐচ্ছিক)"},
 noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticePh:"যেমন: কাল সকাল ৭টায় বিমানবন্দর স্টেশনে থাকবে",
 dataT:"ডেটা",dataS:"সেটিংস এই ব্রাউজারেই থাকে। অন্য ফোনে নিতে এক্সপোর্ট করে ফাইলটা পাঠান, সেখানে ইমপোর্ট করুন।",
 exp:"⬇ এক্সপোর্ট (JSON)",imp:"⬆ ইমপোর্ট",reset:"↺ আগের মতো করুন",saved:"✓ সেভ হয়েছে — মূল সাইটে প্রয়োগ",dirty:"● সেভ বাকি",clean:"✓ সেভ করা আছে",
@@ -229,7 +240,7 @@ syncFail:"⚠ এই ফোনে সেভ হয়েছে, কিন্ত�
 syncOff:"পাসওয়ার্ড দেওয়া হয়নি — শুধু এই ফোনে সেভ হয়েছে",pulled:"☁ Sheet থেকে সর্বশেষ সেটিংস এসেছে"},
 en:{title:"Admin Panel",sub:"Cumilla trip · everything in one place",heroT:"Changes apply to the main site",
 heroS:"Times, delay, places, fares, budget — edit and press Save; the site updates on this phone/browser.",
-tabs:["🚂 Train & delay","📍 Places","💰 Budget & fares","🧾 Expenses","✍️ Texts","🗂 Data"],
+tabs:["🚂 Train & delay","📍 Places","💰 Budget & fares","🎫 Boarding passes","🧾 Expenses","✍️ Texts","🗂 Data"],
 stArr:"Arrive Cumilla",stDelay:"Delay",stBudget:"Budget",stPlaces:"Places on",min:"min",taka:"Tk",
 trainT:"Train times",trainS:"Keep Kamalapur times, even though you board at Airport station.",
 outDep:"Provati departs (Dhaka)",outArr:"Arrives Cumilla",retDep:"Godhuli departs (Cumilla)",retArr:"Arrives Dhaka",
@@ -243,6 +254,12 @@ expT:"Expense tracker",expS:"Write each expense — see what is left of the budg
 expNameL:"Expense name",expAmtL:"Amount ৳",expAdd:"＋ Add",expNamePh:"e.g. CNG fare",expDel:"Delete",expEmpty:"No expenses yet. Add your first one above.",
 expSpent:"Spent",expLeft:"Left of budget",expOver:function(n){return "⚠ ৳"+n+" over budget!"},expOk:function(n){return "৳"+n+" left — within budget."},
 textsT:"Site texts",textsS:"Only the notice written here scrolls in the red NOTICE ticker at the top of the main site — no other text or tags. Leave empty to hide the ticker. For several notices, write one per line.",
+passT:"Boarding passes",passS:"Every pass you add here shows on the main site. Demo passes are showing now — adding the first real pass removes the demo and puts the real one in its place. To keep a demo pass, press “Make real” first. Press Save and it reaches every phone via Google Sheet.",
+passAdd:"＋ Add a new boarding pass",passDel:"Delete",passDup:"Copy",passReal:"✓ Make real",passDemo:"DEMO",passRealB:"REAL",
+passEmpty:"No passes — the main site shows the demo pass. Add your first real pass above.",
+passDelAsk:"This boarding pass will be deleted. Sure?",passAdded:"✓ Real pass added — demo removed, now press Save",
+passAdded2:"✓ New pass added, now press Save",passMadeReal:"✓ Made real, now press Save",
+pf:{tag:"Tag / label (optional)",name:"Passenger name (optional)",from:"From",fromCode:"Code (e.g. DAC)",to:"To",toCode:"Code (e.g. CUM)",dep:"Departure time",arr:"Arrival time",boarding:"Boarding time",date:"Date",train:"Train name",trainNo:"Train number",coach:"Coach",seat:"Seat number",cls:"Class",fare:"Fare",fareNote:"Fare note (optional)",platform:"Platform",note:"Note (optional)"},
 noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticePh:"e.g. Be at Airport station by 7 AM",
 dataT:"Data",dataS:"Settings live in this browser. Export to move them to another phone, then import there.",
 exp:"⬇ Export (JSON)",imp:"⬆ Import",reset:"↺ Reset to defaults",saved:"✓ Saved — applied to main site",dirty:"● Unsaved changes",clean:"✓ Saved",
@@ -300,6 +317,37 @@ function expHtml(x){
  +'<div><small>'+x.expLeft+" ("+money(budget)+')</small><b>'+money(Math.max(0,budget-total))+"</b></div></div>"
  +'<div class="expProg" aria-hidden="true"><i class="'+(total>budget?"over":"")+'" style="width:'+Math.min(100,budget?total/budget*100:0)+'%"></i></div>'
  +'<p class="expMsg" aria-live="polite">'+(total>budget?x.expOver(total-budget):x.expOk(budget-total))+"</p></section>"}
+
+/* boarding passes — synced in cfg.passes; demo until first real is added */
+function passHtml(x){
+ if(!Array.isArray(cfg.passes))cfg.passes=clone(DEFAULTS.passes);
+ var F=[["tag","text"],["name","text"],["from","text"],["fromCode","text"],["to","text"],["toCode","text"],
+  ["dep","time"],["arr","time"],["boarding","time"],["date","date"],["train","text"],["trainNo","text"],
+  ["coach","text"],["seat","text"],["cls","text"],["fare","text"],["fareNote","text"],["platform","text"],["note","text"]];
+ return '<section class="card"><h3>'+x.passT+'</h3><p class="hint">'+x.passS+'</p>'
+ +'<div class="btnRow" style="margin-bottom:16px"><button type="button" class="btn btnGold" data-passadd="1">'+x.passAdd+'</button></div>'
+ +(cfg.passes.length?cfg.passes.map(function(p,i){
+   return '<div class="place"><div class="pTop"><span class="num">'+num(i+1)+'</span><b>'
+    +esc((p.fromCode||"?")+" → "+(p.toCode||"?")+(p.seat?" · "+(p.coach?p.coach+"-":"")+p.seat:""))+'</b>'
+    +'<span class="passBadge '+(p.demo?"demo":"real")+'">'+(p.demo?x.passDemo:x.passRealB)+'</span><span class="sp"></span>'
+    +'<button type="button" class="mini" data-passmove="-1" data-i="'+i+'" '+(i===0?"disabled":"")+' aria-label="Up">↑</button>'
+    +'<button type="button" class="mini" data-passmove="1" data-i="'+i+'" '+(i===cfg.passes.length-1?"disabled":"")+' aria-label="Down">↓</button></div>'
+    +'<div class="grid">'+F.map(function(f){
+      return '<label><span>'+x.pf[f[0]]+'</span><input type="'+f[1]+'" data-pass="'+i+'" data-k="'+f[0]+'" value="'+esc(p[f[0]]||"")+'"></label>'}).join("")
+    +'</div><div class="btnRow" style="margin-top:14px">'
+    +(p.demo?'<button type="button" class="btn btnP" data-passreal="'+i+'">'+x.passReal+'</button>':"")
+    +'<button type="button" class="btn btnG" data-passdup="'+i+'">'+x.passDup+'</button>'
+    +'<button type="button" class="btn btnRed" data-passdel="'+i+'">'+x.passDel+'</button>'
+    +'</div></div>'}).join("")
+  :'<p class="expEmpty">'+x.passEmpty+'</p>')
+ +'</section>'}
+function newPass(){
+ return {id:"p"+Date.now(),demo:false,tag:"",name:"",
+  from:"Dhaka · Kamalapur",fromCode:"DAC",to:"Cumilla",toCode:"CUM",
+  dep:cfg.train.outDep||"07:45",arr:cfg.train.outArr||"10:51",boarding:"07:15",
+  date:"2026-12-24",train:"Mahanagar Provati",trainNo:"704",coach:"",seat:"",
+  cls:"S_CHAIR",fare:"",fareNote:"",platform:"TBA",note:""}}
+
 function render(){
  document.documentElement.lang=lang;
  document.getElementById("lBN").classList.toggle("on",lang==="bn");
@@ -366,8 +414,10 @@ function render(){
       +'<input type="number" min="0" data-quick="'+i+'" data-k="amt" value="'+it.amt+'" aria-label="Tk"></div>'}).join("")
    +"</section>";
  }else if(tab===3){
-  h=expHtml(x);
+  h=passHtml(x);
  }else if(tab===4){
+  h=expHtml(x);
+ }else if(tab===5){
   h='<section class="card"><h3>'+x.textsT+'</h3><p class="hint">'+x.textsS+"</p>"
    +'<label><span>'+x.noticeBn+'</span><textarea data-path="texts.noticeBn" placeholder="'+esc(x.noticePh)+'">'+esc(cfg.texts.noticeBn)+"</textarea></label>"
    +'<label style="margin-top:14px"><span>'+x.noticeEn+'</span><textarea data-path="texts.noticeEn" placeholder="e.g. Be at Airport station by 7 AM">'+esc(cfg.texts.noticeEn)+"</textarea></label></section>";
@@ -395,7 +445,7 @@ document.getElementById("panels").addEventListener("input",function(e){
   if(dv&&el.dataset.path==="train.delay"){dv.textContent=cfg.train.delay?num(cfg.train.delay)+" "+t().min:t().onTime;
    var r=document.getElementById("delayRange");if(r)r.value=Math.min(180,cfg.train.delay)}
   return}
- var groups=[["place",cfg.places],["item",cfg.budgetItems],["quick",cfg.quickFares]];
+ var groups=[["place",cfg.places],["item",cfg.budgetItems],["quick",cfg.quickFares],["pass",cfg.passes||[]]];
  for(var g=0;g<groups.length;g++){var key=groups[g][0];
   if(el.dataset[key]!=null){var obj=groups[g][1][+el.dataset[key]],k=el.dataset.k;
    obj[k]=el.type==="checkbox"?el.checked:el.type==="number"?Math.max(0,+el.value||0):el.value;
@@ -413,6 +463,24 @@ document.getElementById("panels").addEventListener("click",function(e){
  if(q){var f=(cfg.quickFares||[])[+q.dataset.exq];if(f)addExp(lang==="bn"?(f.bn||f.en):(f.en||f.bn),f.amt);return}
  var d=e.target.closest("[data-exdel]");
  if(d){expenses.splice(+d.dataset.exdel,1);saveExp();render();return}
+
+ if(e.target.closest("[data-passadd]")){
+  if(!Array.isArray(cfg.passes))cfg.passes=[];
+  var hadDemo=cfg.passes.some(function(p){return p.demo});
+  cfg.passes=cfg.passes.filter(function(p){return !p.demo});
+  cfg.passes.push(newPass());markDirty();render();
+  toast(hadDemo?t().passAdded:t().passAdded2);return}
+ var pr=e.target.closest("[data-passreal]");
+ if(pr){cfg.passes[+pr.dataset.passreal].demo=false;markDirty();render();toast(t().passMadeReal);return}
+ var pd=e.target.closest("[data-passdel]");
+ if(pd){if(confirm(t().passDelAsk)){cfg.passes.splice(+pd.dataset.passdel,1);markDirty();render()}return}
+ var pu=e.target.closest("[data-passdup]");
+ if(pu){var cp=clone(cfg.passes[+pu.dataset.passdup]);cp.id="p"+Date.now();cp.demo=false;
+  cfg.passes.splice(+pu.dataset.passdup+1,0,cp);markDirty();render();return}
+ var pm=e.target.closest("[data-passmove]");
+ if(pm){var pi=+pm.dataset.i,pj=pi+(+pm.dataset.passmove);
+  var pt=cfg.passes[pi];cfg.passes[pi]=cfg.passes[pj];cfg.passes[pj]=pt;
+  markDirty();render();return}
  var mv=e.target.closest("[data-move]");
  if(mv){var i=+mv.dataset.i,j=i+(+mv.dataset.move);
   var tmp=cfg.places[i];cfg.places[i]=cfg.places[j];cfg.places[j]=tmp;
