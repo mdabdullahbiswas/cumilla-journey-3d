@@ -2470,3 +2470,24 @@ html[lang=bn] #placePop .ppHist{font-size:16.5px;line-height:1.85}
  .gpsLiveAdvice{font-size:14.5px;padding:11px 12px}
 }
 @media(prefers-reduced-motion:reduce){.gpsLiveBadge i{animation:none}}
+
+/* ===== single premium close button (2026-12-18) =====
+   The place popup gallery reused gal(), whose fullscreen (.zm) button
+   sits top-right — directly under the popup close (.ppX) — so two
+   overlapping circles showed. Move fullscreen to the photo's
+   bottom-right corner: close stays alone at top-right.
+   Focus ring goes inside the circle so auto-focus on open never
+   draws a second offset ring around close/lightbox controls. */
+#placePop .zm{top:auto;bottom:12px;right:12px;z-index:4;width:40px;height:40px;font-size:17px}
+#placePop .ppX,#lb .x,#bpLb .bpX{
+ border:1px solid rgba(245,196,67,.75);
+ background:linear-gradient(155deg,rgba(16,70,38,.88),rgba(5,26,14,.88));
+ color:#ffe9a8;
+ box-shadow:0 12px 26px -12px rgba(0,0,0,.85)}
+#placePop .ppX:focus-visible,#lb button:focus-visible,#bpLb .bpX:focus-visible,
+#bpLb .bpPv:focus-visible,#bpLb .bpNx:focus-visible,.zm:focus-visible{
+ outline:none;border-color:#ffe9a8;
+ box-shadow:inset 0 0 0 1px #ffe9a8,
+  0 12px 26px -12px rgba(0,0,0,.85)}
+/* Lightbox fully opaque: popup close must not ghost through behind it */
+#lb{background:#04120a}
