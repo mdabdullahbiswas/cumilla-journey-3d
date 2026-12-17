@@ -24,7 +24,7 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 <script src="translate.js"></script>
 <script>if(window.CumillaSync)CumillaSync.watch();</script>
 <link rel="preload" as="image" href="assets/hero-station.webp" fetchpriority="high" media="(min-width:721px)">
-<link rel="stylesheet" href="style.css?v=de5f1d3a">
+<link rel="stylesheet" href="style.css?v=dbe24202">
 </head>
 <body>
 <div class="bar" id="topBar"><a class="brandL" href="#home" aria-label="Home"><b id="logo"></b></a><span class="bctl" id="ctlPanel"><span class="ctlRow"><span class="ctlLab">ভাষা · Language</span><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span></span><span class="ctlRow"><span class="ctlLab">থিম · Theme</span><button id="bTh" aria-label="Toggle theme"></button></span></span><button id="bSet" type="button" aria-label="ভাষা ও থিম / Language and theme" aria-expanded="false" aria-controls="ctlPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="15" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
@@ -414,6 +414,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <p class="jrLiveDead" id="jrLiveDead"></p>
 </div>
 <div class="jr" id="jr"><div class="eng">🚂</div><div id="stops"></div></div></section>
+<div id="placePop" hidden>
+<div class="ppBackdrop" data-pp-close></div>
+<div class="ppCard" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+<button class="ppX" type="button" data-pp-close aria-label="Close">&#10005;</button>
+<div id="ppBody"></div>
+</div>
+</div>
 <section id="pray"><h2 class="s" id="ptT"></h2><p class="sub" id="ptS"></p><p class="pt-v" id="ptV"></p><div class="pt-panel" id="ptP"><div class="pt-vis"><div class="pt-bar" aria-hidden="true"><div class="bands"></div></div></div><div class="pt-leg" id="ptL"></div><div class="pt-cols" id="ptC"></div></div><small class="pt-n" id="ptN"></small></section>
 
 <script>
@@ -837,6 +844,75 @@ function renderPasses(b_){
  window.__bpList=list;window.__bpBn=b_;
 }
 
+
+/* ===== Place details popup: history + full info, Maps/Route inside ===== */
+var HIST={
+w:{bn:"দ্বিতীয় বিশ্বযুদ্ধে নিহত কমনওয়েলথ সৈনিকদের সমাধিক্ষেত্র। সারি সারি সমাধিফলক আর যত্নে রাখা সবুজ ঘাসের মাঠ এর পরিচয়; রক্ষণাবেক্ষণ করে কমনওয়েলথ ওয়ার গ্রেভস কমিশন।",
+   en:"A Commonwealth war cemetery for servicemen who died in the Second World War. Rows of headstones in carefully kept green grounds, maintained by the Commonwealth War Graves Commission."},
+p:{bn:"লোককথার রাণী ময়নামতির নামে পরিচিত এই টিলার ওপর একসময় প্রাসাদ ছিল। এখন ভিত্তি আর ধ্বংসাবশেষই আছে, তবে ওপর থেকে চারপাশের সবুজ দৃশ্য সুন্দর।",
+   en:"This hilltop is linked in local legend with Queen Mainamati. Only foundations and ruins of the palace remain, but the green view from the top is lovely."},
+u:{bn:"২০০৬ সালে প্রতিষ্ঠিত কুমিল্লা বিশ্ববিদ্যালয় কোটবাড়িতে, লালমাই পাহাড়ের ঢালে। লাল মাটি, সবুজ টিলা আর লেক মিলিয়ে ক্যাম্পাসটা ছবির জন্য দারুণ।",
+   en:"Founded in 2006, Comilla University sits at Kotbari on the slope of the Lalmai ridge. Red earth, green hills and a lake make the campus very photogenic."},
+s:{bn:"অষ্টম শতকে দেব বংশের রাজা ভবদেবের আমলে তৈরি বৌদ্ধ বিহার। মাঝখানে মন্দির আর চারদিকে সারি সারি ভিক্ষুদের কক্ষ — ময়নামতির সবচেয়ে বিখ্যাত ধ্বংসাবশেষ।",
+   en:"An 8th-century Buddhist monastery built under King Bhava Deva of the Deva dynasty. A central temple surrounded by rows of monks' cells — Mainamati's most famous ruin."},
+m:{bn:"শালবন বিহারসহ ময়নামতির নানা জায়গায় খননে পাওয়া মূর্তি, মুদ্রা, তাম্রশাসন ও মৃৎপাত্র এখানে রাখা আছে। ধ্বংসাবশেষ দেখার পর ইতিহাসটা এখানে পরিষ্কার হয়।",
+   en:"Statues, coins, copper plates and pottery excavated at Shalban Vihara and other Mainamati sites are kept here. After the ruins, the history becomes clear here."},
+n:{bn:"শালবন বিহারের কাছেই আধুনিক এই বৌদ্ধ বিহার, ভেতরে বড় সোনালি বুদ্ধমূর্তি। এটি সক্রিয় উপাসনালয়, তাই শান্তভাবে ঘুরে দেখতে হয়।",
+   en:"A modern Buddhist monastery near Shalban Vihara, with a large golden Buddha statue inside. It is an active place of worship, so visit quietly."},
+r:{bn:"ষষ্ঠ–সপ্তম শতকের মন্দির ও বিহারের ধ্বংসাবশেষ এই ছোট টিলায়। খননে এখানে ব্রোঞ্জের মূর্তিসহ নানা নিদর্শন পাওয়া গেছে।",
+   en:"Ruins of a 6th–7th century temple and monastery on this small hill. Excavations here found bronze statues and other artefacts."},
+i2:{bn:"রূপবান মুড়ার উল্টো দিকের টিলায় ধাপে ধাপে সাজানো প্রাচীন বৌদ্ধ স্তূপ ও বিহারের ধ্বংসাবশেষ। ওপর থেকে লালমাই পাহাড়ের দৃশ্য মেলে।",
+   en:"Terraced ruins of an ancient Buddhist stupa and monastery on the hill across from Rupban Mura, with views over the Lalmai ridge."},
+d:{bn:"কুমিল্লা শহরের মাঝে বড় এই দিঘি পঞ্চদশ শতকে ত্রিপুরার রাজা ধর্মমাণিক্যের খনন করা বলে পরিচিত। পাড়ের হাঁটাপথ আর সন্ধ্যার আলো এর সৌন্দর্য।",
+   en:"This large lake in the heart of Cumilla is said to have been dug in the 15th century by King Dharma Manikya of Tripura. The lakeside path and evening light are its charm."}};
+var PPL={bn:{details:"বিস্তারিত",hist:"ইতিহাস",how:"কীভাবে যাবেন",fare:"ভাড়া",entry:"প্রবেশ",time:"সময়",close:"বন্ধ করুন"},
+en:{details:"Details",hist:"History",how:"How to get there",fare:"Fare",entry:"Entry",time:"Time",close:"Close"}};
+var ppIdx=-1,ppLast=null;
+function ppEsc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ppBuild(i){
+ var t=D[lang],s=t.stops[i],L=PPL[lang];if(!s)return;
+ var hist=(HIST[s.i]||{})[lang]||s.d;
+ var rows=[[L.time,s.m.join(" · ")],[L.how,s.h]];
+ if(s.r)rows.push([L.fare,s.r]);
+ rows.push([L.entry,s.f]);
+ $("ppBody").innerHTML=gal(s.i,s.n)
+ +'<div class="ppTx"><div class="ppHead"><i>'+(lang==="bn"?bn(i+1):i+1)+'</i><h3 id="ppTitle">'+ppEsc(s.n)+'</h3></div>'
+ +'<div class="meta">'+s.m.map(function(x){return '<span>'+ppEsc(x)+'</span>'}).join("")+'<span class="fee">'+ppEsc(s.f)+'</span></div>'
+ +'<h4 class="ppHistT">'+L.hist+'</h4><p class="ppHist">'+ppEsc(hist)+'</p>'
+ +'<p class="ppDesc">'+ppEsc(s.d)+'</p>'
+ +(s.a?'<div class="alertchip '+s.a[0]+'" role="note"><span class="al-ico" aria-hidden="true">'+s.a[1]+'</span><span>'+ppEsc(s.a[2])+'</span></div>':'')
+ +'<dl class="ppRows">'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+ppEsc(r[1])+'</dd></div>'}).join("")+'</dl>'
+ +loc(s,t.stops[i-1])
+ +'</div>';
+ var x=document.querySelector("#placePop .ppX");if(x)x.setAttribute("aria-label",L.close);
+ var card=document.querySelector("#placePop .ppCard");if(card)card.scrollTop=0;
+}
+function ppOpen(i){
+ var pop=$("placePop");if(!pop||!D[lang].stops[i])return;
+ ppIdx=i;ppLast=document.activeElement;ppBuild(i);
+ pop.hidden=false;document.body.style.overflow="hidden";
+ requestAnimationFrame(function(){pop.classList.add("open")});
+ var x=pop.querySelector(".ppX");if(x)x.focus();
+}
+function ppClose(){
+ var pop=$("placePop");if(!pop||pop.hidden)return;
+ pop.classList.remove("open");pop.hidden=true;ppIdx=-1;
+ document.body.style.overflow="";
+ if(ppLast&&ppLast.focus)ppLast.focus();
+}
+function ppRefresh(){if(ppIdx>=0)ppBuild(ppIdx)}
+document.addEventListener("click",function(e){
+ var pop=$("placePop");
+ if(pop&&!pop.hidden&&e.target.closest&&e.target.closest("[data-pp-close]")){ppClose();return}
+ if(!e.target.closest)return;
+ if(e.target.closest("#placePop"))return;
+ var st=e.target.closest("#stops .st");if(!st)return;
+ if(e.target.closest(".ph"))return; /* photo tap = fullscreen lightbox, swipe = gallery */
+ ppOpen(+st.dataset.stop);
+});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape")ppClose();
+});
 function render(){var t=D[lang];document.documentElement.lang=lang;document.title=lang==="en"?"Cumilla · Day Trip":"কুমিল্লা · ভ্রমণ";
 $("bEN").setAttribute("aria-pressed",lang==="en");$("bBN").setAttribute("aria-pressed",lang==="bn");
 ["logo","tag","h1","lead","bpT","rT","rS","pT","pS","fT"].forEach(function(k){$(k).textContent=t[k]});
@@ -845,7 +921,7 @@ $("chips").innerHTML=t.chips.map(function(c){return '<div class="chip'+(c[2]?' y
 var b_=lang==="bn";renderPasses(b_);
 $("dOut").innerHTML='<summary>'+t.tOut+'</summary><small>'+t.tr+'</small>'+tbl(t.out);
 $("dBack").className="rv in";$("dBack").innerHTML='<summary>'+t.tBack+'</summary>'+tbl(t.back);
-$("stops").innerHTML=t.stops.map(function(s,i){return '<div class="st rv"><span class="dot"></span><div class="sign"><i>'+(lang==="bn"?bn(i+1):i+1)+'</i>'+s.n+'</div><div class="cd">'+gal(s.i,s.n)+'<div class="tx"><div class="hop">'+s.h+'</div>'+(s.r?'<div class="farechip">'+s.r+'</div>':'')+'<p>'+s.d+'</p>'+(s.a?'<div class="alertchip '+s.a[0]+'" role="note"><span class="al-ico" aria-hidden="true">'+s.a[1]+'</span><span>'+s.a[2]+'</span></div>':'')+'<div class="meta">'+s.m.map(function(x){return '<span>'+x+'</span>'}).join("")+'<span class="fee">'+s.f+'</span></div>'+loc(s,t.stops[i-1])+'</div></div></div>'}).join("");
+$("stops").innerHTML=t.stops.map(function(s,i){return '<div class="st rv" data-stop="'+i+'"><span class="dot"></span><button type="button" class="sign" aria-haspopup="dialog"><i>'+(lang==="bn"?bn(i+1):i+1)+'</i>'+s.n+'</button><div class="cd">'+gal(s.i,s.n)+'<div class="tx"><div class="meta">'+s.m.map(function(x){return '<span>'+x+'</span>'}).join("")+'<span class="fee">'+s.f+'</span></div>'+(s.r?'<div class="fareLine"><span class="fareIco" aria-hidden="true">\u09f3</span>'+s.r.split("\u00b7")[0].trim()+'</div>':'')+'<button type="button" class="detailsBtn" aria-haspopup="dialog">'+PPL[lang].details+' <span aria-hidden="true">\u203a</span></button></div></div></div>'}).join("");ppRefresh();
 fullRoute(t);var PKI=["🎫","🔋","💧","🧥","🧻","🪪","💵","👟","🥜","💊","🧢","🧣","🕌"],pkh="";t.pkg.forEach(function(g){pkh+='<li class="pk-h"><span>'+g[0]+'</span><em data-g="'+g[1].join(",")+'"></em></li>';g[1].forEach(function(i){pkh+='<li class="pk-i"><label><input type="checkbox" data-i="'+i+'"'+(chk[i]?" checked":"")+'><span class="pk-t">'+t.pack[i]+'</span><span class="pk-ic" aria-hidden="true">'+PKI[i]+'</span></label></li>'})});$("pack").innerHTML=pkh;window.pkUpd&&pkUpd();
 $("bTh").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀":"☾";watch();renderLive();if(window.jrMeasure)requestAnimationFrame(function(){jrMeasure();prog()})}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");}})},{threshold:.18});
