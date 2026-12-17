@@ -24,7 +24,7 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 <script src="translate.js"></script>
 <script>if(window.CumillaSync)CumillaSync.watch();</script>
 <link rel="preload" as="image" href="assets/hero-station.webp" fetchpriority="high" media="(min-width:721px)">
-<link rel="stylesheet" href="style.css?v=4566d720">
+<link rel="stylesheet" href="style.css?v=5cb2316d">
 </head>
 <body>
 <div class="bar" id="topBar"><a class="brandL" href="#home" aria-label="Home"><b id="logo"></b></a><span class="bctl" id="ctlPanel"><span class="ctlRow"><span class="ctlLab">ভাষা · Language</span><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span></span><span class="ctlRow"><span class="ctlLab">থিম · Theme</span><button id="bTh" aria-label="Toggle theme"></button></span></span><button id="bSet" type="button" aria-label="ভাষা ও থিম / Language and theme" aria-expanded="false" aria-controls="ctlPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="15" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
@@ -489,6 +489,12 @@ bn:{h:"ভ্রমণের হিসাব",
  refund:"ফেরত পাবেন ",owes:"দিতে হবে ",settled:"মেটানো",completed:"✓ ভ্রমণ সম্পন্ন",notYet:"হিসাব লাইভ চলছে। কে কত দেবেন আর কে কত ফেরত পাবেন — ভ্রমণ সম্পন্ন হলেই শেষ হিসাব দেখাবে।",
  empty:"অ্যাডমিন প্যানেলে যাত্রী, জমা আর খরচ যোগ করলেই এখানে সবার জন্য লাইভ দেখাবে।"}};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function validPhoto(v){return typeof v==="string"&&v.length<=16000&&
+ /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(v)}
+function avatar(photo,name){
+ return '<span class="bgx-av'+(validPhoto(photo)?" has":"")+'">'
+  +(validPhoto(photo)?'<img src="'+photo+'" alt="" loading="lazy" decoding="async">'
+    :esc(Array.from(String(name||"").trim())[0]||""))+'</span>'}
 function dg(s){return String(s).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})}
 function fm(v,b){var s=Math.round(Math.abs(v)).toLocaleString("en-US");return (v<0?"−":"")+(b?dg(s)+" টাকা":"৳"+s)}
 function sum(a,f){return a.reduce(function(t,x){return t+f(x)},0)}
@@ -518,8 +524,10 @@ function ledger(){
  function addName(obj,base){var nm=obj&&(obj[base]||obj[base+"Bn"]||obj[base+"En"]);if(!nm)return;
   var k=nameKey(obj,base)||String(nm).toLowerCase().trim();
   if(seen[k]){if(!seen[k].nameBn&&obj[base+"Bn"])seen[k].nameBn=obj[base+"Bn"];
-   if(!seen[k].nameEn&&obj[base+"En"])seen[k].nameEn=obj[base+"En"];return}
-  seen[k]={key:k,name:nm,nameBn:obj[base+"Bn"],nameEn:obj[base+"En"]};names.push(seen[k])}
+   if(!seen[k].nameEn&&obj[base+"En"])seen[k].nameEn=obj[base+"En"];
+   if(!seen[k].photo&&validPhoto(obj.photo))seen[k].photo=obj.photo;return}
+  seen[k]={key:k,name:nm,nameBn:obj[base+"Bn"],nameEn:obj[base+"En"],
+   photo:validPhoto(obj.photo)?obj.photo:null};names.push(seen[k])}
  /* every derived name counts, like admin allTravellers(): explicit travellers +
     real boarding-pass names + who deposited + who spent. BN/EN forms of the
     same person dedupe through nameKey, so the count matches the rows below. */
@@ -538,7 +546,7 @@ function ledger(){
  var rows=names.map(function(person){
   var dep=sum(pays.filter(function(x){return nameKey(x,"name")===person.key}),function(x){return amt(x.amt)});
   var own=sum(exps.filter(function(x){return x.own&&nameKey(x,"by")===person.key}),function(x){return x.amt});
-  var paid=dep+own;return{name:person.name,nameBn:person.nameBn,nameEn:person.nameEn,
+  var paid=dep+own;return{photo:person.photo,name:person.name,nameBn:person.nameBn,nameEn:person.nameEn,
    dep:dep,own:own,paid:paid,net:paid-share}});
  return{trav:trav,pays:pays,exps:exps,names:names,collected:collected,ownTotal:ownTotal,
   totalExp:totalExp,balance:balance,share:share,rows:rows,
@@ -567,7 +575,7 @@ function draw(){var b=document.documentElement.lang==="bn",t=T[b?"bn":"en"],$=fu
    var rname=dispV(r,"name",b);
    var sub=(r.own?t.dep+' '+fm(r.dep,b)+' · '+t.own+' '+fm(r.own,b):'')
     +(c.completed?(r.own?' · ':'')+t.shareEach+' '+fm(c.share,b):'');
-   return'<li><span class="bgx-av">'+esc(Array.from(rname)[0]||"")+'</span><div><b>'+esc(rname)+'</b>'
+   return'<li>'+avatar(r.photo,rname)+'<div><b>'+esc(rname)+'</b>'
     +(sub?'<small>'+sub+'</small>':'')+'</div>'+chip
     +'<div class="bgx-tr" aria-hidden="true"><i style="width:'+w+'%"></i></div></li>'}).join("")+'</ul>';
   if(!c.completed)h+='<p class="bgx-n2">'+t.notYet+'</p>';
