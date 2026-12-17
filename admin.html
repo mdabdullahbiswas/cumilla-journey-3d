@@ -474,7 +474,7 @@ html[data-theme=dark] .ledChip{color:#ffe9a8}
 @media(max-width:640px){.ledSub .travToggle{min-height:44px;padding:9px 13px}}
 @media(prefers-reduced-motion:reduce){.ledCard .travAddForm{animation:none}}
 
-/* accounts merged into one card: summary + members + add + expenses (2026-12-18) */
+/* accounts merged into one card: summary + expenses + members + add (2026-12-18) */
 .ledSub{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
 .ledSub:before{content:"";flex:none;width:26px;height:4px;border-radius:99px;
  background:linear-gradient(90deg,var(--gold),var(--g2))}
@@ -617,6 +617,56 @@ html[data-theme=dark] .memPaidTxt{color:#ffe9a8}
 @media(prefers-reduced-motion:reduce){
  .gpsRadar.on i,.gpsRadar.on:after,.gpsWait i,.gpsLive i{animation:none}
  .gpsProg i{transition:none}}
+
+/* packing item editor (2026-12-18): premium rows instead of textarea */
+.packHead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.packHead h3{flex:1;margin:0}
+.packCount{flex:none;font-size:12.5px;font-weight:900;color:#5a4300;
+ background:linear-gradient(100deg,#ffe9a8,var(--gold));border:1px solid rgba(217,165,31,.55);
+ border-radius:999px;padding:5px 13px;box-shadow:0 8px 18px -12px rgba(217,165,31,.9)}
+.packSub{color:var(--mute);font-weight:650;font-size:13.5px;margin:0 0 14px}
+.packList{display:flex;flex-direction:column;gap:10px}
+.packRow{display:flex;align-items:center;gap:9px;padding:10px 10px 10px 13px;
+ border:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));border-radius:18px;
+ background:linear-gradient(120deg,color-mix(in srgb,var(--surf) 86%,var(--gold)),var(--surf) 58%,color-mix(in srgb,var(--surf) 92%,var(--sky)));
+ box-shadow:0 16px 32px -28px rgba(15,90,46,.75);animation:packIn .3s cubic-bezier(.2,.9,.3,1) both}
+@keyframes packIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.packDot{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(145deg,#0f5a2e,#1b8a47);color:#ffe9a8;font-size:13px;font-weight:900;
+ border:1px solid rgba(245,196,67,.65);box-shadow:0 8px 16px -10px rgba(15,90,46,.9)}
+.packMain{flex:1;min-width:0}
+.packMain input{width:100%;min-height:46px;padding:10px 13px;border-radius:13px;font-size:15.5px}
+.packEn{display:block;margin:5px 3px 0;font-size:12.5px;font-weight:700;color:var(--mute);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.packEn:empty{display:none}
+.packTools{flex:none;display:flex;gap:6px}
+.packBtn{width:40px;height:44px;border-radius:13px;cursor:pointer;font:inherit;font-size:16px;font-weight:900;
+ border:1px solid color-mix(in srgb,var(--gold) 42%,var(--line));color:var(--ink);
+ background:linear-gradient(180deg,var(--surf),color-mix(in srgb,var(--surf) 86%,var(--gold)));
+ transition:.15s}
+.packBtn:hover:not(:disabled){transform:translateY(-1px)}
+.packBtn:active:not(:disabled){transform:scale(.94)}
+.packBtn:disabled{opacity:.32;cursor:default}
+.packBtn.del{color:var(--red);border-color:color-mix(in srgb,var(--red) 42%,transparent);
+ background:color-mix(in srgb,var(--red) 9%,var(--surf))}
+.packAdd{width:100%;margin-top:12px;min-height:54px;border-radius:17px;cursor:pointer;font:inherit;
+ font-size:16px;font-weight:900;color:#07351b;border:1.5px dashed color-mix(in srgb,var(--gold) 72%,var(--line));
+ background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 34%,var(--surf)),color-mix(in srgb,var(--sky) 30%,var(--surf)));
+ transition:.15s}
+.packAdd:hover{transform:translateY(-1px)}
+.packAdd:active{transform:scale(.985)}
+.packEmpty{color:var(--mute);font-weight:700;text-align:center;margin:6px 0 2px;
+ border:1.5px dashed var(--line);border-radius:16px;padding:18px 12px}
+@media(min-width:700px){.packList{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+ .packRow{gap:7px;padding:9px 8px 9px 10px;border-radius:16px}
+ .packDot{display:none}
+ .packTools{gap:5px}
+ .packMain input{min-height:50px;font-size:16px;padding:11px 12px}
+ .packBtn{width:36px;height:46px}
+ .packAdd{min-height:56px}
+}
+@media(prefers-reduced-motion:reduce){.packRow{animation:none}.packBtn,.packAdd{transition:none}}
 </style>
 
 </head>
@@ -691,7 +741,7 @@ outDep:"প্রভাতী ছাড়বে (ঢাকা)",outArr:"কু�
 deadline:"ধর্মসাগর ছাড়ার ডেডলাইন",delayT:"দেরি (মিনিট)",
 onTime:"সময়মতো",placesT:"যাত্রাপথ",
 nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"থাকার সময় (মিনিট)",travel:"যেতে সময় (মিনিট)",skipAt:"দেরিতে বাদ (মিনিট)",
-fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"রুট ও পিনের রঙ",internal:"ভেতরের স্টপ",prayerT:"নামাজের সময়",packT:"প্যাকিং",packLine:"প্রতি লাইনে একটি",routeT:"রুট ও মানচিত্র",
+fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"রুট ও পিনের রঙ",internal:"ভেতরের স্টপ",prayerT:"নামাজের সময়",packT:"প্যাকিং",packLine:"বাংলায় লিখুন — ইংরেজি নিজে থেকে হবে",packAdd:"＋ নতুন আইটেম যোগ করুন",packPh:"আইটেমের নাম",packEmpty:"কোনো আইটেম নেই।",packDel:"মুছুন",packUp:"উপরে নিন",packDown:"নিচে নিন",packCount:function(n){return bn(n)+"টি আইটেম"},routeT:"রুট ও মানচিত্র",
 items:"বাজেটের ভাগ",quick:"দ্রুত খরচ বাটন",sum:"ভাগগুলোর যোগফল",
 expT:"খরচ হিসাব",
 expNameL:"খরচের নাম",expAmtL:"টাকা",expAdd:"＋ যোগ করুন",expDel:"মুছুন",expEmpty:"কোনো খরচ নেই।",
@@ -732,7 +782,7 @@ outDep:"Provati departs (Dhaka)",outArr:"Arrives Cumilla",retDep:"Godhuli depart
 deadline:"Leave Dharmasagar deadline",delayT:"Delay (minutes)",
 onTime:"On time",placesT:"Journey",
 nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"Stay (minutes)",travel:"Travel (minutes)",skipAt:"Skip when late (min)",
-fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"Route & pin colour",internal:"Internal stop",prayerT:"Prayer times",packT:"Packing",packLine:"Bangla — one per line",routeT:"Route & map",
+fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"Route & pin colour",internal:"Internal stop",prayerT:"Prayer times",packT:"Packing",packLine:"Type in Bangla — English fills itself",packAdd:"＋ Add new item",packPh:"Item name (Bangla)",packEmpty:"No items yet.",packDel:"Delete",packUp:"Move up",packDown:"Move down",packCount:function(n){return n+(n===1?" item":" items")},routeT:"Route & map",
 items:"Budget breakdown",quick:"Quick expense buttons",sum:"Breakdown total",
 expT:"Expense tracker",
 expNameL:"Expense name",expAmtL:"Amount ৳",expAdd:"＋ Add",expDel:"Delete",expEmpty:"No expenses.",
@@ -928,20 +978,31 @@ function fillSingle(obj,base,kind){
  return setVariants(obj,base,orig,kind)}
 function packingSyncEn(v){
  return v.split(/\r?\n/).map(function(l){return l.trim()?I18N.bothSync(l,"text").en:""}).join("\n")}
+function packingPreserveEn(v){
+ /* unchanged items keep their existing English; only new/changed lines
+    get the instant dictionary version (online translation refines all) */
+ var oldBn=String(cfg.packingBn||"").split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean),
+  oldEn=String(cfg.packingEn||"").split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean),
+  map={};
+ oldBn.forEach(function(l,i){if(oldEn[i])(map[l]=map[l]||[]).push(oldEn[i])});
+ return v.split(/\r?\n/).map(function(l){l=l.trim();if(!l)return "";
+  if(map[l]&&map[l].length)return map[l].shift();
+  return I18N?I18N.bothSync(l,"text").en:""}).join("\n")}
 function schedulePacking(v){
  /* Bangla is the only input; English is derived, never typed. Instant
     dictionary version first, online translation refines it. Stale
     results are dropped so fast typing / saving cannot revert the list. */
+ var keepEn=packingPreserveEn(v);
  cfg.packingBn=v;
  if(!v.trim()){cfg.packingEn="";clearTimeout(autoTimers.packing);autoSeq.packing=(autoSeq.packing||0)+1;return}
- if(I18N)cfg.packingEn=packingSyncEn(v);
+ cfg.packingEn=keepEn;
  var seq=(autoSeq.packing=(autoSeq.packing||0)+1);
  scheduleAuto("packing",function(){
   if(autoSeq.packing!==seq||cfg.packingBn!==v||!I18N)return;
   I18N.translate(v,"en","text").then(function(en){
-   if(autoSeq.packing===seq&&cfg.packingBn===v){cfg.packingEn=en;markDirty()}
+   if(autoSeq.packing===seq&&cfg.packingBn===v){cfg.packingEn=en;markDirty();paintPackEn()}
   }).catch(function(){
-   if(autoSeq.packing===seq&&cfg.packingBn===v)cfg.packingEn=packingSyncEn(v)})})}
+   if(autoSeq.packing===seq&&cfg.packingBn===v){cfg.packingEn=keepEn;paintPackEn()}})})}
 function fillPacking(){
  clearTimeout(autoTimers.packing);autoSeq.packing=(autoSeq.packing||0)+1;
  normCfg();var src=cfg.packingBn||"";
@@ -950,7 +1011,48 @@ function fillPacking(){
  return I18N.translate(src,"en","text").then(function(en){
   if(cfg.packingBn!==src)return fillPacking();
   cfg.packingEn=en}).catch(function(){
-  if(cfg.packingBn===src)cfg.packingEn=packingSyncEn(src)})}
+  if(cfg.packingBn===src&&packEnLines().length!==src.split(/\r?\n/).filter(function(l){return l.trim()}).length)cfg.packingEn=packingSyncEn(src)})}
+/* Packing editor: rows are a draft of packingBn lines. Saved data stays
+   newline text (packingBn/packingEn), so the public site is unchanged;
+   empty rows live only in the draft and are never saved. */
+var packDraft=null,packDraftBase=null;
+function packRows(){
+ if(packDraft==null||(!isDirty&&cfg.packingBn!==packDraftBase)){
+  packDraft=String(cfg.packingBn||"").split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean);
+  packDraftBase=cfg.packingBn}
+ return packDraft}
+function packCommit(){
+ var v=packDraft.map(function(l){return l.trim()}).filter(Boolean).join("\n");
+ packDraftBase=v;schedulePacking(v);paintPackEn()}
+function packEnLines(){
+ return String(cfg.packingEn||"").split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean)}
+function paintPackEn(){
+ var els=document.querySelectorAll("[data-packen]");if(!els.length)return;
+ var en=packEnLines(),k=0,rows=packDraft||[];
+ els.forEach(function(el){
+  var i=+el.dataset.packen;
+  el.textContent=(rows[i]&&rows[i].trim()&&en[k])?("EN · "+en[k++]):""});
+ var c=document.getElementById("packCount");
+ if(c)c.textContent=t().packCount(rows.filter(function(l){return l.trim()}).length)}
+function packHtml(x){
+ var rows=packRows(),en=packEnLines(),k=0;
+ var body=rows.length?rows.map(function(l,i){
+  var e=l.trim()?(en[k++]||""):"";
+  return '<div class="packRow">'
+   +'<span class="packDot" aria-hidden="true">✓</span>'
+   +'<div class="packMain"><input data-pack="'+i+'" value="'+esc(l)+'" placeholder="'+esc(x.packPh)+'" aria-label="'+esc(x.packPh)+'">'
+   +'<small class="packEn" data-packen="'+i+'">'+(e?esc("EN · "+e):"")+'</small></div>'
+   +'<div class="packTools">'
+   +'<button type="button" class="packBtn" data-packmove="-1" data-i="'+i+'" '+(i===0?"disabled":"")+' aria-label="'+esc(x.packUp)+'">↑</button>'
+   +'<button type="button" class="packBtn" data-packmove="1" data-i="'+i+'" '+(i===rows.length-1?"disabled":"")+' aria-label="'+esc(x.packDown)+'">↓</button>'
+   +'<button type="button" class="packBtn del" data-packdel="'+i+'" aria-label="'+esc(x.packDel)+'">✕</button>'
+   +'</div></div>'}).join("")
+  :'<p class="packEmpty">'+x.packEmpty+'</p>';
+ return '<section class="card"><div class="packHead"><h3>'+x.packT+'</h3>'
+  +'<span class="packCount" id="packCount">'+x.packCount(rows.filter(function(l){return l.trim()}).length)+'</span></div>'
+  +'<p class="packSub">'+x.packLine+'</p>'
+  +'<div class="packList">'+body+'</div>'
+  +'<button type="button" class="packAdd" data-packadd>'+x.packAdd+'</button></section>'}
 function fillAllTranslations(){
  normCfg();var jobs=[fillPacking()];
  (cfg.places||[]).forEach(function(pl){
@@ -1132,7 +1234,7 @@ function ledgerHtml(x){
  cfg.travellers.forEach(function(tv,i){explicit[personKey(tv,"name")]=i});
  var h=travDatalist()
  +'<input type="file" id="photoFile" accept="image/*" hidden>'
- /* one card: summary, members, add member, expenses, settlement toggle */
+ /* one card: summary, expenses, members, add member, settlement toggle */
  +'<section class="card ledCard ledHero">'+head("👥",x.ledT,c.trav.length)
  +'<div class="ledSum">'
  +'<div class="ledBal"><small>'+x.sumBal+'</small><b class="'+(c.balance<0?"neg":"")+'">'+money(c.balance)
@@ -1140,9 +1242,24 @@ function ledgerHtml(x){
  +'<div><small>👥 '+x.sumTrav+'</small><b>'+num(c.trav.length)+'</b></div>'
  +'<div><small>'+x.sumColl+'</small><b>'+money(c.collected)+'</b></div>'
  +'<div><small>'+x.sumSpent+'</small><b>'+money(c.totalExp)+'</b></div>'
- +'<div><small>'+x.sumShare+'</small><b>'+money(c.share)+'</b></div></div>'
+ +'<div><small>'+x.sumShare+'</small><b>'+money(c.share)+'</b></div></div>';
+ /* expenses first (above travellers) */
+ var expensesHtml=sub("🧾 "+x.exT2,c.exps.length)
+ +'<form class="ledForm wrap" id="expForm2">'
+ +'<label class="grow"><span>'+x.exTitle+'</span>'
+ +'<input type="text" id="exTitle" maxlength="50" autocomplete="off"></label>'
+ +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="exAmt2" min="1" inputmode="numeric"></label>'
+ +'<button type="submit" class="expAdd">'+x.exAdd2+'</button></form>'
+ +(passExpenses().length?'<ul class="expList">'+passExpenses().map(function(pe){
+   return '<li class="expRow auto"><b>🎫 '+x.autoPass+' · '+esc((pe.pass.fromCode||"")+" → "+(pe.pass.toCode||""))
+   +'</b><span>'+money(pe.amt)+'</span></li>'}).join("")+'</ul>':"")
+ +(cfg.expenses.length?'<div class="memList expRows">'+cfg.expenses.map(function(ex,i){
+   return '<div class="ledRow wrap"><input data-exp2="'+i+'" data-k="title" value="'+esc(ex.title||ex.name||"")+'" aria-label="'+esc(x.exTitle)+'">'
+   +'<input type="number" min="0" inputmode="numeric" data-exp2="'+i+'" data-k="amt" value="'+(ex.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
+   +'<button type="button" class="expDel" data-expdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")+'</div>'
+  :(passExpenses().length?"":'<p class="expEmpty">'+x.exEmpty2+'</p>'));
  /* members collapsed: photo, name, amount, Edit — details inside Edit */
- +sub("🧑‍🤝‍🧑 "+x.travT,c.trav.length)
+ var membersHtml=sub("🧑‍🤝‍🧑 "+x.travT,c.trav.length)
  +(c.rows.length?'<div class="memList">'+c.rows.map(function(r,mi){
    var person=null;
    c.all.forEach(function(a){if(a.key===r.key)person=a});
@@ -1180,9 +1297,9 @@ function ledgerHtml(x){
        +'" aria-label="'+esc(x.del+" · "+rname)+'">✕ '+x.del+'</button>':"")
      +'</div></div>':"")
     +'</div>'}).join("")+'</div>'
-  :'<p class="expEmpty">'+x.travEmpty+'</p>')
+  :'<p class="expEmpty">'+x.travEmpty+'</p>');
  /* add member: heading + toggle button; form hidden until + is tapped */
- +'<div class="ledSub"><h4>➕ '+x.addTravT+'</h4>'
+ var addTravHtml='<div class="ledSub"><h4>➕ '+x.addTravT+'</h4>'
  +'<button type="button" class="passEdit travToggle" id="travToggle" aria-expanded="'
  +(travFormOpen?"true":"false")+'" aria-controls="travForm">'
  +(travFormOpen?x.passClose:x.travAdd)+'</button></div>'
@@ -1198,23 +1315,9 @@ function ledgerHtml(x){
  +'<input type="text" id="travName" maxlength="40" autocomplete="off" value="'+esc(pendingTravName)+'"></label>'
  +'<label class="expAmt travAmt"><span>'+x.travPaid+'</span>'
  +'<input type="number" id="travAmt" min="0" step="1" inputmode="numeric" placeholder="0" value="'+esc(pendingTravAmt)+'"></label>'
- +'<button type="submit" class="expAdd"'+(travPhotoBusy?" disabled":"")+'>'+x.travAdd+'</button></form>':"")
- /* expenses */
- +'<hr class="ledDivider">'
- +sub("🧾 "+x.exT2,c.exps.length)
- +'<form class="ledForm wrap" id="expForm2">'
- +'<label class="grow"><span>'+x.exTitle+'</span>'
- +'<input type="text" id="exTitle" maxlength="50" autocomplete="off"></label>'
- +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="exAmt2" min="1" inputmode="numeric"></label>'
- +'<button type="submit" class="expAdd">'+x.exAdd2+'</button></form>'
- +(passExpenses().length?'<ul class="expList">'+passExpenses().map(function(pe){
-   return '<li class="expRow auto"><b>🎫 '+x.autoPass+' · '+esc((pe.pass.fromCode||"")+" → "+(pe.pass.toCode||""))
-   +'</b><span>'+money(pe.amt)+'</span></li>'}).join("")+'</ul>':"")
- +(cfg.expenses.length?'<div class="memList expRows">'+cfg.expenses.map(function(ex,i){
-   return '<div class="ledRow wrap"><input data-exp2="'+i+'" data-k="title" value="'+esc(ex.title||ex.name||"")+'" aria-label="'+esc(x.exTitle)+'">'
-   +'<input type="number" min="0" inputmode="numeric" data-exp2="'+i+'" data-k="amt" value="'+(ex.amt||"")+'" aria-label="'+esc(x.payAmt)+'">'
-   +'<button type="button" class="expDel" data-expdel="'+i+'" aria-label="'+x.del+'">✕</button></div>'}).join("")+'</div>'
-  :(passExpenses().length?"":'<p class="expEmpty">'+x.exEmpty2+'</p>'))
+ +'<button type="submit" class="expAdd"'+(travPhotoBusy?" disabled":"")+'>'+x.travAdd+'</button></form>':"");
+ /* order: summary, expenses, travellers, add member, settlement toggle */
+ h+=expensesHtml+'<hr class="ledDivider">'+membersHtml+addTravHtml
  /* completed toggle */
  +'<div class="doneBox'+(cfg.tripCompleted?" on":"")+'"><div><b>'+x.doneT+'</b>'
  +'<small>'+(cfg.tripCompleted?x.doneOn:x.doneOff)+'</small></div>'
@@ -1820,9 +1923,7 @@ function render(){
    +'<label><span>মাগরিব পরিকল্পনা</span><textarea data-path="prayer.maghribPlanBn">'+esc(cfg.prayer.maghribPlanBn)+'</textarea></label>'
    +'<label><span>Maghrib plan</span><textarea data-path="prayer.maghribPlanEn">'+esc(cfg.prayer.maghribPlanEn)+'</textarea></label>'
    +'</div></section>'
-   +'<section class="card"><h3>'+x.packT+'</h3>'
-   +'<label><span>'+x.packLine+'</span><textarea rows="14" data-path="packingBn">'+esc(cfg.packingBn)+'</textarea></label>'
-   +'</section>';
+   +packHtml(x);
  }else if(tab===5){
   h=ledgerHtml(x);
  }else{
@@ -1841,12 +1942,13 @@ function setPath(path,val){var a=path.split("."),o=cfg;
  o[a[a.length-1]]=val}
 document.getElementById("panels").addEventListener("input",function(e){
  var el=e.target;
+ if(el.dataset.pack!=null){packRows()[+el.dataset.pack]=el.value;
+  packCommit();markDirty();return}
  if(el.id==="delayRange"){cfg.train.delay=+el.value;markDirty();render();return}
  if(el.dataset.path){var v=el.value;
   if(el.type==="number")v=Math.max(0,+v||0);
   setPath(el.dataset.path,v);markDirty();normCfg();
   if(el.dataset.path==="texts.noticeBn")cfg.texts.noticeEn=v; /* Bangla only */
-  if(el.dataset.path==="packingBn")schedulePacking(v); /* Bangla in, English auto */
   var dv=document.getElementById("delayVal");
   if(dv&&el.dataset.path==="train.delay"){dv.textContent=cfg.train.delay?num(cfg.train.delay)+" "+t().min:t().onTime;
    var r=document.getElementById("delayRange");if(r)r.value=Math.min(180,cfg.train.delay)}
@@ -1884,6 +1986,16 @@ document.getElementById("panels").addEventListener("input",function(e){
    if(key==="item"&&k==="amt")render();
    return}}
 });
+document.getElementById("panels").addEventListener("keydown",function(e){
+ var el=e.target;if(!el.dataset||el.dataset.pack==null)return;
+ var i=+el.dataset.pack,rows=packRows();
+ if(e.key==="Enter"){e.preventDefault();
+  rows.splice(i+1,0,"");packCommit();render();
+  var n=document.querySelector('[data-pack="'+(i+1)+'"]');if(n)n.focus()}
+ else if(e.key==="Backspace"&&!el.value&&rows.length>1){e.preventDefault();
+  rows.splice(i,1);packCommit();markDirty();render();
+  var p=document.querySelector('[data-pack="'+Math.max(0,i-1)+'"]');
+  if(p){p.focus();p.setSelectionRange(p.value.length,p.value.length)}}});
 document.getElementById("panels").addEventListener("submit",function(e){
  var id=e.target.id;if(id!=="travForm"&&id!=="expForm2")return;e.preventDefault();normCfg();
  if(id==="travForm"){if(travPhotoBusy)return;
@@ -2047,6 +2159,25 @@ document.getElementById("panels").addEventListener("click",function(e){
  if(pm){var pi=+pm.dataset.i,pj=pi+(+pm.dataset.passmove);
   var pt=cfg.passes[pi];cfg.passes[pi]=cfg.passes[pj];cfg.passes[pj]=pt;
   markDirty();render();return}
+ if(e.target.closest("[data-packadd]")){
+  var rows=packRows();rows.push("");packCommit();render();
+  var ni=document.querySelector('[data-pack="'+(rows.length-1)+'"]');
+  if(ni){ni.focus();ni.scrollIntoView({behavior:"smooth",block:"center"})}return}
+ var pkd=e.target.closest("[data-packdel]");
+ if(pkd){var di2=+pkd.dataset.packdel;packRows().splice(di2,1);
+  packCommit();markDirty();render();
+  var nf=document.querySelector('[data-pack="'+Math.min(di2,packDraft.length-1)+'"]')
+   ||document.querySelector("[data-packadd]");
+  if(nf)nf.focus();return}
+ var pkm=e.target.closest("[data-packmove]");
+ if(pkm){var mi=+pkm.dataset.i,mj=mi+(+pkm.dataset.packmove),mr=packRows();
+  if(mj<0||mj>=mr.length)return;
+  var mt=mr[mi];mr[mi]=mr[mj];mr[mj]=mt;
+  packCommit();markDirty();render();
+  var mb=document.querySelector('[data-packmove="'+pkm.dataset.packmove+'"][data-i="'+mj+'"]');
+  if(mb&&!mb.disabled)mb.focus();
+  else{var mi2=document.querySelector('[data-pack="'+mj+'"]');if(mi2)mi2.focus()}
+  return}
  var ple=e.target.closest("[data-placeedit]");
  if(ple){var li=+ple.dataset.placeedit,lk=placeKey(cfg.places[li],li);
   if(openPlaces.has(lk))openPlaces.delete(lk);else openPlaces.add(lk);
@@ -2066,7 +2197,7 @@ document.getElementById("importFile").addEventListener("change",function(e){
  var f=e.target.files[0];if(!f)return;
  f.text().then(function(txt){try{var c=JSON.parse(txt);
    if(!c.train||!Array.isArray(c.places))throw 0;
-   cfg=Object.assign(clone(DEFAULTS),c);fillSyncVariants();
+   cfg=Object.assign(clone(DEFAULTS),c);packDraft=null;packDraftBase=null;fillSyncVariants();
    fillAllTranslations().catch(function(){}).then(function(){render()});
    markDirty();render();toast(t().importOk)}
   catch(err){toast(t().importBad)}});
