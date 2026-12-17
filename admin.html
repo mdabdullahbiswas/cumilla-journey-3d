@@ -150,7 +150,7 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(24
 .ledChip.up{background:rgba(27,138,71,.14);color:#177245}.ledChip.dn{background:rgba(245,196,67,.2);color:#8a6400}
 .doneBox{display:flex;gap:16px;align-items:center;justify-content:space-between;border:1.5px dashed color-mix(in srgb,var(--gold) 60%,var(--line));border-radius:18px;padding:16px;margin-top:6px}
 .doneBox.on{border-style:solid;background:rgba(27,138,71,.1)}
-.doneBox small{font-weight:800;color:#177245}
+.doneBox b{display:block;margin-bottom:3px}.doneBox small{display:block;font-weight:800;color:#177245}
 .switch.big{transform:scale(1.35);margin-right:10px;flex:none}
 .ledForm{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:14px}
 .ledForm .grow{flex:1;min-width:150px}
@@ -277,7 +277,7 @@ header .tab:first-child{margin-left:auto}header .tab:last-child{margin-right:aut
 <body>
 <header><div class="hrow">
 <div class="logo">⚙</div>
-<div><h1 id="hTitle">অ্যাডমিন প্যানেল</h1><p class="sub" id="hSub">কুমিল্লা ভ্রমণ · সব কন্ট্রোল এক জায়গায়</p></div>
+<div><h1 id="hTitle">অ্যাডমিন প্যানেল</h1><p class="sub" id="hSub">কুমিল্লা ভ্রমণ</p></div>
 <div class="sp"></div>
 <div class="pill" role="group" aria-label="Language"><button id="lBN" class="on" type="button">বাংলা</button><button id="lEN" type="button">EN</button></div>
 <button class="iconBtn" id="themeBtn" type="button" aria-label="Theme">◐</button>
@@ -287,8 +287,6 @@ header .tab:first-child{margin-left:auto}header .tab:last-child{margin-right:aut
 
 <div class="wrap">
 <section class="hero">
-<h2 id="heroT">যা বদলাবেন, মূল সাইটে সঙ্গে সঙ্গে প্রয়োগ হবে</h2>
-<p id="heroS">সময়, দেরি, জায়গা, ভাড়া, বাজেট — বদলে “সেভ করুন” চাপলেই এই ফোন/ব্রাউজারে সাইট আপডেট হয়ে যাবে।</p>
 <div class="stats">
 <div class="stat"><small id="stArrL">কুমিল্লা পৌঁছানো</small><b id="stArr">—</b></div>
 <div class="stat"><small id="stDelayL">দেরি</small><b id="stDelay">—</b></div>
@@ -297,7 +295,6 @@ header .tab:first-child{margin-left:auto}header .tab:last-child{margin-right:aut
 </div></section>
 
 <main id="panels"></main>
-<p class="note" id="footNote"></p>
 </div>
 
 <div class="bar"><div class="barIn">
@@ -349,88 +346,88 @@ var DEFAULTS={
  packingEn:"Tickets\nPower bank\nWater bottle\nLight winter wear\nTissues\nNID or ID card\nCash in small notes\nComfortable walking shoes\nLight snacks\nPersonal medicine\nCap or sunglasses\nScarf or mask for fog and dust\nPrayer mat"
 };
 var T={
-bn:{title:"অ্যাডমিন প্যানেল",sub:"কুমিল্লা ভ্রমণ · সব কন্ট্রোল এক জায়গায়",heroT:"যা বদলাবেন, মূল সাইটে প্রয়োগ হবে",
-heroS:"পাবলিক সাইটের ক্রমেই সাজানো: নোটিশ → বোর্ডিং পাস → ট্রেন → যাত্রাপথ → নামাজ ও প্যাকিং → হিসাব → রুট ও মানচিত্র। বদলে “সেভ করুন” চাপুন।",
+bn:{title:"অ্যাডমিন প্যানেল",sub:"কুমিল্লা ভ্রমণ",
+
 tabs:["📣 নোটিশ ও হিরো","🎫 বোর্ডিং পাস","🚂 ট্রেন ও দেরি","📍 যাত্রাপথ","🕌 নামাজ ও প্যাকিং","👥 ভ্রমণের হিসাব","🗺 রুট ও মানচিত্র","🗂 ডেটা"],
 stArr:"কুমিল্লা পৌঁছানো",stDelay:"দেরি",stBudget:"বাজেট",stPlaces:"চালু জায়গা",min:"মিনিট",taka:"টাকা",
-trainT:"ট্রেনের সময়",trainS:"কমলাপুর অনুযায়ী সময় রাখুন। বিমানবন্দর থেকে উঠলেও এই সময়ই সাইটে দেখাবে।",
+trainT:"ট্রেনের সময়",
 outDep:"প্রভাতী ছাড়বে (ঢাকা)",outArr:"কুমিল্লা পৌঁছাবে",retDep:"গোধূলি ছাড়বে (কুমিল্লা)",retArr:"ঢাকা পৌঁছাবে",
-deadline:"ধর্মসাগর ছাড়ার ডেডলাইন",delayT:"ট্রেন কত মিনিট দেরি?",delayS:"স্লাইডার টানুন বা সংখ্যা লিখুন। লাইভ ডে মোড, মানচিত্র আর বাদ যাওয়া জায়গা নিজে ঠিক হয়ে যাবে।",
-onTime:"সময়মতো",placesT:"যাত্রাপথ — কার্ড ও পপআপ",placesS:"পাবলিক কার্ডে সামনে নাম/সময়/ভাড়া/প্রবেশ, ক্লিকে পপআপে ইতিহাসসহ বিস্তারিত। এখান থেকে সবই বদলানো যাবে। যোহর/আসর কার্ড নয়, ভেতরের স্টপ। ক্রম ↑ ↓, সুইচ বন্ধ = বাদ।",
-nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"থাকার সময় (মিনিট)",travel:"যেতে সময় (মিনিট)",skipAt:"দেরিতে বাদ (মিনিট, ৯৯৯=কখনো না)",
-fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"রুট ও পিনের রঙ",internal:"ভেতরের স্টপ (কার্ড নয়)",prayerT:"নামাজের সময়",prayerS:"পাবলিক নামাজ প্যানেলের সময় ও পরিকল্পনা।",packT:"সঙ্গে নেবেন (প্যাকিং)",packS:"প্রতি লাইনে একটা জিনিস। বাংলা ও ইংরেজি লাইন একই ক্রমে রাখুন।",leadBn:"হিরো সাবটাইটেল (বাংলা)",leadEn:"Hero subtitle (EN)",routeT:"রুট ও মানচিত্র",routeS:"প্রতিটা সারি ও ম্যাপ পিনের রঙ আর ভাড়া — যাত্রাপথের সঙ্গে একই তথ্য, এখানে একসঙ্গে দেখে বদলান।",
-budgetT:"হিরো",budgetS:"জনপ্রতি বাজেট হিরোর চিপে দেখায়। বাজেটের ভাগ পাবলিকে আর নেই, তাই সেই কন্ট্রোল সরানো হয়েছে।",
-total:"মোট বাজেট (জনপ্রতি, টাকা)",items:"বাজেটের ভাগ",quick:"খরচের দ্রুত বাটন (ভাড়া)",sum:"ভাগগুলোর যোগফল",
-expT:"খরচ হিসাব",expS:"প্রতিটা খরচ লিখুন — বাজেটের কত বাকি দেখুন। এটা শুধু অ্যাডমিনে, পাবলিক সাইটে নয়।",expLock:"🔒 প্রাইভেট · শুধু অ্যাডমিন প্যানেলে",
-expNameL:"খরচের নাম",expAmtL:"টাকা",expAdd:"＋ যোগ করুন",expNamePh:"যেমন: সিএনজি ভাড়া",expDel:"মুছুন",expEmpty:"এখনো কোনো খরচ নেই। উপরে প্রথমটা যোগ করুন।",
+deadline:"ধর্মসাগর ছাড়ার ডেডলাইন",delayT:"দেরি (মিনিট)",
+onTime:"সময়মতো",placesT:"যাত্রাপথ",
+nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"থাকার সময় (মিনিট)",travel:"যেতে সময় (মিনিট)",skipAt:"দেরিতে বাদ (মিনিট)",
+fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"রুট ও পিনের রঙ",internal:"ভেতরের স্টপ",prayerT:"নামাজের সময়",packT:"প্যাকিং",leadBn:"হিরো সাবটাইটেল (বাংলা)",leadEn:"Hero subtitle (EN)",routeT:"রুট ও মানচিত্র",
+budgetT:"হিরো",
+total:"জনপ্রতি বাজেট (টাকা)",items:"বাজেটের ভাগ",quick:"দ্রুত খরচ বাটন",sum:"ভাগগুলোর যোগফল",
+expT:"খরচ হিসাব",
+expNameL:"খরচের নাম",expAmtL:"টাকা",expAdd:"＋ যোগ করুন",expDel:"মুছুন",expEmpty:"কোনো খরচ নেই।",
 expSpent:"খরচ হয়েছে",expLeft:"বাজেটের বাকি",expOver:function(n){return "⚠ বাজেটের চেয়ে "+bn(n)+" টাকা বেশি!"},expOk:function(n){return bn(n)+" টাকা বাকি — বাজেটের মধ্যে আছে।"},
-textsT:"নোটিশ",textsS:"শুধু এখানে লেখা নোটিশই মূল সাইটের উপরে লাল NOTICE টিকারে স্ক্রল করে দেখাবে, অন্য কোনো লেখা বা ট্যাগ থাকবে না। খালি রাখলে টিকার দেখাবে না। একাধিক নোটিশ হলে প্রতি লাইনে একটা লিখুন। বাংলা বা ইংরেজি যেকোনো একটায় লিখলেই অন্যটা নিজে অনুবাদ হয়ে বসে যাবে।",
-passT:"বোর্ডিং পাস",passS:"এখানে যতগুলো পাস যোগ করবেন, মূল সাইটে ততগুলোই দেখাবে। এখন ডেমো পাস দেখাচ্ছে — প্রথম রিয়েল পাস যোগ করলেই ডেমো চলে যাবে, রিয়েলটা বসবে। ডেমোটা রেখে দিতে চাইলে আগে “রিয়েল করুন” চাপুন। বদলে “সেভ করুন” চাপলেই Google Sheet হয়ে সবার ফোনে পৌঁছাবে। বোর্ডিং পাস সাইটে সবসময় ইংরেজিতেই দেখাবে — নাম বাংলায় লিখলেও ইংরেজি বানান নিজে তৈরি হয়ে যাবে।",
-passAdd:"＋ নতুন বোর্ডিং পাস যোগ করুন",passDel:"মুছুন",passDup:"কপি",passReal:"✓ রিয়েল করুন",passDemo:"ডেমো",passRealB:"রিয়েল",
-passEmpty:"কোনো পাস নেই — মূল সাইটে ডেমো পাস দেখাবে। উপরে প্রথম রিয়েল পাস যোগ করুন।",
-passDelAsk:"এই বোর্ডিং পাসটা মুছে যাবে। নিশ্চিত?",passAdded:"✓ রিয়েল পাস যোগ হয়েছে — ডেমো সরিয়ে দেওয়া হয়েছে, এখন সেভ করুন",
-passAdded2:"✓ নতুন পাস যোগ হয়েছে, এখন সেভ করুন",passMadeReal:"✓ রিয়েল করা হয়েছে, এখন সেভ করুন",
-pf:{tag:"ট্যাগ / লেবেল (ঐচ্ছিক)",name:"যাত্রীর নাম (ঐচ্ছিক)",from:"কোথা থেকে",fromCode:"কোড (যেমন DAC)",to:"কোথায়",toCode:"কোড (যেমন CUM)",dep:"ছাড়ার সময়",arr:"পৌঁছানোর সময়",boarding:"বোর্ডিং সময়",date:"তারিখ",train:"ট্রেনের নাম",trainNo:"ট্রেন নম্বর",coach:"কোচ (সিলেক্ট করুন)",seat:"আসন (সিলেক্ট / Standing)",cls:"শ্রেণি",fare:"ভাড়া",fareNote:"ভাড়ার নোট (ঐচ্ছিক)",platform:"প্ল্যাটফর্ম",note:"নোট (ঐচ্ছিক)"},
-ledT:"যাত্রী ও হিসাব",ledS:"কে কে যাবেন, কে কখন কত টাকা দিলেন, কোথায় কত খরচ — সব এখানে লিখুন। সেভ করলেই পাবলিক সাইটে লাইভ দেখাবে। বোর্ডিং পাসের ভাড়া নিজে থেকে খরচে যোগ হবে (ডেমো পাস বাদে)। কেউ নিজের পকেট থেকে খরচ করলে “নিজের পকেট” টিক দিন — তাহলে সেটা তার দেওয়া টাকায় যোগ হবে। নাম বাংলা বা ইংরেজি যেকোনো ভাষায় লিখলেই অন্য ভাষার বানান নিজে তৈরি হবে, দুটোই সেভ থাকবে।",
-travT:"কে কে যাবেন",travPh:"যাত্রীর নাম",travAdd:"＋ যাত্রী যোগ করুন",travEmpty:"এখনো কোনো যাত্রী যোগ হয়নি।",travFromPass:"🎫 বোর্ডিং পাস থেকে",travFromPay:"টাকা জমা থেকে",travFromExp:"খরচ থেকে",
-payT:"টাকা জমা — কে কখন কত দিলেন",payName:"কে দিলেন",payAmt:"টাকা",payWhen:"কখন",payAdd:"＋ জমা যোগ করুন",payEmpty:"এখনো কোনো জমা নেই।",
-exT2:"খরচ — কোথায় কত, কে খরচ করলেন",exTitle:"কীসে খরচ",exBy:"কে খরচ করলেন",exOwn:"নিজের পকেট থেকে",exAdd2:"＋ খরচ যোগ করুন",exEmpty2:"এখনো কোনো খরচ নেই।",
+textsT:"নোটিশ",
+passT:"বোর্ডিং পাস",
+passAdd:"＋ নতুন পাস",passDel:"মুছুন",passDup:"কপি",passReal:"✓ রিয়েল করুন",passDemo:"ডেমো",passRealB:"রিয়েল",
+passEmpty:"কোনো পাস নেই।",
+passDelAsk:"এই বোর্ডিং পাসটা মুছে যাবে। নিশ্চিত?",passAdded:"✓ পাস যোগ হয়েছে — সেভ করুন",
+passAdded2:"✓ পাস যোগ হয়েছে — সেভ করুন",passMadeReal:"✓ রিয়েল করা হয়েছে — সেভ করুন",
+pf:{tag:"ট্যাগ",name:"যাত্রীর নাম",from:"কোথা থেকে",fromCode:"কোড",to:"কোথায়",toCode:"কোড",dep:"ছাড়ার সময়",arr:"পৌঁছানোর সময়",boarding:"বোর্ডিং সময়",date:"তারিখ",train:"ট্রেনের নাম",trainNo:"ট্রেন নম্বর",coach:"কোচ",seat:"আসন",cls:"শ্রেণি",fare:"ভাড়া",fareNote:"ভাড়ার নোট",platform:"প্ল্যাটফর্ম",note:"নোট"},
+ledT:"যাত্রী ও হিসাব",
+travT:"যাত্রী",travPh:"যাত্রীর নাম",travAdd:"＋ যোগ করুন",travEmpty:"কোনো যাত্রী নেই।",travFromPass:"🎫 বোর্ডিং পাস থেকে",travFromPay:"টাকা জমা থেকে",travFromExp:"খরচ থেকে",
+payT:"টাকা জমা",payName:"কে দিলেন",payAmt:"টাকা",payWhen:"কখন",payAdd:"＋ যোগ করুন",payEmpty:"কোনো জমা নেই।",
+exT2:"খরচ",exTitle:"কীসে খরচ",exBy:"কে খরচ করলেন",exOwn:"নিজের পকেট থেকে",exAdd2:"＋ যোগ করুন",exEmpty2:"কোনো খরচ নেই।",
 sumT:"হিসাবের সারাংশ",sumTrav:"যাত্রী",sumColl:"মোট জমা",sumSpent:"মোট খরচ",sumBal:"হাতে আছে",sumShare:"জনপ্রতি ভাগ",sumMinus:"মাইনাস!",
-doneT:"ভ্রমণ সম্পন্ন",doneS:"এটা চালু করলেই পাবলিক সাইটে শেষ হিসাব দেখাবে — কে কত দেবেন আর কে কত ফেরত পাবেন। তার আগে শুধু কে কত দিয়েছেন সেটাই দেখাবে।",
-doneOn:"✓ ভ্রমণ সম্পন্ন — শেষ হিসাব পাবলিকে দেখাচ্ছে",doneOff:"ভ্রমণ এখনো চলছে/হয়নি",
+doneT:"ভ্রমণ সম্পন্ন",
+doneOn:"✓ শেষ হিসাব পাবলিকে দেখাচ্ছে",doneOff:"শেষ হিসাব এখনো দেখাচ্ছে না",
 owes:"দিতে হবে ",refund:"ফেরত পাবেন ",settled:"মেটানো",paidIn:"মোট দিয়েছেন",del:"মুছুন",autoPass:"বোর্ডিং পাস (অটো)",
-noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticePh:"যেমন: কাল সকাল ৭টায় বিমানবন্দর স্টেশনে থাকবে",
-dataT:"ডেটা",dataS:"সেটিংস এই ব্রাউজারেই থাকে। অন্য ফোনে নিতে এক্সপোর্ট করে ফাইলটা পাঠান, সেখানে ইমপোর্ট করুন।",
-exp:"⬇ এক্সপোর্ট (JSON)",imp:"⬆ ইমপোর্ট",reset:"↺ আগের মতো করুন",saved:"✓ সেভ হয়েছে — মূল সাইটে প্রয়োগ",dirty:"● সেভ বাকি",clean:"✓ সেভ করা আছে",
-view:"সাইট দেখুন ↗",save:"✓ সেভ করুন",resetAsk:"সব সেটিংস আগের মতো হয়ে যাবে। নিশ্চিত?",importOk:"✓ ইমপোর্ট হয়েছে, এখন সেভ করুন",importBad:"ফাইলটা ঠিক নেই",
-foot:"নোট: অ্যাডমিন প্যানেলের বদল শুধু এই ফোন/ব্রাউজারেই প্রয়োগ হয় (localStorage)। সবার জন্য বদলাতে হলে কোড আপডেট করে আপলোড করতে হবে।",
-heroSync:"পাবলিক সাইটের ক্রমেই সাজানো। বদলে “সেভ করুন” চাপলেই Google Sheet হয়ে সবার ফোনে পৌঁছাবে (সাধারণত ১ মিনিটের মধ্যে)।",
-footSync:"নোট: সেভ করলে বদল Google Sheet-এ জমা হয়, সবার ফোনে একই বদল দেখায়। সেভের সময় অ্যাডমিন পাসওয়ার্ড লাগবে।",
-pwPrompt:"অ্যাডমিন পাসওয়ার্ড দিন (Google Sheet-এ সেভের জন্য):",syncing:"⏳ সবার জন্য সেভ হচ্ছে…",
-syncSaved:"✓ সেভ হয়েছে — সবার ফোনে পৌঁছাবে",syncBadPw:"✕ পাসওয়ার্ড ভুল — আবার সেভ চাপুন",
-syncFail:"⚠ এই ফোনে সেভ হয়েছে, কিন্তু Sheet-এ পৌঁছায়নি — ইন্টারনেট দেখে আবার সেভ করুন",
-syncOff:"পাসওয়ার্ড দেওয়া হয়নি — শুধু এই ফোনে সেভ হয়েছে",pulled:"☁ Sheet থেকে সর্বশেষ সেটিংস এসেছে"},
-en:{title:"Admin Panel",sub:"Cumilla trip · everything in one place",heroT:"Changes apply to the main site",
-heroS:"In public-site order: notice → boarding → train → journey → prayer & packing → accounts → route & map. Edit and press Save.",
+noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",
+dataT:"ডেটা",
+exp:"⬇ এক্সপোর্ট (JSON)",imp:"⬆ ইমপোর্ট",reset:"↺ আগের মতো করুন",saved:"✓ সেভ হয়েছে",dirty:"● সেভ বাকি",clean:"✓ সেভ করা আছে",
+view:"সাইট দেখুন ↗",save:"✓ সেভ করুন",resetAsk:"সব সেটিংস আগের মতো হয়ে যাবে। নিশ্চিত?",importOk:"✓ ইমপোর্ট হয়েছে — সেভ করুন",importBad:"ফাইলটা ঠিক নেই",
+
+
+
+pwPrompt:"অ্যাডমিন পাসওয়ার্ড:",syncing:"⏳ সেভ হচ্ছে…",
+syncSaved:"✓ সেভ হয়েছে",syncBadPw:"✕ পাসওয়ার্ড ভুল — আবার সেভ চাপুন",
+syncFail:"⚠ Sheet-এ সেভ হয়নি — আবার সেভ করুন",
+syncOff:"শুধু এই ফোনে সেভ হয়েছে",pulled:"☁ সর্বশেষ সেটিংস লোড হয়েছে"},
+en:{title:"Admin Panel",sub:"Cumilla Trip",
+
 tabs:["📣 Notice & hero","🎫 Boarding passes","🚂 Train & delay","📍 Journey","🕌 Prayer & packing","👥 Trip accounts","🗺 Route & map","🗂 Data"],
 stArr:"Arrive Cumilla",stDelay:"Delay",stBudget:"Budget",stPlaces:"Places on",min:"min",taka:"Tk",
-trainT:"Train times",trainS:"Keep Kamalapur times, even though you board at Airport station.",
+trainT:"Train times",
 outDep:"Provati departs (Dhaka)",outArr:"Arrives Cumilla",retDep:"Godhuli departs (Cumilla)",retArr:"Arrives Dhaka",
-deadline:"Leave Dharmasagar deadline",delayT:"How late is the train?",delayS:"Drag the slider or type minutes. Live Day Mode, map and skipped places adjust themselves.",
-onTime:"On time",placesT:"Journey — cards & popup",placesS:"Card front shows name/time/fare/entry; tap opens popup with history and details. Edit everything here. Dhuhr/Asr are internal stops, not cards. ↑ ↓ reorder, switch off = skip.",
-nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"Stay (minutes)",travel:"Travel (minutes)",skipAt:"Skip when late (min, 999=never)",
-fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"রুট ও পিনের রঙ",internal:"ভেতরের স্টপ (কার্ড নয়)",prayerT:"নামাজের সময়",prayerS:"পাবলিক নামাজ প্যানেলের সময় ও পরিকল্পনা।",packT:"সঙ্গে নেবেন (প্যাকিং)",packS:"প্রতি লাইনে একটা জিনিস। বাংলা ও ইংরেজি লাইন একই ক্রমে রাখুন।",leadBn:"হিরো সাবটাইটেল (বাংলা)",leadEn:"Hero subtitle (EN)",routeT:"রুট ও মানচিত্র",routeS:"প্রতিটা সারি ও ম্যাপ পিনের রঙ আর ভাড়া — যাত্রাপথের সঙ্গে একই তথ্য, এখানে একসঙ্গে দেখে বদলান।",
-budgetT:"Hero",budgetS:"Per-person budget shows in the hero chip. The budget breakdown is no longer public, so its controls were removed.",
-total:"Total budget (per person, Tk)",items:"Budget breakdown",quick:"Expense quick buttons (fares)",sum:"Breakdown total",
-expT:"Expense tracker",expS:"Write each expense — see what is left of the budget. Admin only, not on the public site.",expLock:"🔒 Private · admin panel only",
-expNameL:"Expense name",expAmtL:"Amount ৳",expAdd:"＋ Add",expNamePh:"e.g. CNG fare",expDel:"Delete",expEmpty:"No expenses yet. Add your first one above.",
+deadline:"Leave Dharmasagar deadline",delayT:"Delay (minutes)",
+onTime:"On time",placesT:"Journey",
+nameBn:"নাম (বাংলা)",nameEn:"Name (English)",dur:"Stay (minutes)",travel:"Travel (minutes)",skipAt:"Skip when late (min)",
+fareBn:"দূরত্ব/বাহন (বাংলা)",fareEn:"Distance/vehicle (EN)",histBn:"পপআপ ইতিহাস (বাংলা)",histEn:"Popup history (EN)",descBn:"বর্ণনা (বাংলা)",descEn:"Description (EN)",warnBn:"সতর্কতা (বাংলা)",warnEn:"Warning (EN)",entryBn:"প্রবেশ ফি (বাংলা)",entryEn:"Entry fee (EN)",howBn:"কীভাবে যাবেন (বাংলা)",howEn:"How to get there (EN)",routeFareBn:"কার্ড/রুট ভাড়া (বাংলা)",routeFareEn:"Card/route fare (EN)",colorL:"Route & pin colour",internal:"Internal stop",prayerT:"Prayer times",packT:"Packing",leadBn:"Hero subtitle (BN)",leadEn:"Hero subtitle (EN)",routeT:"Route & map",
+budgetT:"Hero",
+total:"Budget per person (Tk)",items:"Budget breakdown",quick:"Quick expense buttons",sum:"Breakdown total",
+expT:"Expense tracker",
+expNameL:"Expense name",expAmtL:"Amount ৳",expAdd:"＋ Add",expDel:"Delete",expEmpty:"No expenses.",
 expSpent:"Spent",expLeft:"Left of budget",expOver:function(n){return "⚠ ৳"+n+" over budget!"},expOk:function(n){return "৳"+n+" left — within budget."},
-textsT:"Notice",textsS:"Only the notice written here scrolls in the red NOTICE ticker at the top of the main site — no other text or tags. Leave empty to hide the ticker. For several notices, write one per line. Type in Bengali or English — the other language is translated automatically.",
-passT:"Boarding passes",passS:"Every pass you add here shows on the main site. Demo passes are showing now — adding the first real pass removes the demo and puts the real one in its place. To keep a demo pass, press “Make real” first. Press Save and it reaches every phone via Google Sheet. Boarding passes always show in English on the site — a Bengali name is converted to its English spelling automatically.",
-passAdd:"＋ Add a new boarding pass",passDel:"Delete",passDup:"Copy",passReal:"✓ Make real",passDemo:"DEMO",passRealB:"REAL",
-passEmpty:"No passes — the main site shows the demo pass. Add your first real pass above.",
-passDelAsk:"This boarding pass will be deleted. Sure?",passAdded:"✓ Real pass added — demo removed, now press Save",
-passAdded2:"✓ New pass added, now press Save",passMadeReal:"✓ Made real, now press Save",
-pf:{tag:"Tag / label (optional)",name:"Passenger name (optional)",from:"From",fromCode:"Code (e.g. DAC)",to:"To",toCode:"Code (e.g. CUM)",dep:"Departure time",arr:"Arrival time",boarding:"Boarding time",date:"Date",train:"Train name",trainNo:"Train number",coach:"Coach (select)",seat:"Seat (select / Standing)",cls:"Class",fare:"Fare",fareNote:"Fare note (optional)",platform:"Platform",note:"Note (optional)"},
-ledT:"Travellers & accounts",ledS:"Who is going, who paid when and how much, and where money was spent — write it here. Save and it shows live on the public site. Boarding pass fares add to expenses automatically (demo passes excluded). If someone paid from their own pocket, tick “Own pocket” so it counts as their contribution. Names typed in Bengali or English get the other spelling automatically; both are saved.",
-travT:"Who is going",travPh:"Traveller name",travAdd:"＋ Add traveller",travEmpty:"No travellers added yet.",travFromPass:"🎫 From boarding pass",travFromPay:"From payment",travFromExp:"From expense",
-payT:"Payments — who paid when",payName:"Who paid",payAmt:"Amount ৳",payWhen:"When",payAdd:"＋ Add payment",payEmpty:"No payments yet.",
-exT2:"Expenses — what, how much, who paid",exTitle:"What for",exBy:"Who paid it",exOwn:"From own pocket",exAdd2:"＋ Add expense",exEmpty2:"No expenses yet.",
+textsT:"Notice",
+passT:"Boarding passes",
+passAdd:"＋ New pass",passDel:"Delete",passDup:"Copy",passReal:"✓ Make real",passDemo:"DEMO",passRealB:"REAL",
+passEmpty:"No passes.",
+passDelAsk:"This boarding pass will be deleted. Sure?",passAdded:"✓ Pass added — press Save",
+passAdded2:"✓ Pass added — press Save",passMadeReal:"✓ Made real — press Save",
+pf:{tag:"Tag",name:"Passenger name",from:"From",fromCode:"Code",to:"To",toCode:"Code",dep:"Departure time",arr:"Arrival time",boarding:"Boarding time",date:"Date",train:"Train name",trainNo:"Train number",coach:"Coach",seat:"Seat",cls:"Class",fare:"Fare",fareNote:"Fare note",platform:"Platform",note:"Note"},
+ledT:"Travellers & accounts",
+travT:"Travellers",travPh:"Traveller name",travAdd:"＋ Add",travEmpty:"No travellers.",travFromPass:"🎫 From boarding pass",travFromPay:"From payment",travFromExp:"From expense",
+payT:"Payments",payName:"Who paid",payAmt:"Amount ৳",payWhen:"When",payAdd:"＋ Add",payEmpty:"No payments.",
+exT2:"Expenses",exTitle:"What for",exBy:"Who paid it",exOwn:"From own pocket",exAdd2:"＋ Add",exEmpty2:"No expenses.",
 sumT:"Summary",sumTrav:"Travellers",sumColl:"Collected",sumSpent:"Spent",sumBal:"Balance",sumShare:"Share each",sumMinus:"Minus!",
-doneT:"Trip completed",doneS:"Turn this on and the public site shows the final settlement — who owes and who gets a refund. Before that it only shows who paid how much.",
-doneOn:"✓ Trip completed — final settlement is public",doneOff:"Trip not completed yet",
+doneT:"Trip completed",
+doneOn:"✓ Final settlement is public",doneOff:"Final settlement not shown yet",
 owes:"Owes ",refund:"Gets back ",settled:"Settled",paidIn:"Paid in total",del:"Delete",autoPass:"Boarding pass (auto)",
-noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",noticePh:"e.g. Be at Airport station by 7 AM",
-dataT:"Data",dataS:"Settings live in this browser. Export to move them to another phone, then import there.",
-exp:"⬇ Export (JSON)",imp:"⬆ Import",reset:"↺ Reset to defaults",saved:"✓ Saved — applied to main site",dirty:"● Unsaved changes",clean:"✓ Saved",
-view:"View site ↗",save:"✓ Save",resetAsk:"Reset all settings to defaults?",importOk:"✓ Imported — now press Save",importBad:"That file is not valid",
-foot:"Note: admin changes apply only on this phone/browser (localStorage). To change for everyone, the code must be updated and uploaded.",
-heroSync:"In public-site order. Press Save and the change reaches every phone via Google Sheet (usually within a minute).",
-footSync:"Note: saving stores the change in Google Sheet, so every phone sees the same thing. Saving asks for the admin password.",
-pwPrompt:"Enter the admin password (to save to Google Sheet):",syncing:"⏳ Saving for everyone…",
-syncSaved:"✓ Saved — will reach every phone",syncBadPw:"✕ Wrong password — press Save again",
-syncFail:"⚠ Saved on this phone only; Sheet not reached — check internet and save again",
-syncOff:"No password entered — saved on this phone only",pulled:"☁ Latest settings loaded from Sheet"}};
+noticeBn:"নোটিশ (বাংলা)",noticeEn:"Notice (English)",
+dataT:"Data",
+exp:"⬇ Export (JSON)",imp:"⬆ Import",reset:"↺ Reset to defaults",saved:"✓ Saved",dirty:"● Unsaved changes",clean:"✓ Saved",
+view:"View site ↗",save:"✓ Save",resetAsk:"Reset all settings to defaults?",importOk:"✓ Imported — press Save",importBad:"That file is not valid",
+
+
+
+pwPrompt:"Admin password:",syncing:"⏳ Saving…",
+syncSaved:"✓ Saved",syncBadPw:"✕ Wrong password — press Save again",
+syncFail:"⚠ Sheet save failed — save again",
+syncOff:"Saved on this phone only",pulled:"☁ Latest settings loaded"}};
 var lang=document.documentElement.lang==="en"?"en":"bn",tab=0,cfg=load(),isDirty=false;
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var c=JSON.parse(localStorage.getItem(KEY)||"null");
@@ -656,7 +653,7 @@ function nowLocal(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOf
  return d.toISOString().slice(0,16)}
 function ledgerHtml(x){
  normCfg();var c=ledgerCalc();
- var h=travDatalist()+'<section class="card"><h3>'+x.ledT+'</h3><p class="hint">'+x.ledS+'</p>'
+ var h=travDatalist()+'<section class="card"><h3>'+x.ledT+'</h3>'
  /* summary */
  +'<div class="ledSum">'
  +'<div><small>👥 '+x.sumTrav+'</small><b>'+num(c.trav.length)+'</b></div>'
@@ -675,14 +672,14 @@ function ledgerHtml(x){
    return '<li><span class="ledAv">'+esc(Array.from(rname)[0]||"")+'</span><div><b>'+esc(rname)
     +'</b><small>'+x.paidIn+' '+money(r.paid)+'</small></div>'+chip+'</li>'}).join("")+'</ul>':"")
  /* completed toggle */
- +'<div class="doneBox'+(cfg.tripCompleted?" on":"")+'"><div><b>'+x.doneT+'</b><p class="hint" style="margin:4px 0 0">'+x.doneS+'</p>'
+ +'<div class="doneBox'+(cfg.tripCompleted?" on":"")+'"><div><b>'+x.doneT+'</b>'
  +'<small>'+(cfg.tripCompleted?x.doneOn:x.doneOff)+'</small></div>'
  +'<span class="switch big"><input type="checkbox" id="tripDone" '+(cfg.tripCompleted?"checked":"")+'><i></i></span></div>'
  +'</section>'
  /* travellers */
  +'<section class="card"><h3>'+x.travT+' ('+num(c.trav.length)+')</h3>'
  +'<form class="ledForm" id="travForm"><label class="grow"><span>'+x.travPh+'</span>'
- +'<input type="text" id="travName" maxlength="40" autocomplete="off" placeholder="'+esc(x.travPh)+'"></label>'
+ +'<input type="text" id="travName" maxlength="40" autocomplete="off"></label>'
  +'<button type="submit" class="expAdd">'+x.travAdd+'</button></form>'
  +((c.all.length||cfg.travellers.length)
    ?cfg.travellers.map(function(tv,i){
@@ -715,7 +712,7 @@ function ledgerHtml(x){
  /* expenses */
  +'<section class="card"><h3>'+x.exT2+'</h3>'
  +'<form class="ledForm wrap" id="expForm2">'
- +'<label class="grow"><span>'+x.exTitle+'</span><input type="text" id="exTitle" maxlength="50" autocomplete="off" placeholder="'+esc(x.expNamePh)+'"></label>'
+ +'<label class="grow"><span>'+x.exTitle+'</span><input type="text" id="exTitle" maxlength="50" autocomplete="off"></label>'
  +'<label class="expAmt"><span>'+x.payAmt+'</span><input type="number" id="exAmt2" min="1" inputmode="numeric"></label>'
  +'<label class="grow"><span>'+x.exBy+'</span><input type="text" id="exBy" list="travNames" maxlength="40" autocomplete="off"></label>'
  +'<label><span>'+x.payWhen+'</span><input type="datetime-local" id="exAt" value="'+nowLocal()+'"></label>'
@@ -743,7 +740,7 @@ function passHtml(x){
  var F=[["tag","text"],["name","text"],["from","text"],["fromCode","text"],["to","text"],["toCode","text"],
   ["dep","time"],["arr","time"],["boarding","time"],["date","date"],["train","text"],["trainNo","text"],
   ["coach","text"],["seat","text"],["cls","text"],["fare","text"],["fareNote","text"],["platform","text"],["note","text"]];
- return '<section class="card"><h3>'+x.passT+'</h3><p class="hint">'+x.passS+'</p>'
+ return '<section class="card"><h3>'+x.passT+'</h3>'
  +'<div class="btnRow" style="margin-bottom:16px"><button type="button" class="btn btnGold" data-passadd="1">'+x.passAdd+'</button></div>'
  +(cfg.passes.length?cfg.passes.map(function(p,i){
    return '<div class="place"><div class="pTop"><span class="num">'+num(i+1)+'</span><b>'
@@ -766,10 +763,7 @@ function passHtml(x){
           +esc(s[0])+" ("+s[1]+")</option>"}).join("")+'</select></label>'}
       var list=k==="name"?' list="travNames"':k==="coach"?' list="coachList"':k==="seat"?' list="seatList"':k==="cls"?' list="clsList"':"";
       return '<label><span>'+x.pf[k]+'</span><input type="'+f[1]+'"'+list+' data-pass="'+i+'" data-k="'+k+'" value="'+esc(p[k]||"")+'"></label>'}).join("")
-    +'</div><p class="hint" style="margin-top:10px">'
-    +(lang==="bn"?"স্টেশন বাছলেই কোড, পৌঁছানোর সময় আর বোর্ডিং সময় নিজে বসে যাবে। কোচে ক খ গ ঘ… / THA DHA, আসনে নম্বর বা Standing বাছুন। ভাড়া লিখলেই সেটা খরচে অটো যোগ হবে।"
-                :"Picking a station fills the code, arrival and boarding times automatically. Coach: ক খ গ ঘ… / THA DHA. Seat: a number or Standing. The fare counts as an expense automatically.")
-    +'</p>'
+    +'</div>'
     +'<div class="btnRow" style="margin-top:14px">'
     +(p.demo?'<button type="button" class="btn btnP" data-passreal="'+i+'">'+x.passReal+'</button>':"")
     +'<button type="button" class="btn btnG" data-passdup="'+i+'">'+x.passDup+'</button>'
@@ -807,15 +801,12 @@ function render(){
  var x=t();
  document.getElementById("hTitle").textContent=x.title;
  document.getElementById("hSub").textContent=x.sub;
- document.getElementById("heroT").textContent=x.heroT;
- document.getElementById("heroS").textContent=(window.CumillaSync&&CumillaSync.enabled)?x.heroSync:x.heroS;
  document.getElementById("stArrL").textContent=x.stArr;
  document.getElementById("stDelayL").textContent=x.stDelay;
  document.getElementById("stBudgetL").textContent=x.stBudget;
  document.getElementById("stPlacesL").textContent=x.stPlaces;
  document.getElementById("viewBtn").textContent=x.view;
  document.getElementById("saveBtn").textContent=x.save;
- document.getElementById("footNote").textContent=(window.CumillaSync&&CumillaSync.enabled)?x.footSync:x.foot;
  document.getElementById("tabs").innerHTML=x.tabs.map(function(s,i){
   return '<button type="button" class="tab'+(i===tab?" on":"")+'" data-tab="'+i+'">'+s+"</button>"}).join("");
  if(window.__admTab!==tab){window.__admTab=tab;
@@ -823,10 +814,10 @@ function render(){
   if(at&&tb2)tb2.scrollTo({left:Math.max(0,at.offsetLeft-(tb2.clientWidth-at.clientWidth)/2),behavior:"smooth"})}
  var P=document.getElementById("panels"),h="";
  if(tab===0){
-  h='<section class="card"><h3>'+x.textsT+'</h3><p class="hint">'+x.textsS+"</p>"
-   +'<label><span>'+x.noticeBn+'</span><textarea data-path="texts.noticeBn" placeholder="'+esc(x.noticePh)+'">'+esc(cfg.texts.noticeBn)+"</textarea></label>"
-   +'<label style="margin-top:14px"><span>'+x.noticeEn+'</span><textarea data-path="texts.noticeEn" placeholder="e.g. Be at Airport station by 7 AM">'+esc(cfg.texts.noticeEn)+"</textarea></label></section>"
-   +'<section class="card"><h3>'+x.budgetT+'</h3><p class="hint">'+x.budgetS+'</p><div class="grid">'
+  h='<section class="card"><h3>'+x.textsT+'</h3>'
+   +'<label><span>'+x.noticeBn+'</span><textarea data-path="texts.noticeBn">'+esc(cfg.texts.noticeBn)+"</textarea></label>"
+   +'<label style="margin-top:14px"><span>'+x.noticeEn+'</span><textarea data-path="texts.noticeEn">'+esc(cfg.texts.noticeEn)+"</textarea></label></section>"
+   +'<section class="card"><h3>'+x.budgetT+'</h3><div class="grid">'
    +field(x.total,"budgetTotal","number",cfg.budgetTotal,'min="0" max="100000" inputmode="numeric"')
    +field(x.leadBn,"texts.leadBn","text",cfg.texts.leadBn||"")
    +field(x.leadEn,"texts.leadEn","text",cfg.texts.leadEn||"")
@@ -834,19 +825,19 @@ function render(){
  }else if(tab===1){
   h=passHtml(x);
  }else if(tab===2){
-  h='<section class="card"><h3>'+x.trainT+'</h3><p class="hint">'+x.trainS+'</p><div class="grid">'
+  h='<section class="card"><h3>'+x.trainT+'</h3><div class="grid">'
    +field(x.outDep,"train.outDep","time",cfg.train.outDep)
    +field(x.outArr,"train.outArr","time",cfg.train.outArr)
    +field(x.retDep,"train.retDep","time",cfg.train.retDep)
    +field(x.retArr,"train.retArr","time",cfg.train.retArr)
    +field(x.deadline,"train.deadline","time",cfg.train.deadline)
    +'</div></section>'
-   +'<section class="card"><h3>'+x.delayT+'</h3><p class="hint">'+x.delayS+'</p>'
+   +'<section class="card"><h3>'+x.delayT+'</h3>'
    +'<div class="rangeRow"><input type="range" id="delayRange" min="0" max="180" step="5" value="'+cfg.train.delay+'">'
    +'<span class="delayVal" id="delayVal"></span></div>'
    +'<div style="margin-top:14px;max-width:220px">'+field(x.delayT,"train.delay","number",cfg.train.delay,'min="0" max="240" inputmode="numeric"')+"</div></section>";
  }else if(tab===3){
-  h='<section class="card"><h3>'+x.placesT+'</h3><p class="hint">'+x.placesS+"</p>"
+  h='<section class="card"><h3>'+x.placesT+'</h3>'
    +cfg.places.map(function(p,i){
     return '<div class="place'+(p.enabled?"":" off")+'"><div class="pTop"><span class="num">'+num(i+1)+"</span><b>"
      +esc(lang==="bn"?p.bn:p.en)+'</b><span class="sp"></span>'
@@ -862,10 +853,10 @@ function render(){
      +'<label><span>'+x.fareBn+'</span><input data-place="'+i+'" data-k="fareBn" value="'+esc(p.fareBn)+'"></label>'
      +'<label><span>'+x.fareEn+'</span><input data-place="'+i+'" data-k="fareEn" value="'+esc(p.fareEn)+'"></label>'
      +((p.id==="lunch"||p.id==="asr")?'<p class="hint">'+x.internal+'</p>'
-       :'<label><span>'+x.routeFareBn+'</span><input data-place="'+i+'" data-k="routeFareBn" value="'+esc(p.routeFareBn||"")+'" placeholder="ভাড়া জনপ্রতি ২৫–৪০ টাকা"></label>'
-       +'<label><span>'+x.routeFareEn+'</span><input data-place="'+i+'" data-k="routeFareEn" value="'+esc(p.routeFareEn||"")+'" placeholder="Fare ৳25–40/person"></label>'
-       +'<label><span>'+x.entryBn+'</span><input data-place="'+i+'" data-k="entryBn" value="'+esc(p.entryBn||"")+'" placeholder="প্রবেশ ফ্রি"></label>'
-       +'<label><span>'+x.entryEn+'</span><input data-place="'+i+'" data-k="entryEn" value="'+esc(p.entryEn||"")+'" placeholder="Free"></label>'
+       :'<label><span>'+x.routeFareBn+'</span><input data-place="'+i+'" data-k="routeFareBn" value="'+esc(p.routeFareBn||"")+'"></label>'
+       +'<label><span>'+x.routeFareEn+'</span><input data-place="'+i+'" data-k="routeFareEn" value="'+esc(p.routeFareEn||"")+'"></label>'
+       +'<label><span>'+x.entryBn+'</span><input data-place="'+i+'" data-k="entryBn" value="'+esc(p.entryBn||"")+'"></label>'
+       +'<label><span>'+x.entryEn+'</span><input data-place="'+i+'" data-k="entryEn" value="'+esc(p.entryEn||"")+'"></label>'
        +'<label><span>'+x.howBn+'</span><input data-place="'+i+'" data-k="howBn" value="'+esc(p.howBn||"")+'"></label>'
        +'<label><span>'+x.howEn+'</span><input data-place="'+i+'" data-k="howEn" value="'+esc(p.howEn||"")+'"></label>'
        +'<label><span>'+x.warnBn+'</span><input data-place="'+i+'" data-k="warnBn" value="'+esc(p.warnBn||"")+'"></label>'
@@ -878,7 +869,7 @@ function render(){
      +"</div></div>"}).join("")+"</section>";
  }else if(tab===4){
   normCfg();
-  h='<section class="card"><h3>'+x.prayerT+'</h3><p class="hint">'+x.prayerS+'</p><div class="grid">'
+  h='<section class="card"><h3>'+x.prayerT+'</h3><div class="grid">'
    +field("যোহর (বাংলা)","prayer.zuhrBn","text",cfg.prayer.zuhrBn)+field("Zuhr (EN)","prayer.zuhrEn","text",cfg.prayer.zuhrEn)
    +field("আসর (বাংলা)","prayer.asrBn","text",cfg.prayer.asrBn)+field("Asr (EN)","prayer.asrEn","text",cfg.prayer.asrEn)
    +field("মাগরিব (বাংলা)","prayer.maghribBn","text",cfg.prayer.maghribBn)+field("Maghrib (EN)","prayer.maghribEn","text",cfg.prayer.maghribEn)
@@ -889,9 +880,9 @@ function render(){
    +'<label><span>মাগরিব পরিকল্পনা</span><textarea data-path="prayer.maghribPlanBn">'+esc(cfg.prayer.maghribPlanBn)+'</textarea></label>'
    +'<label><span>Maghrib plan</span><textarea data-path="prayer.maghribPlanEn">'+esc(cfg.prayer.maghribPlanEn)+'</textarea></label>'
    +'</div></section>'
-   +'<section class="card"><h3>'+x.packT+'</h3><p class="hint">'+x.packS+'</p><div class="grid">'
-   +'<label><span>বাংলা (প্রতি লাইনে একটা)</span><textarea rows="13" data-path="packingBn">'+esc(cfg.packingBn)+'</textarea></label>'
-   +'<label><span>English (one per line)</span><textarea rows="13" data-path="packingEn">'+esc(cfg.packingEn)+'</textarea></label>'
+   +'<section class="card"><h3>'+x.packT+'</h3><div class="grid">'
+   +'<label><span>বাংলা — প্রতি লাইনে একটি</span><textarea rows="13" data-path="packingBn">'+esc(cfg.packingBn)+'</textarea></label>'
+   +'<label><span>English — one per line</span><textarea rows="13" data-path="packingEn">'+esc(cfg.packingEn)+'</textarea></label>'
    +'</div></section>';
  }else if(tab===5){
   h=ledgerHtml(x)+'<section class="card"><h3>'+x.quick+"</h3>"
@@ -901,7 +892,7 @@ function render(){
       +'<input type="number" min="0" data-quick="'+i+'" data-k="amt" value="'+it.amt+'" aria-label="Tk"></div>'}).join("")
    +"</section>";
  }else if(tab===6){
-  h='<section class="card"><h3>'+x.routeT+'</h3><p class="hint">'+x.routeS+'</p>'
+  h='<section class="card"><h3>'+x.routeT+'</h3>'
    +cfg.places.filter(function(p){return p.id!=="lunch"&&p.id!=="asr"}).map(function(p){
      var i=cfg.places.indexOf(p);
      return '<div class="place"><div class="pTop"><span class="num" style="background:'+esc(p.color||"#1b8a47")+'"></span><b>'+esc(lang==="bn"?p.bn:p.en)+'</b></div><div class="grid">'
@@ -912,7 +903,7 @@ function render(){
       +'<label><span>'+x.fareEn+'</span><input data-place="'+i+'" data-k="fareEn" value="'+esc(p.fareEn)+'"></label>'
       +'</div></div>'}).join("")+"</section>";
  }else{
-  h='<section class="card"><h3>'+x.dataT+'</h3><p class="hint">'+x.dataS+'</p><div class="btnRow">'
+  h='<section class="card"><h3>'+x.dataT+'</h3><div class="btnRow">'
    +'<button type="button" class="btn btnGold" id="expBtn">'+x.exp+"</button>"
    +'<button type="button" class="btn btnG" id="impBtn">'+x.imp+"</button>"
    +'<button type="button" class="btn btnRed" id="resetBtn">'+x.reset+"</button></div></section>";
