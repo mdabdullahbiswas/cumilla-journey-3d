@@ -506,12 +506,13 @@ html[lang=bn] .wxPanel h3{font-family:"Hind Siliguri",sans-serif;font-size:19px}
 .flip .bot{bottom:0;border-radius:0 0 12px 12px;background:linear-gradient(180deg,#07150c,#211a0d)}
 #cdGrid .cdBox .flip span{position:absolute;left:0;right:0;height:200%;margin:0;display:flex;align-items:center;justify-content:center;font:700 calc(var(--H)*.8)/1 "Cormorant Garamond","Hind Siliguri",serif;letter-spacing:0;opacity:1;font-variant-numeric:lining-nums tabular-nums;background:linear-gradient(180deg,#fff7d6,#f5c443 48%,#1b8a47);-webkit-background-clip:text;background-clip:text;color:transparent}
 .flip .top span{top:0}.flip .bot span{top:-100%}
-.flip .fl{display:none;z-index:4;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .fl{display:none;z-index:4;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;transform:translateZ(0)}
 .flip.go .fl{display:block}
-.flip .fl.top{transform-origin:50% 100%;animation:fpT .32s cubic-bezier(.5,0,.9,.6) both}
-.flip .fl.bot{transform-origin:50% 0;animation:fpB .4s .32s cubic-bezier(.2,.8,.3,1) both}
-@keyframes fpT{from{transform:rotateX(0);filter:brightness(1)}to{transform:rotateX(-90deg);filter:brightness(.4)}}
-@keyframes fpB{from{transform:rotateX(90deg);filter:brightness(.5)}65%{transform:rotateX(-7deg);filter:brightness(1)}to{transform:rotateX(0);filter:brightness(1)}}
+.flip .fl.top{transform-origin:50% 100%;animation:fpT .3s cubic-bezier(.5,0,.9,.6) both}
+.flip .fl.bot{transform-origin:50% 0;animation:fpB .36s .3s cubic-bezier(.2,.8,.3,1) both}
+/* transform-only (no filter repaint) so the flip stays smooth on phones */
+@keyframes fpT{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
+@keyframes fpB{from{transform:rotateX(90deg)}65%{transform:rotateX(-7deg)}to{transform:rotateX(0)}}
 @media (max-width:720px){#cdGrid .cdBox{padding:10px 6px 11px}.flip{--H:clamp(56px,15vw,80px)}#cdGrid .cdBox .flip span{font-size:calc(var(--H)*.74)}}
 
 
@@ -1472,7 +1473,9 @@ html[lang=bn] .prev-badge{letter-spacing:.02em}
  .hdots button{transition:background .3s ease}
  .prog{box-shadow:none}
  .train,.cloud{will-change:transform}
- .flip .fl{animation:none}
+ /* countdown flip ON on phones: compositor-only rotateX, contained paint */
+ .flip{contain:layout paint}
+ .flip .fl{will-change:transform}
  /* horizontal strip: no mask repaint while swiping */
  .strip{-webkit-mask-image:none;mask-image:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
  .trk{overscroll-behavior-x:contain}
@@ -2643,4 +2646,41 @@ html[lang="bn"] #topBar #logo,html[lang="en"] #topBar #logo{
  #stops .fareLine,#stops .walkLine{font-size:12.3px}
  #placePop .ppRows>div{gap:10px;padding:9px 12px}
  #placePop .ppRows dt{flex-basis:72px}
+}
+
+/* ===== Mobile countdown redesign (2026-12-19): light premium, no flip =====
+   One unified panel, hairline separators, big clean numerals, a soft
+   gold pulse + slide tick each second. Transform/opacity only. */
+@media(max-width:820px){
+ #cdGrid{gap:0;margin:16px 0 12px;padding:16px 4px 13px;border-radius:22px;
+  background:linear-gradient(165deg,#0d3b21,#071a10 72%);
+  border:1px solid rgba(245,196,67,.45);
+  box-shadow:inset 0 1px 0 rgba(255,233,168,.22),inset 0 -18px 28px -22px rgba(245,196,67,.55),0 16px 28px -18px rgba(0,0,0,.7)}
+ :root[data-theme="light"] #cdGrid{background:linear-gradient(165deg,#fffdf4,#eef7ec 75%);
+  border-color:rgba(15,90,46,.35);
+  box-shadow:inset 0 1px 0 #fff,0 14px 26px -18px rgba(15,90,46,.55)}
+ #cdGrid .cdBox{padding:2px 2px 0;border-radius:0;background:none;border:0;box-shadow:none;overflow:visible}
+ #cdGrid .cdBox+.cdBox{border-left:1px solid rgba(245,196,67,.22)}
+ :root[data-theme="light"] #cdGrid .cdBox+.cdBox{border-left-color:rgba(15,90,46,.16)}
+ #cdGrid .flip{display:none}
+ #cdGrid .cdBox b{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;clip-path:none;
+  display:block;font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;font-weight:800;
+  font-size:clamp(30px,9.2vw,40px);line-height:1.08;letter-spacing:.5px;
+  font-variant-numeric:tabular-nums;color:#fff7d6;
+  background:linear-gradient(180deg,#fffbe9,#f5c443 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+ :root[data-theme="light"] #cdGrid .cdBox b{background:linear-gradient(180deg,#14532d,#1b8a47);-webkit-background-clip:text;background-clip:text}
+ #cdGrid .cdBox>span{margin-top:5px;font-size:12px;font-weight:700;letter-spacing:.6px;color:#d9bc6a}
+ :root[data-theme="light"] #cdGrid .cdBox>span{color:#7a6414}
+ /* seconds: gold dot + tick pulse */
+ #cdGrid .cdBox:nth-child(4)>span{color:#f5c443}
+ :root[data-theme="light"] #cdGrid .cdBox:nth-child(4)>span{color:#9a7b12}
+ #cdGrid .cdBox::after{display:block;content:"";position:absolute;top:auto;right:auto;left:50%;bottom:-7px;width:5px;height:5px;
+  margin-left:-2.5px;border-radius:50%;background:#f5c443;opacity:0;transform:scale(.4);pointer-events:none}
+ #cdGrid .cdBox.cdPulse::after{animation:cdDot .55s ease-out both}
+ @keyframes cdDot{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:scale(.7) translateY(2px)}}
+ #cdGrid .cdBox b.cdTick{animation:cdTick .42s cubic-bezier(.2,.9,.25,1) both}
+ @keyframes cdTick{0%{opacity:.25;transform:translateY(7px) scale(.96)}60%{opacity:1;transform:translateY(-1px) scale(1.02)}100%{opacity:1;transform:none}}
+}
+@media(max-width:820px) and (prefers-reduced-motion:reduce){
+ #cdGrid .cdBox b.cdTick,#cdGrid .cdBox.cdPulse::after{animation:none}
 }
