@@ -2,6 +2,34 @@
 <html lang="bn" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<script>/* Fresh-version guard: HTML may sit in a phone/browser cache
+   (GitHub Pages sends max-age=600) so a reload can show the old page.
+   Compare the server ETag (HEAD, no-store) with the last seen one;
+   if it changed, reload once with a cache-busting query. Language,
+   theme, packing ticks and all saved data are untouched. */
+(function(){var KEY="cumillaEtag:"+location.pathname,guard="cumillaFresh:"+location.pathname;
+ function check(){if(!window.fetch)return;
+  fetch(location.pathname+"?fresh-check="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){
+   var et=r.headers.get("etag")||r.headers.get("last-modified");if(!et)return;
+   var old=null;try{old=localStorage.getItem(KEY)}catch(e){}
+   if(!old||old===et){try{localStorage.setItem(KEY,et)}catch(e){}return}
+   /* never reload over unsaved admin edits or typing; retry later */
+   var d=document.getElementById("dirty"),a=document.activeElement;
+   if((d&&!d.classList.contains("ok"))||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return;
+   try{localStorage.setItem(KEY,et)}catch(e){}
+   var n=0;try{n=+sessionStorage.getItem(guard)||0;sessionStorage.setItem(guard,n+1)}catch(e){}
+   if(n>=2)return;
+   try{sessionStorage.setItem("cumillaFreshScroll",String(window.scrollY||0))}catch(e){}
+   var u=new URL(location.href);u.searchParams.set("v",Date.now().toString(36));location.replace(u.toString());
+  }).catch(function(){})}
+ try{var y=+sessionStorage.getItem("cumillaFreshScroll")||0;
+  if(y){sessionStorage.removeItem("cumillaFreshScroll");
+   document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){window.scrollTo(0,y)},60)})}}catch(e){}
+ check();
+ window.addEventListener("pageshow",function(e){if(e.persisted)check()});
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cumilla Trip — Admin Panel</title>
 <meta name="robots" content="noindex,nofollow">
