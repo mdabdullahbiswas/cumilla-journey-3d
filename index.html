@@ -66,7 +66,7 @@ window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?
 <script src="translate.js?v=4898d2b8"></script>
 <script>if(window.CumillaSync)CumillaSync.watch();</script>
 <link rel="preload" as="image" href="assets/hero-station.webp" fetchpriority="high" media="(min-width:721px)">
-<link rel="stylesheet" href="style.css?v=2b39eaa5">
+<link rel="stylesheet" href="style.css?v=e6561d91">
 </head>
 <body>
 <div class="bar" id="topBar"><a class="brandL" href="#home" aria-label="Home"><b id="logo">Cumilla Tour</b></a><span class="bctl" id="ctlPanel"><span class="ctlRow"><span class="ctlLab">ভাষা · Language</span><span class="lsw" role="group" aria-label="Language" data-l="en"><button id="bEN" aria-pressed="true">EN</button><button id="bBN" aria-pressed="false">বাংলা</button></span></span><span class="ctlRow"><span class="ctlLab">থিম · Theme</span><button id="bTh" aria-label="Toggle theme"></button></span></span><button id="bSet" type="button" aria-label="ভাষা ও থিম / Language and theme" aria-expanded="false" aria-controls="ctlPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="15" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
@@ -1246,6 +1246,7 @@ new MutationObserver(sync).observe(bn,{attributes:true,attributeFilter:["aria-pr
 <script>
 (function(){
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var mqMobile=window.matchMedia?matchMedia("(max-width:820px)"):null;
 ["cdD","cdH","cdM","cdS"].forEach(function(id){
  var b=document.getElementById(id);if(!b)return;
  var f=document.createElement("div");f.className="flip";f.setAttribute("aria-hidden","true");
@@ -1256,9 +1257,23 @@ var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
  function set(v){
   if(v===cur)return;cur=v;
   if(timer){clearTimeout(timer);timer=null}
-  if(rm||(window.matchMedia&&matchMedia("(max-width:820px)").matches)||shown===null||shown==="–"||shown===""||v==="–"||v===""){paint(v,v,false);shown=v;return}
-  var old=shown;paint(v,old,true);
-  timer=setTimeout(function(){paint(v,v,false);shown=v;timer=null},760);
+  /* Phones: no heavy flip layers at all — the real number stays
+     visible and gets one light transform/opacity tick. Nothing
+     can freeze or cover the digit; the clock ticker writes the
+     value first, this only animates it in. */
+  if(mqMobile&&mqMobile.matches){
+   var first=shown===null;shown=v;
+   if(!rm&&!document.hidden&&!first&&v!=="–"&&v!==""){
+    b.classList.remove("cdTick");void b.offsetWidth;b.classList.add("cdTick");
+    b.parentNode.classList.remove("cdPulse");void b.parentNode.offsetWidth;b.parentNode.classList.add("cdPulse");
+   }
+   return;
+  }
+  /* Desktop flip: shown updates immediately, so a throttled
+     cleanup timer can never leave a stale digit on top. */
+  if(rm||document.hidden||shown===null||shown==="–"||shown===""||v==="–"||v===""){paint(v,v,false);shown=v;return}
+  var old=shown;shown=v;paint(v,old,true);
+  timer=setTimeout(function(){paint(v,v,false);timer=null},680);
  }
  new MutationObserver(function(){set(b.textContent.trim())}).observe(b,{childList:true,characterData:true,subtree:true});
  set(b.textContent.trim());
