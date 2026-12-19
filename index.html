@@ -774,14 +774,18 @@ function gDir(o,d,w,mode){return "https://www.google.com/maps/dir/?api=1&origin=
 function loc(s,prev){var q=MQ[s.i],o=prev?MQ[prev.i]:ST_Q,b=lang==="bn";
  return '<div class="loc"><a class="locb p" href="'+gSearch(q)+'" target="_blank" rel="noopener noreferrer"><span class="pin">'+PIN+'</span><span>'+(b?"গুগল ম্যাপ":"Google Maps")+'</span>'+ARW+'</a><a class="locb s" href="'+gDir(o,q,null,'walking')+'" target="_blank" rel="noopener noreferrer"><span>'+(b?"হাঁটা রুট":"Walking route")+'</span>'+ARW+'</a></div>'}
 function locMini(q){return '<a class="locmini" href="'+gSearch(q)+'" target="_blank" rel="noopener noreferrer">'+PIN+'<span>'+(lang==="bn"?"ম্যাপ":"Map")+'</span></a>'}
-/* Full route: station -> 8 waypoints in plan order -> Dharmasagar (destination).
-   Origin and destination must differ, otherwise Google Maps collapses the
-   multi-stop route and shows only a single leg. */
-var FULL_WP=["w","p","u","s","m","n","r","i2"];
-function fullRouteUrl(){return gDir(ST_Q,MQ.d,FULL_WP.map(function(k){return MQ[k]}).join("|"))}
+/* Full route: Cumilla Station -> all 9 places in plan order -> Cumilla Station.
+   Exact coordinates (not place names) for origin, every waypoint and the
+   destination: with names, Google Maps on phones resolved only the first
+   stop and showed just the station -> War Cemetery leg/duration. Coordinates
+   always resolve, so every leg and its duration is shown. 9 waypoints is
+   the Google Maps directions-URL limit, and this route uses exactly 9. */
+var FULL_ROUTE=[[23.4636412,91.1667328],[23.4871131,91.1119299],[23.4963959,91.1076128],[23.41934,91.137028],[23.4251829,91.1374954],[23.423594,91.1371979],[23.433,91.134],[23.4363988,91.1292483],[23.4388794,91.1293449],[23.46444,91.17944],[23.4636412,91.1667328]];
+function fullRouteUrl(){var p=FULL_ROUTE.map(function(c){return c[0]+","+c[1]});
+ return gDir(p[0],p[p.length-1],p.slice(1,-1).join("|"),"driving")}
 function fullRoute(t){var b=lang==="bn",url=fullRouteUrl();
  var title=b?"গুগল ম্যাপে পুরো রুট খুলুন":"Open full route in Google Maps";
- var sub=b?"কুমিল্লা স্টেশন থেকে ধর্মসাগর · সব ৯টি জায়গা একসঙ্গে":"Cumilla Station to Dharmasagar · all 9 places together";
+ var sub=b?"কুমিল্লা স্টেশন থেকে সব ৯টি জায়গা ঘুরে আবার স্টেশনে":"Cumilla Station, all 9 places, back to the station";
  var mel=$("mapFullRoute");
  if(mel)mel.innerHTML='<a class="locb p gfull gfull-wide" href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="'+title+'"><span class="pin">'+PIN+'</span><span class="gfull-tx"><b>'+title+'</b><small>'+sub+'</small></span>'+ARW+'</a>'}
 function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
