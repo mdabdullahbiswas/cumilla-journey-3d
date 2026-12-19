@@ -16,12 +16,26 @@
 <script>(function(){try{var t=localStorage.getItem("cumilla-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("cumilla-lang");if(l==="bn"||l==="en")document.documentElement.lang=l}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
 
 <script>/*admin-config*/window.CUMILLA_CFG=(function(){try{return JSON.parse(localStorage.getItem("cumillaAdminConfig")||"null")}catch(e){return null}})();
+/* Currency migration: old auto-translated config (Sheet/localStorage) may
+   say "rupees"/Rs/₹ for টাকা. Normalise every config string on apply
+   (names/photos/ids untouched); idempotent, next admin save persists it. */
+function fixCfgTaka(o,seen){if(!o||typeof o!=="object")return o;seen=seen||[];
+ if(seen.indexOf(o)>=0)return o;seen.push(o);
+ Object.keys(o).forEach(function(k){var v=o[k];
+  if(typeof v==="string"){if(!/^(id|photo|name|nameBn|nameEn|by|byBn|byEn)$/.test(k))
+   o[k]=v.replace(/₹\s*/g,"\u09F3")
+    .replace(/(\d[\d,]*)\s*(?:rupees?|Rs\.?|INR)\b/gi,"$1 taka")
+    .replace(/\b(?:Rs\.?|INR)\s*(?=\d)/gi,"\u09F3")
+    .replace(/\brupees?\b/gi,function(m){return m.charAt(0)==="R"?"Taka":"taka"})
+    .replace(/র[ুূ]পি/g,/Bn$/.test(k)?"টাকা":"taka")}
+  else if(v&&typeof v==="object")fixCfgTaka(v,seen)});return o}
+fixCfgTaka(window.CUMILLA_CFG);
 window.CFG_T=function(v,d){if(!v)return d;var a=String(v).split(":");return (+a[0])*60+(+a[1]||0)};
 window.CFG_F=function(m,bn){var h=Math.floor(m/60),mm=m%60,h12=h%12||12,z=mm<10?"0"+mm:mm;
  if(bn){var part=h<12?"সকাল":h<16?"দুপুর":h<18?"বিকেল":"সন্ধ্যা";return part+" "+String(h12).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})+":"+String(z).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
  return h12+":"+z+" "+(h>=12?"PM":"AM")};</script>
 <script src="sync.js?v=c41754ca"></script>
-<script src="translate.js"></script>
+<script src="translate.js?v=4898d2b8"></script>
 <script>if(window.CumillaSync)CumillaSync.watch();</script>
 <link rel="preload" as="image" href="assets/hero-station.webp" fetchpriority="high" media="(min-width:721px)">
 <link rel="stylesheet" href="style.css?v=fa894a5a">
