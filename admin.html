@@ -688,7 +688,7 @@ html[data-theme=dark] .memPaidTxt{color:#ffe9a8}
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 <script src="sync.js?v=c41754ca"></script>
-<script src="translate.js"></script>
+<script src="translate.js?v=4898d2b8"></script>
 
 <script>
 "use strict";
@@ -876,7 +876,21 @@ nab:{color:"#9b4d8f",routeFareBn:"ভাড়া জনপ্রতি ১০�
 rupban:{color:"#bf4e6d",routeFareBn:"ভাড়া জনপ্রতি ১০–২০ টাকা",routeFareEn:"Fare ৳10–20/person",entryBn:"টিকিট প্রায় ২০ টাকা",entryEn:"Ticket ≈ ৳20",howBn:"অটো · ১.৩ কিমি",howEn:"Auto · 1.3 km",warnBn:"গেটে টিকিট · ছোট টিলা উঠতে হবে",warnEn:"Ticket at gate · short hill climb"},
 itakhola:{color:"#c96a3b",routeFareBn:"হেঁটে · ফ্রি",routeFareEn:"Walk · free",entryBn:"টিকিট ১০–২০ টাকা",entryEn:"Ticket ৳10–20",howBn:"হেঁটে · রূপবানের উল্টো দিকে রাস্তা পার",howEn:"On foot · across the road from Rupban",warnBn:"আসর বিকেল ৩:৪০ কাছেই · সাবধানে রাস্তা পার হোন",warnEn:"Asr 3:40 PM nearby · cross road carefully"},
 dharma:{color:"#7d942e",routeFareBn:"ভাড়া জনপ্রতি ২০–৪০ টাকা · তারপর স্টেশনে রিকশা ২ কিমি জনপ্রতি ১৫–৩০ টাকা",routeFareEn:"Fare ৳20–40/person · then rickshaw to station 2 km ৳15–30/person",entryBn:"প্রবেশ ফ্রি",entryEn:"Free",howBn:"সিএনজি · প্রায় ৭–৮ কিমি",howEn:"CNG · ≈7–8 km",warnBn:"বিকেল ৪:৫০-এ রওনা · স্টেশনে মাগরিব ৫:১৬ · গোধূলি ৫:২৯",warnEn:"Leave by 4:50 PM · Maghrib 5:16 at station · Godhuli 5:29"}};
+/* Currency migration: old auto-translated config (Sheet/localStorage) may
+   say "rupees"/Rs/₹ for টাকা. Normalise every config string on apply
+   (names/photos/ids untouched); idempotent, next admin save persists it. */
+function fixCfgTaka(o,seen){if(!o||typeof o!=="object")return o;seen=seen||[];
+ if(seen.indexOf(o)>=0)return o;seen.push(o);
+ Object.keys(o).forEach(function(k){var v=o[k];
+  if(typeof v==="string"){if(!/^(id|photo|name|nameBn|nameEn|by|byBn|byEn)$/.test(k))
+   o[k]=v.replace(/₹\s*/g,"\u09F3")
+    .replace(/(\d[\d,]*)\s*(?:rupees?|Rs\.?|INR)\b/gi,"$1 taka")
+    .replace(/\b(?:Rs\.?|INR)\s*(?=\d)/gi,"\u09F3")
+    .replace(/\brupees?\b/gi,function(m){return m.charAt(0)==="R"?"Taka":"taka"})
+    .replace(/র[ুূ]পি/g,/Bn$/.test(k)?"টাকা":"taka")}
+  else if(v&&typeof v==="object")fixCfgTaka(v,seen)});return o}
 function normCfg(){
+ fixCfgTaka(cfg);
  (cfg.places||[]).forEach(function(p){var f=p&&PLACE_FILL[p.id];if(f)Object.keys(f).forEach(function(k){if(!p[k])p[k]=f[k]})});
  /* Dharmasagar is free entry; fix the old wrong "food extra" label saved in config */
  (cfg.places||[]).forEach(function(p){if(p&&p.id==="nab"){if(p.fareBn==="হেঁটে · ১ কিমির মধ্যে")p.fareBn="প্রায় ১.৭ কিমি · অটো";if(p.fareEn==="walk · under 1 km")p.fareEn="≈1.7 km · auto";if(p.howBn==="হেঁটে · ১ কিমির মধ্যে")p.howBn="অটো · প্রায় ১.৭ কিমি";if(p.howEn==="On foot · under 1 km")p.howEn="Auto · ≈1.7 km";if(p.routeFareBn==="হেঁটে · ফ্রি")p.routeFareBn="ভাড়া জনপ্রতি ১০–২০ টাকা";if(p.routeFareEn==="Walk · free")p.routeFareEn="Fare ৳10–20/person"}if(p&&p.id==="dharma"){if(p.entryBn==="খাবার আলাদা")p.entryBn="প্রবেশ ফ্রি";if(p.entryEn==="Food extra")p.entryEn="Free"}});
