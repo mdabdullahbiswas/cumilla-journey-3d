@@ -310,8 +310,8 @@ header .tabs.open .tab:hover{transform:none}
  background:linear-gradient(180deg,var(--gold),var(--g2) 60%,var(--g))}
 .passCard.open .passSum{background:linear-gradient(120deg,color-mix(in srgb,var(--surf) 80%,var(--gold)),var(--surf) 70%)}
 .passWho{flex:1;min-width:0}
-.passWho b{display:block;font-size:16.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.passWho small{display:block;color:var(--mute);font-weight:700;font-size:13px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.passWho b{display:block;font-size:16.5px;line-height:1.35;overflow-wrap:break-word}
+.passWho small{display:block;color:var(--mute);font-weight:700;font-size:13px;line-height:1.45;overflow-wrap:break-word}
 .passChips{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px}
 .passChip{border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:999px;padding:2px 9px;
  font-size:11.5px;font-weight:800;color:var(--mute);background:color-mix(in srgb,var(--surf) 82%,var(--bg));white-space:nowrap}
@@ -631,7 +631,7 @@ html[data-theme=dark] .memPaidTxt{color:#ffe9a8}
 .packMain{flex:1;min-width:0}
 .packMain input{width:100%;min-height:46px;padding:10px 13px;border-radius:13px;font-size:15.5px}
 .packEn{display:block;margin:5px 3px 0;font-size:12.5px;font-weight:700;color:var(--mute);
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ line-height:1.45;overflow-wrap:break-word}
 .packEn:empty{display:none}
 .packTools{flex:none;display:flex;gap:6px}
 .packBtn{width:40px;height:44px;border-radius:13px;cursor:pointer;font:inherit;font-size:16px;font-weight:900;
