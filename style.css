@@ -2558,3 +2558,89 @@ html[lang="bn"] #topBar #logo,html[lang="en"] #topBar #logo{
 @media(prefers-reduced-motion:reduce){
  #topBar #bTh,#topBar #bTh svg{transition:none}
  #topBar #bTh:hover,#topBar #bTh:hover svg{transform:none}}
+
+/* ===== Mobile premium optimisation + walking distance (2026-12-19) =====
+   Reference pattern: editorial travel cards — one strong photo, facts as
+   compact chips, travel leg between stops, 44px touch targets, summary
+   strip under the hero. Green/gold identity and flat header unchanged. */
+#stops .walkLine{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;line-height:1.45;color:var(--g)}
+:root:not([data-theme="light"]) #stops .walkLine{color:#9fe3b1}
+#stops .walkIco{flex:none;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;
+ background:linear-gradient(145deg,#14532d,#1b8a47);color:#ffe9a8;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 12px -6px rgba(0,0,0,.55)}
+#stops .walkIco svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#stops .walkIco svg circle{fill:currentColor;stroke:none}
+#mapSec .rrWalk{display:block;margin-top:3px;font-size:12.5px;font-weight:850;line-height:1.45;color:var(--g)}
+:root:not([data-theme="light"]) #mapSec .rrWalk{color:#9fe3b1}
+@media(max-width:720px){
+ body{font-size:15.5px}
+ .wrap{padding-left:14px;padding-right:14px}
+ section{padding-top:54px}
+ .liveSec{padding-top:38px}
+ h2.s{font-size:31px;line-height:1.22;margin-bottom:8px}
+ /* hero: compact summary-first, no tall empty sky */
+ .hero{min-height:0;padding:82px 16px 126px}
+ .hero h1{font-size:clamp(62px,19vw,82px);margin:10px 0 4px}
+ .hero p{font-size:17px;line-height:1.55;margin-bottom:16px}
+ .chips{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .chip{min-width:0;min-height:74px;padding:10px 12px;border-radius:16px;font-size:13px}
+ .chip b{font-size:16.5px;line-height:1.42;overflow-wrap:break-word}
+ .land{height:126px}
+ .land svg{height:104px}
+ .train{width:460px}
+ /* cards and controls: consistent radius, real touch targets */
+ .liveCard,.hubCard,.mapCard{border-radius:24px}
+ .hubTab{min-height:48px}
+ .locb,.trkBtn,summary{min-height:44px}
+ /* journey: editorial horizontal place cards */
+ .jr{padding-left:42px}
+ .jr::before,.jr::after{left:15px;width:5px}
+ .eng{left:0;width:36px;height:36px;border-radius:11px;font-size:19px}
+ #stops .st{margin-bottom:20px}
+ #stops .dot{left:-38px;top:7px;width:24px;height:24px;border-width:4px}
+ #stops .sign{font-size:18px;line-height:1.32;padding:6px 12px;margin-bottom:8px;max-width:100%;overflow-wrap:break-word}
+ #stops .cd{grid-template-columns:118px minmax(0,1fr);border-radius:20px;min-height:188px}
+ #stops .ph{height:auto;min-height:188px}
+ #stops .cd .tx{padding:12px 12px 13px;gap:8px;justify-content:center}
+ #stops .meta{gap:5px}
+ #stops .meta span{font-size:11.8px;padding:3px 8px;line-height:1.45;white-space:normal}
+ #stops .fareLine,#stops .walkLine{font-size:13px;gap:7px;overflow-wrap:break-word}
+ #stops .fareIco,#stops .walkIco{width:21px;height:21px}
+ #stops .detailsBtn{width:100%;justify-content:center;min-height:44px;padding:9px 12px;font-size:13.5px}
+ /* route rows: vehicle leg + walking metres, fare/time never squeezed out */
+ #mapSec .mapCard{padding:14px}
+ #mapSec #routeMap{height:304px}
+ #mapSec .routeRow{align-items:flex-start;padding:12px;min-height:72px}
+ #mapSec .rrMain b{font-size:15.5px;overflow-wrap:break-word}
+ #mapSec .rrMain small{font-size:12.5px}
+ #mapSec .rrWalk{font-size:12.5px}
+ #mapSec .rrSide{max-width:43%}
+ #mapSec .rrFare{overflow-wrap:break-word;text-align:right}
+ #mapSec .mapNote{font-size:12.5px}
+ /* popup facts stay readable at phone width */
+ #placePop .ppRows dt{flex-basis:82px}
+ #placePop .ppRows dd{overflow-wrap:break-word}
+}
+@media(max-width:380px){
+ .wrap{padding-left:12px;padding-right:12px}
+ h2.s{font-size:29px}
+ .hero{padding-left:14px;padding-right:14px}
+ .chip b{font-size:15.5px}
+ .jr{padding-left:38px}
+ #stops .dot{left:-34px}
+ #stops .sign{font-size:17px}
+ #stops .cd{grid-template-columns:104px minmax(0,1fr);min-height:184px}
+ #stops .ph{min-height:184px}
+ #stops .cd .tx{padding:11px 10px 12px}
+ #mapSec .rrSide{max-width:40%}
+}
+@media(max-width:340px){
+ .chips{gap:7px}
+ .chip{padding:9px 10px;min-height:70px}
+ .chip b{font-size:14.5px}
+ #stops .cd{grid-template-columns:92px minmax(0,1fr)}
+ #stops .meta span{font-size:11.2px;padding:2px 7px}
+ #stops .fareLine,#stops .walkLine{font-size:12.3px}
+ #placePop .ppRows>div{gap:10px;padding:9px 12px}
+ #placePop .ppRows dt{flex-basis:72px}
+}
