@@ -1256,7 +1256,7 @@ var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
  function set(v){
   if(v===cur)return;cur=v;
   if(timer){clearTimeout(timer);timer=null}
-  if(rm||shown===null||shown==="–"||shown===""||v==="–"||v===""){paint(v,v,false);shown=v;return}
+  if(rm||(window.matchMedia&&matchMedia("(max-width:820px)").matches)||shown===null||shown==="–"||shown===""||v==="–"||v===""){paint(v,v,false);shown=v;return}
   var old=shown;paint(v,old,true);
   timer=setTimeout(function(){paint(v,v,false);shown=v;timer=null},760);
  }
@@ -1266,6 +1266,40 @@ var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 })();
 </script>
 
+<script>
+/* Countdown ticker (independent of the main render loop): phones
+   throttle/coalesce setInterval and can freeze a page in BFCache, so
+   a single 1s interval gated on document.hidden can leave the
+   countdown looking stuck after load. This lightweight ticker
+   recomputes from the clock every time (never counts down by
+   decrement), aligns to the next wall-clock second, and refreshes
+   immediately on pageshow/focus/visibility return. It only writes
+   the four countdown numbers, in the current language's digits. */
+(function(){
+ var TRIP=new Date("2026-12-24T07:45:00+06:00").getTime();
+ var BN="\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef";
+ function fmt(n,pad){var v=String(n);if(pad&&n<10)v="0"+v;
+  if(document.documentElement.lang==="bn")v=v.replace(/[0-9]/g,function(c){return BN[+c]});
+  return v}
+ function set(id,v){var e=document.getElementById(id);
+  if(e&&e.textContent!==v)e.textContent=v}
+ function tick(){
+  var diff=Math.max(0,Math.floor((TRIP-Date.now())/1000));
+  set("cdD",fmt(Math.floor(diff/86400),false));
+  set("cdH",fmt(Math.floor(diff%86400/3600),true));
+  set("cdM",fmt(Math.floor(diff%3600/60),true));
+  set("cdS",fmt(diff%60,true));
+ }
+ var timer=null;
+ function loop(){tick();clearTimeout(timer);
+  timer=setTimeout(loop,1000-(Date.now()%1000)+20)}
+ loop();
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)loop()});
+ window.addEventListener("pageshow",loop);
+ window.addEventListener("focus",loop);
+ window.addEventListener("online",loop);
+})();
+</script>
 <script>
 (function(){
 var P=document.getElementById("ptP");if(!P)return;
