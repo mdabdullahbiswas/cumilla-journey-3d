@@ -13,6 +13,21 @@ function detect(s){var b=hasBn(s),e=hasEn(s);return b&&e?"mixed":b?"bn":e?"en":"
 function digitsToEn(s){return String(s==null?"":s).replace(/[\u09E6-\u09EF]/g,function(d){return "0123456789"["\u09E6\u09E7\u09E8\u09E9\u09EA\u09EB\u09EC\u09ED\u09EE\u09EF".indexOf(d)]})}
 function digitsToBn(s){return String(s==null?"":s).replace(/\d/g,function(d){return "\u09E6\u09E7\u09E8\u09E9\u09EA\u09EB\u09EC\u09ED\u09EE\u09EF"[d]})}
 function trim(s){return String(s==null?"":s).trim()}
+/* Bangladesh currency guard: auto-translation (MyMemory/Argos) renders
+   টাকা as "rupees"/Rs/₹. This trip's money is always taka, so every
+   English output is normalised here and Bengali output never says রুপি. */
+function fixTakaEn(s){return String(s==null?"":s)
+ .replace(/₹\s*/g,"\u09F3")
+ .replace(/(\d[\d,]*)\s*(?:rupees?|Rs\.?|INR)\b/gi,"$1 taka")
+ .replace(/\b(?:Rs\.?|INR)\s*(?=\d)/gi,"\u09F3")
+ .replace(/\brupees?\b/gi,function(m){return m.charAt(0)==="R"?"Taka":"taka"})
+ .replace(/র[ুূ]পি/g,"taka")}
+function fixTakaBn(s){return String(s==null?"":s)
+ .replace(/₹\s*(\d[\d,]*)/g,"$1 টাকা").replace(/₹/g,"টাকা")
+ .replace(/(\d[\d,]*)\s*(?:rupees?|Rs\.?|INR)\b/gi,"$1 টাকা")
+ .replace(/\b(?:Rs\.?|INR)\s*(\d[\d,]*)/gi,"$1 টাকা")
+ .replace(/\brupees?\b/gi,"টাকা")
+ .replace(/র[ুূ]পি/g,"টাকা")}
 
 /* ---- common Bangladeshi names: best spelling both ways ---- */
 var NAMES={
@@ -221,7 +236,7 @@ Object.assign(PHRASES_EN,{
 "rani":"রাণী","university":"বিশ্ববিদ্যালয়","lalmai":"লালমাই","rupban":"রূপবান","itakhola":"ইটাখোলা",
 "mura":"মুড়া","war":"ওয়ার","cemetery":"সিমেট্রি","food":"খাবার","prayer":"নামাজ","dhuhr":"যোহর",
 "zuhr":"যোহর","asr":"আসর","maghrib":"মাগরিব","fajr":"ফজর","isha":"এশা","kotbari":"কোটবাড়ি",
-"fare":"ভাড়া","taka":"টাকা","tk":"টাকা","seat":"আসন","seats":"আসন","coach":"কোচ",
+"fare":"ভাড়া","taka":"টাকা","tk":"টাকা","rupee":"টাকা","rupees":"টাকা","seat":"আসন","seats":"আসন","coach":"কোচ",
 "platform":"প্ল্যাটফর্ম","class":"শ্রেণি","passenger":"যাত্রী","name":"নাম","date":"তারিখ",
 "time":"সময়","notice":"নোটিশ","urgent":"জরুরি","general":"সাধারণ","holiday":"ছুটি",
 "trip":"ভ্রমণ","completed":"সম্পন্ন","start":"শুরু","end":"শেষ","new":"নতুন","previous":"আগের",
@@ -287,7 +302,7 @@ function titleCase(s){return String(s).replace(/[A-Za-z]+/g,function(w){
  return w.length<=2&&/^(md|tk|ac|id|cng)$/i.test(w)?w.toUpperCase():
   w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()})}
 function bnToEnSync(text,kind){
- var s=digitsToEn(trim(text));if(!s)return "";
+ var s=digitsToEn(trim(text)).replace(/র[ুূ]পি/g,"টাকা");if(!s)return "";
  /* mixed "বাংলা · English": the English part is already there */
  var parts=s.split(/\s*[·|]\s*/);
  if(parts.length>1&&parts.some(hasBn)&&parts.some(function(p){return hasEn(p)&&!hasBn(p)}))
@@ -324,7 +339,7 @@ function bnToEnSync(text,kind){
   if(dayWord){out=out.slice(dayWord[0].length).replace(/\.?\s*$/,"")+" "+dayWord[1].toLowerCase()+"."}}
  if(kind==="name"||kind==="place")out=titleCase(out);
  else if(out)out=out.charAt(0).toUpperCase()+out.slice(1);
- return out}
+ return kind==="name"?out:fixTakaEn(out)}
 var EN_CONS=[["chh","ছ"],["kh","খ"],["gh","ঘ"],["ch","চ"],["jh","ঝ"],["th","থ"],["dh","ধ"],
 ["ph","ফ"],["bh","ভ"],["sh","শ"],["ck","ক"],["qu","কু"],["ng","ং"],["k","ক"],["g","গ"],["c","ক"],
 ["j","জ"],["z","জ"],["t","ট"],["d","ড"],["n","ন"],["p","প"],["f","ফ"],["b","ব"],["v","ভ"],
@@ -355,7 +370,7 @@ function enWordToBn(w){
   if(!matched){out+=s[i];i++}}
  return out.replace(/্$/,"")}
 function enToBnSync(text,kind){
- var s=trim(text);if(!s)return "";
+ var s=kind==="name"?trim(text):fixTakaBn(trim(text));if(!s)return "";
  var parts=s.split(/\s*[·|]\s*/);
  if(parts.length>1&&parts.some(hasEn)&&parts.some(function(p){return hasBn(p)&&!hasEn(p)}))
   return parts.filter(function(p){return hasBn(p)&&!hasEn(p)}).join(" · ");
@@ -377,7 +392,7 @@ function enToBnSync(text,kind){
    if(/^[A-Z_]{2,}$/.test(piece)&&kind!=="name")return piece; /* codes stay */
    return enWordToBn(piece)}).join("")}).join("");
  out=out.replace(/[\u0001\u0002]/g,"").replace(/\s+/g," ").trim();
- return digitsToBn(out)}
+ return digitsToBn(kind==="name"?out:fixTakaBn(out))}
 
 /* coach / seat / class codes */
 var COACH_BN_EN={"ক":"KA","খ":"KHA","গ":"GA","ঘ":"GHA","ঙ":"UMA","চ":"CHA","ছ":"CHHA","জ":"JA",
@@ -408,19 +423,20 @@ function fetchJson(url,opts,ms){
 function apiTranslate(text,from,to){
  var q=trim(text);if(!q)return Promise.resolve("");
  var key=from+"|"+to+"|"+q;
- if(cache[key])return Promise.resolve(cache[key]);
+ if(cache[key]){var hit=to==="en"?fixTakaEn(cache[key]):fixTakaBn(cache[key]);
+  if(hit!==cache[key]){cache[key]=hit;saveCache()}return Promise.resolve(hit)}
  var url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(q.slice(0,480))+
   "&langpair="+from+"|"+to;
  return fetchJson(url,{},5000).then(function(j){
   var out=j&&j.responseData&&j.responseData.translatedText;
   if(!out||/MYMEMORY WARNING|QUERY LENGTH|INVALID|NO QUERY/i.test(out))throw new Error("bad");
-  out=trim(out);cache[key]=out;saveCache();return out})
+  out=to==="en"?fixTakaEn(trim(out)):fixTakaBn(trim(out));cache[key]=out;saveCache();return out})
  .catch(function(){
   return fetchJson("https://translate.argosopentech.com/translate",{
    method:"POST",headers:{"Content-Type":"application/json"},
    body:JSON.stringify({q:q,source:from,target:to,format:"text"})},5000)
   .then(function(j){var out=j&&j.translatedText;
-   if(!out)throw new Error("bad");out=trim(out);
+   if(!out)throw new Error("bad");out=to==="en"?fixTakaEn(trim(out)):fixTakaBn(trim(out));
    cache[key]=out;saveCache();return out})})}
 function translate(text,to,kind){
  var s=trim(text);if(!s)return Promise.resolve("");
@@ -429,7 +445,7 @@ function translate(text,to,kind){
  if(from==="none")return Promise.resolve(to==="bn"?digitsToBn(s):digitsToEn(s));
  if(kind==="name")
   return Promise.resolve(to==="en"?bnToEnSync(s,"name"):enToBnSync(s,"name"));
- if(from===to)return Promise.resolve(s);
+ if(from===to)return Promise.resolve(kind==="name"?s:(to==="en"?fixTakaEn(s):fixTakaBn(s)));
  if(from==="mixed")
   return Promise.resolve(to==="en"?bnToEnSync(s,kind):enToBnSync(s,kind));
  /* preserve line breaks (notice lines) */
@@ -444,21 +460,21 @@ function translate(text,to,kind){
    if(to==="en"&&hasBn(out))out=bnToEnSync(out,kind);
    if(to==="bn"&&!hasBn(out)&&hasEn(out))out=enToBnSync(out,kind);
    if(kind==="place"&&to==="en")out=titleCase(out);
-   return out})}
+   return to==="en"?fixTakaEn(out):fixTakaBn(out)})}
 function both(text,kind){
  var s=trim(text);if(!s)return Promise.resolve({bn:"",en:""});
  var d=detect(s);
  if(d==="bn")return translate(s,"en",kind).then(function(en){return{bn:s,en:en}});
- if(d==="en")return translate(s,"bn",kind).then(function(bn){return{bn:bn,en:s}});
- if(d==="mixed")return Promise.resolve({bn:enToBnSync(s,kind),en:bnToEnSync(s,kind)});
+ if(d==="en")return translate(s,"bn",kind).then(function(bn){return{bn:bn,en:kind==="name"?s:fixTakaEn(s)}});
+ if(d==="mixed")return Promise.resolve({bn:enToBnSync(s,kind),en:fixTakaEn(bnToEnSync(s,kind))});
  return Promise.resolve({bn:digitsToBn(s),en:digitsToEn(s)})}
 function bothSync(text,kind){
  var s=trim(text);if(!s)return{bn:"",en:""};
  var d=detect(s);
  if(kind==="code")return{bn:codeToBn(s),en:codeToEn(s)};
- if(d==="bn")return{bn:s,en:bnToEnSync(s,kind)};
- if(d==="en")return{bn:enToBnSync(s,kind),en:s};
- if(d==="mixed")return{bn:enToBnSync(s,kind),en:bnToEnSync(s,kind)};
+ if(d==="bn")return{bn:kind==="name"?s:fixTakaBn(s),en:bnToEnSync(s,kind)};
+ if(d==="en")return{bn:enToBnSync(s,kind),en:kind==="name"?s:fixTakaEn(s)};
+ if(d==="mixed")return{bn:enToBnSync(s,kind),en:fixTakaEn(bnToEnSync(s,kind))};
  return{bn:digitsToBn(s),en:digitsToEn(s)}}
 function keyOf(name,bn,en){
  var v=en||(name?bnToEnSync(name,"name"):"")||bn||"";
@@ -467,11 +483,12 @@ function display(obj,base,lang){
  if(!obj)return "";
  var bn=obj[base+"Bn"],en=obj[base+"En"],orig=obj[base];
  if(lang==="bn")return bn||(orig?(hasBn(orig)?orig:enToBnSync(orig,base==="name"||base==="by"?"name":"text")):"");
- return en||(orig?(hasBn(orig)?bnToEnSync(orig,base==="name"||base==="by"?"name":"text"):orig):"")}
+ return fixTakaEn(en||(orig?(hasBn(orig)?bnToEnSync(orig,base==="name"||base==="by"?"name":"text"):orig):""))}
 window.CumillaI18n={detect:detect,hasBn:hasBn,hasEn:hasEn,
  digitsToEn:digitsToEn,digitsToBn:digitsToBn,
  toEnglishSync:function(s,kind){return kind==="code"?codeToEn(s):bnToEnSync(s,kind||"text")},
  toBengaliSync:function(s,kind){return kind==="code"?codeToBn(s):enToBnSync(s,kind||"text")},
  translate:translate,both:both,bothSync:bothSync,keyOf:keyOf,display:display,
+ fixTakaEn:fixTakaEn,fixTakaBn:fixTakaBn,
  NAMES:NAMES};
 })();
